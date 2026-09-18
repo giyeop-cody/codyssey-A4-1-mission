@@ -42,7 +42,7 @@
 | A4-1-T10 | BoW 한계·리포트 | `report.md` | 전처리 근거 + 검증 설정 명시, 목표 5문장 대응 | 6 | T9 | ☐ |
 | A4-1-T11 | 제출 준비 | README | 클린 venv, 체크 ALL PASS | 3 | T10 | ☐ |
 
-## 4. 위험 · Plan B (studylog 04-plan에서)
+## 4. 위험 · Plan B (studylog 04-plan 의 원본 표를 그대로 옮긴 것)
 
 | 위험 | 대응 |
 |---|---|
