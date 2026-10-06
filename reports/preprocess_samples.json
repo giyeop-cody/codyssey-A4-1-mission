@@ -1,0 +1,276 @@
+{
+  "샘플수": 10,
+  "규칙": "lower → 구두점제거 → 토큰추출 → 불용어제거",
+  "불용어_영어개수": 79,
+  "불용어_한국어개수": 29,
+  "샘플": [
+    {
+      "idx": 0,
+      "원문": "NASA scientists confirmed the spacecraft will fly by Jupiter next week.",
+      "en_토큰수": 8,
+      "en_토큰": [
+        "nasa",
+        "scientists",
+        "confirmed",
+        "spacecraft",
+        "fly",
+        "jupiter",
+        "next",
+        "week"
+      ],
+      "ko_토큰수": 11,
+      "ko_토큰": [
+        "nasa",
+        "scientists",
+        "confirmed",
+        "the",
+        "spacecraft",
+        "will",
+        "fly",
+        "by",
+        "jupiter",
+        "next",
+        "week"
+      ]
+    },
+    {
+      "idx": 1,
+      "원문": "NASA scientists confirmed the spacecraft will fly by Jupiter next week, again!",
+      "en_토큰수": 8,
+      "en_토큰": [
+        "nasa",
+        "scientists",
+        "confirmed",
+        "spacecraft",
+        "fly",
+        "jupiter",
+        "next",
+        "week"
+      ],
+      "ko_토큰수": 12,
+      "ko_토큰": [
+        "nasa",
+        "scientists",
+        "confirmed",
+        "the",
+        "spacecraft",
+        "will",
+        "fly",
+        "by",
+        "jupiter",
+        "next",
+        "week",
+        "again"
+      ]
+    },
+    {
+      "idx": 2,
+      "원문": "the pitcher struck out the batter in the ninth inning",
+      "en_토큰수": 6,
+      "en_토큰": [
+        "pitcher",
+        "struck",
+        "out",
+        "batter",
+        "ninth",
+        "inning"
+      ],
+      "ko_토큰수": 10,
+      "ko_토큰": [
+        "the",
+        "pitcher",
+        "struck",
+        "out",
+        "the",
+        "batter",
+        "in",
+        "the",
+        "ninth",
+        "inning"
+      ]
+    },
+    {
+      "idx": 3,
+      "원문": "The stock market rallied after the central bank's surprise rate cut.",
+      "en_토큰수": 10,
+      "en_토큰": [
+        "stock",
+        "market",
+        "rallied",
+        "after",
+        "central",
+        "bank",
+        "s",
+        "surprise",
+        "rate",
+        "cut"
+      ],
+      "ko_토큰수": 12,
+      "ko_토큰": [
+        "the",
+        "stock",
+        "market",
+        "rallied",
+        "after",
+        "the",
+        "central",
+        "bank",
+        "s",
+        "surprise",
+        "rate",
+        "cut"
+      ]
+    },
+    {
+      "idx": 4,
+      "원문": "I didn't love it, but the acting was superb.",
+      "en_토큰수": 5,
+      "en_토큰": [
+        "didn",
+        "t",
+        "love",
+        "acting",
+        "superb"
+      ],
+      "ko_토큰수": 10,
+      "ko_토큰": [
+        "i",
+        "didn",
+        "t",
+        "love",
+        "it",
+        "but",
+        "the",
+        "acting",
+        "was",
+        "superb"
+      ]
+    },
+    {
+      "idx": 5,
+      "원문": "이 영화 정말 좋았어요. 배우 연기가 최고였습니다",
+      "en_토큰수": 7,
+      "en_토큰": [
+        "이",
+        "영화",
+        "정말",
+        "좋았어요",
+        "배우",
+        "연기가",
+        "최고였습니다"
+      ],
+      "ko_토큰수": 5,
+      "ko_토큰": [
+        "영화",
+        "좋았어요",
+        "배우",
+        "연기가",
+        "최고였습니다"
+      ]
+    },
+    {
+      "idx": 6,
+      "원문": "연기는 최고였지만 지루한 전개는 아쉬웠어요",
+      "en_토큰수": 5,
+      "en_토큰": [
+        "연기는",
+        "최고였지만",
+        "지루한",
+        "전개는",
+        "아쉬웠어요"
+      ],
+      "ko_토큰수": 5,
+      "ko_토큰": [
+        "연기는",
+        "최고였지만",
+        "지루한",
+        "전개는",
+        "아쉬웠어요"
+      ]
+    },
+    {
+      "idx": 7,
+      "원문": "The kernel panicked while the scheduler was migrating tasks.",
+      "en_토큰수": 6,
+      "en_토큰": [
+        "kernel",
+        "panicked",
+        "while",
+        "scheduler",
+        "migrating",
+        "tasks"
+      ],
+      "ko_토큰수": 9,
+      "ko_토큰": [
+        "the",
+        "kernel",
+        "panicked",
+        "while",
+        "the",
+        "scheduler",
+        "was",
+        "migrating",
+        "tasks"
+      ]
+    },
+    {
+      "idx": 8,
+      "원문": "3-D printing of titanium parts cut build time by 40%.",
+      "en_토큰수": 9,
+      "en_토큰": [
+        "3",
+        "d",
+        "printing",
+        "titanium",
+        "parts",
+        "cut",
+        "build",
+        "time",
+        "40"
+      ],
+      "ko_토큰수": 11,
+      "ko_토큰": [
+        "3",
+        "d",
+        "printing",
+        "of",
+        "titanium",
+        "parts",
+        "cut",
+        "build",
+        "time",
+        "by",
+        "40"
+      ]
+    },
+    {
+      "idx": 9,
+      "원문": "A GPU cluster sharded the training job across 12 nodes.",
+      "en_토큰수": 8,
+      "en_토큰": [
+        "gpu",
+        "cluster",
+        "sharded",
+        "training",
+        "job",
+        "across",
+        "12",
+        "nodes"
+      ],
+      "ko_토큰수": 10,
+      "ko_토큰": [
+        "a",
+        "gpu",
+        "cluster",
+        "sharded",
+        "the",
+        "training",
+        "job",
+        "across",
+        "12",
+        "nodes"
+      ]
+    }
+  ],
+  "눈검": "1·2번 문장의 차이(쉼표·again)가 토큰 집합에서 어떻게 반영되는지, 5번의 not 유지 여부"
+}

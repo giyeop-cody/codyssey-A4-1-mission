@@ -1,0 +1,84 @@
+{
+  "런": "A4-1 (TF-IDF 문서 검색·분류)",
+  "기준": "이 파일이 실행된 시각에 이 레포가 만든 값",
+  "코퍼스": {
+    "이름": "20ng",
+    "문서수": 3618,
+    "클래스": 4,
+    "요구_≥500": true,
+    "출처": "캐시(data/20ng.json)",
+    "라이선스": "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)"
+  },
+  "env": {
+    "python": "3.13.14",
+    "numpy": "2.3.5",
+    "실행환경": "이 레포가 실제로 돌린 환경(가상화·다운로드 여부까지 포함)",
+    "scikit-learn": "1.6.1",
+    "한국어형태소": "Plan B(공백+정규식) 사용 — 미션이 명시적으로 허용, 단 차이를 측정해야 한다",
+    "figure폰트": "Noto Sans CJK JP"
+  },
+  "설정_명시": {
+    "sublinear_tf": false,
+    "smooth_idf": true,
+    "norm": "l2",
+    "use_idf": true,
+    "min_df": 3,
+    "max_df": 0.85,
+    "max_features": 2000,
+    "lowercase": true,
+    "stop_words": "src/preprocess.py:EN_STOP(직접 정의)",
+    "token": "src/preprocess.py:tokenize(analyzer 로 sklearn 에 그대로 전달)",
+    "dtype": "float64",
+    "binary": false,
+    "ngram_range": "(1,1)"
+  },
+  "요구2_TF-IDF동치": {
+    "최대상대오차": 5.551115123125783e-16,
+    "3설정_전부통과": true,
+    "검사구분력": true
+  },
+  "요구3_검색": {
+    "코사인최대오차": 2.220446049250313e-16,
+    "요구1e-10": true,
+    "topk": 5
+  },
+  "요구4_분류": {
+    "lr": {
+      "accuracy": 0.9088,
+      "macro_f1": 0.909
+    },
+    "linearsvc": {
+      "accuracy": 0.9033,
+      "macro_f1": 0.9036
+    }
+  },
+  "오분류": 66,
+  "오분류_유형": {
+    "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 38,
+    "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 20,
+    "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 15,
+    "드문 어휘 편중(어휘 밖 토큰 ≥50%)": 14,
+    "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)": 10,
+    "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)": 2
+  },
+  "요구1_Ablation": {
+    "실데이터_최고acc": 0.9116,
+    "쉬운코퍼스_전셀1.0": true
+  },
+  "한국어": {
+    "결론": "Plan B(공백+정규식) 사용 — 미션이 명시적으로 허용, 단 차이를 측정해야 한다",
+    "PlanB_acc": 0.6937,
+    "어미축약_acc": 0.7362
+  },
+  "그림": [
+    "01_confusion_linearsvc.png",
+    "01_confusion_lr.png",
+    "02_metrics_linearsvc.png",
+    "02_metrics_lr.png",
+    "03_ablation.png",
+    "04_bonus_index_bm25.png",
+    "05_korean_planb.png",
+    "06_query_scores.png"
+  ],
+  "소요초": 76.5
+}

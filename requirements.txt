@@ -1,4 +1,7 @@
 numpy>=2.0
-pandas>=2.2
+scikit-learn>=1.4      # 요구 2의 비교 기준(oracle) · LR/LinearSVC · 8:2 분할. TF-IDF 자체는 NumPy 로 구현했다.
+# pandas 는 **쓰지 않는다**(행렬·표는 NumPy 와 JSON 으로만 만든다). 요구하지 않은 의존성을 넣으면 재현 환경이 헛으로 무거워진다.
 matplotlib>=3.9
 pytest>=8
+# 한국어 Plan B 실험(src/korean.py)은 konlpy·MeCab 이 없어도 돈다(레포가 허용된 이유를 실측으로 기록한다).
+# optional: pip install konlpy  # + JDK11 + mecab-ko → 형태소 트랙이 자동 활성화된다(없으면 Plan B 표만 출력)

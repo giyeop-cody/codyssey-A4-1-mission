@@ -1,0 +1,827 @@
+{
+  "코퍼스": "20ng",
+  "코퍼스_정보": {
+    "n_docs": 3618,
+    "n_classes": 4,
+    "클래스별": {
+      "comp.graphics": 919,
+      "rec.sport.baseball": 903,
+      "sci.space": 931,
+      "talk.politics.guns": 865
+    },
+    "평균토큰": 186.7,
+    "최소토큰": 1,
+    "최대토큰": 9196,
+    "토큰수_std": 539.7
+  },
+  "코퍼스_출처": "캐시(data/20ng.json)",
+  "설정": {
+    "sublinear_tf": false,
+    "smooth_idf": true,
+    "norm": "l2",
+    "use_idf": true,
+    "min_df": 3,
+    "max_df": 0.85,
+    "max_features": 2000,
+    "tf_mode": "raw"
+  },
+  "차원": [
+    3618,
+    2000
+  ],
+  "비교": [
+    {
+      "model": "lr",
+      "accuracy": 0.9088,
+      "macro_f1": 0.909,
+      "n_train": 2894,
+      "n_test": 724,
+      "상위_혼선3": [
+        {
+          "from": "talk.politics.guns",
+          "to": "sci.space",
+          "count": 13
+        },
+        {
+          "from": "comp.graphics",
+          "to": "sci.space",
+          "count": 12
+        },
+        {
+          "from": "sci.space",
+          "to": "comp.graphics",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "model": "linearsvc",
+      "accuracy": 0.9033,
+      "macro_f1": 0.9036,
+      "n_train": 2894,
+      "n_test": 724,
+      "상위_혼선3": [
+        {
+          "from": "comp.graphics",
+          "to": "sci.space",
+          "count": 14
+        },
+        {
+          "from": "talk.politics.guns",
+          "to": "sci.space",
+          "count": 11
+        },
+        {
+          "from": "sci.space",
+          "to": "comp.graphics",
+          "count": 10
+        }
+      ]
+    }
+  ],
+  "클래스별_LR": [
+    {
+      "클래스": 0,
+      "support": 184,
+      "precision": 0.9167,
+      "recall": 0.8967,
+      "f1": 0.9066,
+      "FP": 15,
+      "FN": 19
+    },
+    {
+      "클래스": 1,
+      "support": 181,
+      "precision": 0.9457,
+      "recall": 0.9613,
+      "f1": 0.9534,
+      "FP": 10,
+      "FN": 7
+    },
+    {
+      "클래스": 2,
+      "support": 186,
+      "precision": 0.8601,
+      "recall": 0.8925,
+      "f1": 0.876,
+      "FP": 27,
+      "FN": 20
+    },
+    {
+      "클래스": 3,
+      "support": 173,
+      "precision": 0.9162,
+      "recall": 0.8844,
+      "f1": 0.9,
+      "FP": 14,
+      "FN": 20
+    }
+  ],
+  "상위_혼선3_LR": [
+    {
+      "from": "talk.politics.guns",
+      "to": "sci.space",
+      "count": 13
+    },
+    {
+      "from": "comp.graphics",
+      "to": "sci.space",
+      "count": 12
+    },
+    {
+      "from": "sci.space",
+      "to": "comp.graphics",
+      "count": 10
+    }
+  ],
+  "혼동행렬_합": 724,
+  "혼동행렬_LR": [
+    [
+      165,
+      3,
+      12,
+      4
+    ],
+    [
+      2,
+      174,
+      2,
+      3
+    ],
+    [
+      10,
+      3,
+      166,
+      7
+    ],
+    [
+      3,
+      4,
+      13,
+      153
+    ]
+  ],
+  "혼동행렬_LinearSVC": [
+    [
+      163,
+      4,
+      14,
+      3
+    ],
+    [
+      3,
+      174,
+      2,
+      2
+    ],
+    [
+      10,
+      7,
+      163,
+      6
+    ],
+    [
+      4,
+      4,
+      11,
+      154
+    ]
+  ],
+  "오분류": {
+    "오분류건수": 66,
+    "테스트건수": 724,
+    "요구_≥5건": true,
+    "유형집계": {
+      "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 38,
+      "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 20,
+      "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 15,
+      "드문 어휘 편중(어휘 밖 토큰 ≥50%)": 14,
+      "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)": 10,
+      "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)": 2
+    },
+    "사례": [
+      {
+        "doc_id": 50,
+        "true": "sci.space",
+        "pred": "comp.graphics",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.462,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "line",
+            "기여": 0.3068,
+            "tfidf": 0.2623,
+            "pred클래스_포함율%": 9.1,
+            "true클래스_포함율%": 3.8
+          },
+          {
+            "term": "d",
+            "기여": 0.2076,
+            "tfidf": 0.2085,
+            "pred클래스_포함율%": 13.2,
+            "true클래스_포함율%": 13.2
+          },
+          {
+            "term": "systems",
+            "기여": 0.2026,
+            "tfidf": 0.2955,
+            "pred클래스_포함율%": 6.9,
+            "true클래스_포함율%": 7.1
+          },
+          {
+            "term": "wouldn",
+            "기여": 0.0981,
+            "tfidf": 0.289,
+            "pred클래스_포함율%": 1.0,
+            "true클래스_포함율%": 2.4
+          },
+          {
+            "term": "turn",
+            "기여": 0.0609,
+            "tfidf": 0.3372,
+            "pred클래스_포함율%": 2.4,
+            "true클래스_포함율%": 1.6
+          }
+        ],
+        "true로_민_단어": [
+          "notice",
+          "t",
+          "how"
+        ],
+        "문서_앞160자": "Of course, they then turn up the REverb, the Gain, add in the analog delay line and the Fuzz box. I'd think they wouldn't notice the distortion. Oh I forgot the"
+      },
+      {
+        "doc_id": 54,
+        "true": "comp.graphics",
+        "pred": "sci.space",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
+        ],
+        "max반복": 2,
+        "어휘밖토큰율": 0.375,
+        "pred대표어휘수": 1,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "test",
+            "기여": 0.4009,
+            "tfidf": 0.3546,
+            "pred클래스_포함율%": 4.7,
+            "true클래스_포함율%": 3.0
+          },
+          {
+            "term": "one",
+            "기여": 0.163,
+            "tfidf": 0.1753,
+            "pred클래스_포함율%": 28.3,
+            "true클래스_포함율%": 20.8
+          },
+          {
+            "term": "anyway",
+            "기여": 0.0461,
+            "tfidf": 0.3324,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 3.4
+          }
+        ],
+        "true로_민_단어": [
+          "with",
+          "told",
+          "check"
+        ],
+        "문서_앞160자": "Try ImageMagick. I cannot test it but one told me it does 24bit. Anyway, are you SURE your Xserver supports 24bit TrueColor visuals ? Check with xdpyinfo !"
+      },
+      {
+        "doc_id": 137,
+        "true": "comp.graphics",
+        "pred": "rec.sport.baseball",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+          "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.267,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 2,
+        "pred로_민_단어": [
+          {
+            "term": "list",
+            "기여": 0.3028,
+            "tfidf": 0.3398,
+            "pred클래스_포함율%": 4.8,
+            "true클래스_포함율%": 4.8
+          },
+          {
+            "term": "post",
+            "기여": 0.2194,
+            "tfidf": 0.3069,
+            "pred클래스_포함율%": 6.5,
+            "true클래스_포함율%": 8.4
+          },
+          {
+            "term": "could",
+            "기여": 0.1608,
+            "tfidf": 0.2229,
+            "pred클래스_포함율%": 16.2,
+            "true클래스_포함율%": 16.3
+          },
+          {
+            "term": "someone",
+            "기여": 0.1569,
+            "tfidf": 0.2893,
+            "pred클래스_포함율%": 5.3,
+            "true클래스_포함율%": 6.9
+          },
+          {
+            "term": "three",
+            "기여": 0.1284,
+            "tfidf": 0.3171,
+            "pred클래스_포함율%": 6.9,
+            "true클래스_포함율%": 5.0
+          }
+        ],
+        "true로_민_단어": [
+          "please",
+          "d",
+          "thanks"
+        ],
+        "문서_앞160자": "Could someone please post a list of good three-D modelers that will run on SPARC stations; preferably cheap. Thanks"
+      },
+      {
+        "doc_id": 146,
+        "true": "comp.graphics",
+        "pred": "sci.space",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+          "드문 어휘 편중(어휘 밖 토큰 ≥50%)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.625,
+        "pred대표어휘수": 1,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "even",
+            "기여": 0.4643,
+            "tfidf": 0.413,
+            "pred클래스_포함율%": 14.6,
+            "true클래스_포함율%": 8.3
+          },
+          {
+            "term": "built",
+            "기여": 0.3939,
+            "tfidf": 0.6639,
+            "pred클래스_포함율%": 4.6,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "don",
+            "기여": 0.0965,
+            "tfidf": 0.3452,
+            "pred클래스_포함율%": 21.3,
+            "true클래스_포함율%": 16.6
+          },
+          {
+            "term": "t",
+            "기여": 0.0692,
+            "tfidf": 0.2568,
+            "pred클래스_포함율%": 39.7,
+            "true클래스_포함율%": 31.4
+          }
+        ],
+        "true로_민_단어": [
+          "with",
+          "think"
+        ],
+        "문서_앞160자": "A 68070 is just a 68010 with a built in MMU. I don't even think that Moto. manufactures them. - Ian Romanick Dancing Fool of Epsilon"
+      },
+      {
+        "doc_id": 159,
+        "true": "talk.politics.guns",
+        "pred": "rec.sport.baseball",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
+        ],
+        "max반복": 2,
+        "어휘밖토큰율": 0.269,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 1,
+        "pred로_민_단어": [
+          {
+            "term": "s",
+            "기여": 0.1991,
+            "tfidf": 0.1907,
+            "pred클래스_포함율%": 52.4,
+            "true클래스_포함율%": 49.4
+          },
+          {
+            "term": "anyone",
+            "기여": 0.1953,
+            "tfidf": 0.1606,
+            "pred클래스_포함율%": 10.5,
+            "true클래스_포함율%": 11.6
+          },
+          {
+            "term": "past",
+            "기여": 0.168,
+            "tfidf": 0.2449,
+            "pred클래스_포함율%": 4.2,
+            "true클래스_포함율%": 2.3
+          },
+          {
+            "term": "gets",
+            "기여": 0.1422,
+            "tfidf": 0.2366,
+            "pred클래스_포함율%": 4.7,
+            "true클래스_포함율%": 2.5
+          },
+          {
+            "term": "time",
+            "기여": 0.141,
+            "tfidf": 0.1441,
+            "pred클래스_포함율%": 19.4,
+            "true클래스_포함율%": 20.1
+          }
+        ],
+        "true로_민_단어": [
+          "expect",
+          "right",
+          "anything"
+        ],
+        "문서_앞160자": "It's a fair stretch of anyone's imagination to expect them to attach any credibility to anything written in Time magazine in the past twenty years, I'd imagine."
+      },
+      {
+        "doc_id": 222,
+        "true": "comp.graphics",
+        "pred": "talk.politics.guns",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.273,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "people",
+            "기여": 0.9462,
+            "tfidf": 0.2846,
+            "pred클래스_포함율%": 29.9,
+            "true클래스_포함율%": 6.7
+          },
+          {
+            "term": "t",
+            "기여": 0.2252,
+            "tfidf": 0.185,
+            "pred클래스_포함율%": 54.5,
+            "true클래스_포함율%": 31.4
+          },
+          {
+            "term": "would",
+            "기여": 0.2128,
+            "tfidf": 0.213,
+            "pred클래스_포함율%": 37.9,
+            "true클래스_포함율%": 28.3
+          },
+          {
+            "term": "post",
+            "기여": 0.1987,
+            "tfidf": 0.3747,
+            "pred클래스_포함율%": 6.2,
+            "true클래스_포함율%": 8.4
+          }
+        ],
+        "true로_민_단어": [
+          "reading",
+          "figure",
+          "wouldn"
+        ],
+        "문서_앞160자": "Nah... I figure most people would be so busy reading that they wouldn't have *time* to post. :-) :-) :-) spl"
+      },
+      {
+        "doc_id": 241,
+        "true": "sci.space",
+        "pred": "comp.graphics",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
+        ],
+        "max반복": 2,
+        "어휘밖토큰율": 0.333,
+        "pred대표어휘수": 1,
+        "true대표어휘수": 1,
+        "pred로_민_단어": [
+          {
+            "term": "images",
+            "기여": 0.372,
+            "tfidf": 0.2655,
+            "pred클래스_포함율%": 11.0,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "interest",
+            "기여": 0.2358,
+            "tfidf": 0.2974,
+            "pred클래스_포함율%": 3.8,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "paper",
+            "기여": 0.2211,
+            "tfidf": 0.2936,
+            "pred클래스_포함율%": 3.4,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "reference",
+            "기여": 0.146,
+            "tfidf": 0.3152,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 2.1
+          },
+          {
+            "term": "imaging",
+            "기여": 0.1298,
+            "tfidf": 0.3387,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 1.1
+          }
+        ],
+        "true로_민_단어": [
+          "lunar",
+          "could",
+          "weather"
+        ],
+        "문서_앞160자": "Speaking of which, a paper was out a few years ago about a weather sat imaging a lunar eclipse -- are those images uploaded anywhere? I could dig out the refere"
+      },
+      {
+        "doc_id": 331,
+        "true": "comp.graphics",
+        "pred": "sci.space",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+          "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+          "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+        ],
+        "max반복": 7,
+        "어휘밖토큰율": 0.292,
+        "pred대표어휘수": 5,
+        "true대표어휘수": 7,
+        "pred로_민_단어": [
+          {
+            "term": "times",
+            "기여": 0.2647,
+            "tfidf": 0.1889,
+            "pred클래스_포함율%": 6.2,
+            "true클래스_포함율%": 2.7
+          },
+          {
+            "term": "thought",
+            "기여": 0.1696,
+            "tfidf": 0.1203,
+            "pred클래스_포함율%": 5.8,
+            "true클래스_포함율%": 2.6
+          },
+          {
+            "term": "earth",
+            "기여": 0.1508,
+            "tfidf": 0.063,
+            "pred클래스_포함율%": 14.5,
+            "true클래스_포함율%": 1.8
+          },
+          {
+            "term": "answer",
+            "기여": 0.1327,
+            "tfidf": 0.3496,
+            "pred클래스_포함율%": 3.8,
+            "true클래스_포함율%": 3.0
+          },
+          {
+            "term": "life",
+            "기여": 0.1246,
+            "tfidf": 0.132,
+            "pred클래스_포함율%": 5.0,
+            "true클래스_포함율%": 2.0
+          }
+        ],
+        "true로_민_단어": [
+          "computer",
+          "42",
+          "question"
+        ],
+        "문서_앞160자": ": : 42 is 101010 binary, and who would forget that its the : : answer to the Question of \"Life, the Universe, and Everything else.\" : : Of course the Question h"
+      },
+      {
+        "doc_id": 438,
+        "true": "talk.politics.guns",
+        "pred": "sci.space",
+        "태그": [
+          "단일 유어 주도(몇 개 단어가 결정을 뒤집음)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.333,
+        "pred대표어휘수": 1,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "may",
+            "기여": 0.469,
+            "tfidf": 0.3228,
+            "pred클래스_포함율%": 15.4,
+            "true클래스_포함율%": 11.4
+          },
+          {
+            "term": "find",
+            "기여": 0.0896,
+            "tfidf": 0.3528,
+            "pred클래스_포함율%": 8.2,
+            "true클래스_포함율%": 8.2
+          }
+        ],
+        "true로_민_단어": [
+          "warrant",
+          "check",
+          "after"
+        ],
+        "문서_앞160자": "Check again. You may find that the arrest warrant was issued AFTER the first firefight. --"
+      },
+      {
+        "doc_id": 439,
+        "true": "talk.politics.guns",
+        "pred": "sci.space",
+        "태그": [
+          "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)"
+        ],
+        "max반복": 3,
+        "어휘밖토큰율": 0.403,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 2,
+        "pred로_민_단어": [
+          {
+            "term": "pressure",
+            "기여": 0.2055,
+            "tfidf": 0.1792,
+            "pred클래스_포함율%": 2.7,
+            "true클래스_포함율%": 0.7
+          },
+          {
+            "term": "long",
+            "기여": 0.205,
+            "tfidf": 0.114,
+            "pred클래스_포함율%": 14.5,
+            "true클래스_포함율%": 7.9
+          },
+          {
+            "term": "though",
+            "기여": 0.1176,
+            "tfidf": 0.1265,
+            "pred클래스_포함율%": 5.6,
+            "true클래스_포함율%": 5.5
+          },
+          {
+            "term": "small",
+            "기여": 0.1172,
+            "tfidf": 0.1327,
+            "pred클래스_포함율%": 7.1,
+            "true클래스_포함율%": 3.5
+          },
+          {
+            "term": "volume",
+            "기여": 0.1118,
+            "tfidf": 0.1741,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 0.4
+          }
+        ],
+        "true로_민_단어": [
+          "country",
+          "not",
+          "today"
+        ],
+        "문서_앞160자": "If alcohol were again banned today, it would be MUCH more difficult to manage a large-scale smuggling operation. The cops now rank just a narrow notch below the"
+      },
+      {
+        "doc_id": 547,
+        "true": "sci.space",
+        "pred": "comp.graphics",
+        "태그": [
+          "단일 유어 주도(몇 개 단어가 결정을 뒤집음)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.333,
+        "pred대표어휘수": 2,
+        "true대표어휘수": 1,
+        "pred로_민_단어": [
+          {
+            "term": "bit",
+            "기여": 0.4262,
+            "tfidf": 0.2843,
+            "pred클래스_포함율%": 12.8,
+            "true클래스_포함율%": 5.0
+          },
+          {
+            "term": "post",
+            "기여": 0.2939,
+            "tfidf": 0.2843,
+            "pred클래스_포함율%": 8.4,
+            "true클래스_포함율%": 4.4
+          },
+          {
+            "term": "etc",
+            "기여": 0.2624,
+            "tfidf": 0.2798,
+            "pred클래스_포함율%": 11.3,
+            "true클래스_포함율%": 6.6
+          },
+          {
+            "term": "standards",
+            "기여": 0.1904,
+            "tfidf": 0.409,
+            "pred클래스_포함율%": 2.4,
+            "true클래스_포함율%": 1.3
+          },
+          {
+            "term": "top",
+            "기여": 0.0438,
+            "tfidf": 0.3447,
+            "pred클래스_포함율%": 3.7,
+            "true클래스_포함율%": 1.6
+          }
+        ],
+        "true로_민_단어": [
+          "thought",
+          "even",
+          "april"
+        ],
+        "문서_앞160자": "Was that post for real? I thought it was a late April Fool joke. Some of it seemed a bit over the top even by McElwaine/Abian/etc standards :-)"
+      },
+      {
+        "doc_id": 585,
+        "true": "sci.space",
+        "pred": "talk.politics.guns",
+        "태그": [
+          "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+          "드문 어휘 편중(어휘 밖 토큰 ≥50%)"
+        ],
+        "max반복": 2,
+        "어휘밖토큰율": 0.571,
+        "pred대표어휘수": 0,
+        "true대표어휘수": 0,
+        "pred로_민_단어": [
+          {
+            "term": "auto",
+            "기여": 0.2673,
+            "tfidf": 0.4635,
+            "pred클래스_포함율%": 2.9,
+            "true클래스_포함율%": 0.3
+          },
+          {
+            "term": "made",
+            "기여": 0.223,
+            "tfidf": 0.2996,
+            "pred클래스_포함율%": 12.3,
+            "true클래스_포함율%": 7.4
+          },
+          {
+            "term": "total",
+            "기여": 0.051,
+            "tfidf": 0.3898,
+            "pred클래스_포함율%": 2.5,
+            "true클래스_포함율%": 2.8
+          },
+          {
+            "term": "how",
+            "기여": 0.0344,
+            "tfidf": 0.2267,
+            "pred클래스_포함율%": 22.5,
+            "true클래스_포함율%": 18.7
+          },
+          {
+            "term": "many",
+            "기여": 0.0332,
+            "tfidf": 0.2708,
+            "pred클래스_포함율%": 13.2,
+            "true클래스_포함율%": 10.1
+          }
+        ],
+        "true로_민_단어": [
+          "different"
+        ],
+        "문서_앞160자": "Or have different classes of competetors.. and made the total purse $6billion or $7billion (depending on how many different classes there are, as in auto racing"
+      }
+    ],
+    "사례전체": 66
+  },
+  "figure_LR": {
+    "confusion": "figures/01_confusion_lr.png",
+    "metrics": "figures/02_metrics_lr.png"
+  },
+  "figure_linearsvc": {
+    "confusion": "figures/01_confusion_linearsvc.png",
+    "metrics": "figures/02_metrics_linearsvc.png"
+  }
+}

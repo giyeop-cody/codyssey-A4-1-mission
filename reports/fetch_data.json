@@ -1,0 +1,35 @@
+{
+  "코퍼스": [
+    {
+      "코퍼스": "20ng",
+      "문서수": 3618,
+      "클래스": 4,
+      "요구_≥500": true,
+      "평균토큰": 186.7,
+      "클래스별": {
+        "comp.graphics": 919,
+        "rec.sport.baseball": 903,
+        "sci.space": 931,
+        "talk.politics.guns": 865
+      },
+      "출처": "캐시(data/20ng.json)",
+      "라이선스": "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)",
+      "캐시": "/home/user/work/codyssey-A4-1-mission/data/20ng.json"
+    },
+    {
+      "코퍼스": "nsmc",
+      "문서수": 4000,
+      "클래스": 2,
+      "요구_≥500": true,
+      "평균토큰": 7.8,
+      "클래스별": {
+        "부정": 1992,
+        "긍정": 2008
+      },
+      "출처": "캐시(data/nsmc.json)",
+      "라이선스": "CC BY-NC 4.0 (e9t/nsmc)",
+      "캐시": "/home/user/work/codyssey-A4-1-mission/data/nsmc.json"
+    }
+  ],
+  "실패": 0
+}
