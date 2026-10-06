@@ -2,7 +2,7 @@
 
 > 자동 생성(`hub/tools/gen_mission_repos.py`) · 원본: [studylog `docs/04-plan.md`](https://github.com/giyeop-cody/codyssey-A4-1-studylog/blob/main/docs/04-plan.md) ·
 > 과정 전체 맵·태스크 보드는 [hub](https://github.com/giyeop-cody/codyssey-A-studylog-hub) `docs/02·03`. **이 파일은 발췌본이며 손으로 갱신하지 않는다.**
-> 마지막 발췌: 2026-10-06 허브 `35ff351` 의 A4-1 행(기대값 → 실측 병기, T11 ◐ = GitHub push 대기).
+> 마지막 발췌: 2026-10-06 허브 `35ff351` 의 A4-1 행(기대값 → 실측 병기, T11 ☑ = push 완료 · 로컬=원격 `0 0`). **이 파일은 발췌본** — 허브 보드를 다시 긁어 갱신한다.
 
 ## 1. 단계 (시간·산출물·Done)
 
