@@ -41,7 +41,7 @@
 | A4-1-T8 | 분류 LR·LinearSVC | `src/classify.py` + `reports/classify.json` + `figures/01_confusion_lr.png` | 8:2 stratified·rs=42 ✓ · LR **0.9088/0.9090** · LinearSVC **0.9033** · 혼동행렬 4x4 그림 | 8 | T4 | ☑ |
 | A4-1-T9 | 오분류 사례 분석 | `reports/classify.json` 의 `오분류` + `reports/analysis.md` §5 | **66건** 중 6유형 태그(유어공유 38 외) + 사례 `doc_id=50`(가중치 분해로 단어 단위) — 기대 sports->tech 6 → 실측 guns->space 13 | 6 | T8 | ☑ |
 | A4-1-T10 | BoW 한계·리포트 | `README.md` 3단 구성 + `reports/analysis.md` | 전처리 근거·검증 설정 명시 ✓ · 목표 5문장 대응표 §0 ✓ · 한계 §③(어순·반복·부정범위 → A6 연결) | 6 | T9 | ☑ |
-| A4-1-T11 | 제출 준비 | README + `main.py`(안A CLI) + `Searcher.search`(안B) | `pytest` **21 passed**(STRICT 포함, skip 0) · 자가채점 [원문] 47/47 → **단 push 는 미완**: `origin` url 이 사라져 있었다(스냅샷이 `.git/config` 를 보존하지 않는다) → `tools/restore-remotes.sh` 로 4레포 복원, **원격 동기화 완료(10-06)**: 스냅 커밋을 원격 `b1dab5e` 위에 이어 붙여 push → `main@85a1822`, 로컬=원격 0 0 · 클론 재현 검증(`git archive HEAD` → `data/` 없이 `pytest` 21 passed) | 3 | T10 | ☑ |
+| A4-1-T11 | 제출 준비 | README + `main.py`(안A CLI) + `Searcher.search`(안B) | `pytest` **21 passed**(STRICT 포함, skip 0) · 자가채점 [원문] 47/47 → **단 push 는 미완**: `origin` url 이 사라져 있었다(스냅샷이 `.git/config` 를 보존하지 않는다) → `tools/restore-remotes.sh` 로 4레포 복원, **원격 동기화 완료(10-06)**: 스냅 커밋을 원격 `b1dab5e` 위에 이어 붙여 push → `main@28cff4a`(내용 커밋), 로컬=원격 0 0 · 클론 재현 검증(`git archive HEAD` → `data/` 없이 `pytest` 21 passed) | 3 | T10 | ☑ |
 
 ## 4. 위험 · Plan B (studylog 04-plan 의 원본 표를 그대로 옮긴 것)
 
