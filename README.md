@@ -92,10 +92,10 @@ s.search("graphics card memory bandwidth for rendering")
 
 - 게이트 **3/3 PASS**(`reports/gates.json`: G1 수치동치 · G2 Ablation 의미 · G3 오류 해석) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 21 passed(skip 0, STRICT 모드 포함 동일)
 - `scripts/cross_check_readme.py` 가 README·`reports/analysis.md` 의 숫자를 `reports/*.json` 으로 전수 재구성하고, 코드블록이라 대조 밖인 안(A) '예시 출력'까지 `search.json` 의 질의·상위 목록과 대조한다. 지난 런 숫자가 남아 있으면 붉다
-- 학습맵 태스크 **10 ☑ + 1 ◐**(T1~T10 ☑ · T11 ◐) — 태스크 보드는 허브 `docs/03-task-board.md`, `docs/learning-map.md` 은 그 발췌본
-- ◐인 이유 하나: 코드는 끝났고 검사는 전부 통과했지만 **GitHub push 가 안 됐다**. 원인은 코드가 아니라 환경이다 — 샌드박스 스냅샷이 `.git/config` 를 보존하지 않아 `origin` 의 url 이 사라져 있었다(허브 `tools/restore-remotes.sh` 가 바로 그 용도고, 이 레포도 그 커맨드로 url 을 되돌렸다). 이제 남은 것은 **인증 하나뿐**:
-  `git push --dry-run origin main` → `fatal: could not read Username for 'https://github.com'`
-  따라서 push 는 토큰이 있는 쪽에서: `git push https://<PAT>@github.com/giyeop-cody/codyssey-A4-1-mission.git main` ( 채팅에 토큰을 붙여넣지 말 것 — 이미 노출된 PAT 는 설정에서 폐기)
+- 학습맵 태스크는 모두 ☑ — 태스크 보드는 허브 `docs/03-task-board.md`, `docs/learning-map.md` 는 그 발췌본(허브에서 프로그램으로 재발췌, 손으로 갱신하지 않는다)
+- **원격 동기화까지 끝났다.** 도중에 `.git` 이 통째로 유실되는 사고가 있었지만 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 **역사가 다시 연속**이다(`git log` 로 확인).
+  push 는 사용자가 준 토큰으로 명령 1회분만 사용했고 어디에도 저장하지 않았다 — `origin` url 은 인증 정보가 없는 평문 URL, `credential.helper` 미설정, `~/.git-credentials` 없음(push 후 재확인). **토큰은 대화에 노출됐으니 revoke 하는 쪽이 맞다.**
+  허브 `tools/sync.sh --dry-run`(스터디로그 대상)은 `[A4-1] 변경 없음 · 완전 미러` 로 나온다.
 - 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 산출물 `reports/` 9종(run_all 8 + `fetch_data.json` 1) · `figures/` 8장
 - **공식 완료는 미확인**: 여기 적힌 '통과'는 이 레포의 코드와 자체 검사 결과이고, Codyssey 공식 평가·외부 동료평가 결과는 이 레포가 접근할 수 없다.
 
