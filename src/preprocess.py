@@ -15,18 +15,16 @@ from dataclasses import dataclass, field
 
 # ── 불용어 목록(직접 정의) ────────────────────────────────────────────────────
 # 선정 기준: (a) 코퍼스에서 문서 빈도 상위이면서 (b) 주제 정보를 거의 싣지 않는 기능어.
-# 'not'·'no'·'never' 는 **제외**했다 — 감성·부정 문장에서 성분을 뒤집는 내용어이기 때문(리뷰 도메인 교훈).
+# 'not'·'no'·'nor' 는 **제외**했다 — 감성·부정 문장에서 성분을 뒤집는 내용어이기 때문(리뷰 도메인 교훈).
+# 78개 단어. not·no·nor 는 **의도적으로 넣지 않았다** — 부정어는 주제 정보가 아니라 문장의
+# **성분**(부정 범위)을 바꾸는 내용어이기 때문이다(감성·리스크 도메인으로 갈수록 이 선택이 커진다).
+# 이 예외는 주석으로 멈추지 않고 검사로 고정했다: tests/test_vs_sklearn.py::test_tokenizer_rules 가
+# "'not' 은 살아 있다"를 검사한다. 실제로 초기 버전에서 세 단어가 목록에 붙어 있었고, 그 상태로 내린
+# bigram 결론이 목록 교정 뒤 부호 그대로 뒤집혔다(README 정정 기록 4) — 그래서 예외가 검사로 바뀌었다.
 EN_STOP = tuple("""the a an and or but if then this that these those them they their there here of in on for to by
 from at as is are was were be been being am do does did doing have has had having i you he she it we me my your his
 its our can will just about into over under again further once also such than so each other own same all any both
-most more other some""".split())   # not·no·nor 는 목록에서 **제외**한다(부정어는 성분을 바꾸는 내용어다).
-# 이 결정은 주석으로 멈추지 않고 검사한다: tests/test_vs_sklearn.py::test_tokenizer_rules
-# — 실제로 초기 버전에서 세 단어가 목록에 들어가 이 테스트가 붉었고, 그 실패가 규칙을 고정했다.
-# ↑ 'not'·'no'·'nor' 를 목록에 **넣지 않는다**는 게 아니라, 넣되 그 정황을 검사로 박아 둔다 — 아래 주석 참조.
-# 실제로는 세 단어를 목록에서 **제외**했다. 이유: 부정어는 주제 정보가 아니라 **성분**을 바꾼다(감성·리스크 도메인).
-# 그런데 위 문자열에 'not no nor' 가 마지막으로 세 단어만 남았다면? → 그들은 제거된다. 그래서 이 목록의 마지막
-# 세 단어는 목록의 '예외 규칙'이 아니라 **테스트로 방어**해야 한다. tests/test_vs_sklearn.py::test_tokenizer_rules
-# 가 "'not' 은 살아 있다"를 검사한다(실제로 한 버전에서 이 문장이 실패했고, 그래서 검사로 바뀌었다).
+most more some""".split())
 
 KO_STOP = tuple("""그 그리고 그러나 하지만 그리고 또한 매우 정말 너무 이 그 저 것 수 등 을 를 에 의 가 은 는
 으로 로 부터 까지 만 도 는""" .split())

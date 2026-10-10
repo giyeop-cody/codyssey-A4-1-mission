@@ -32,7 +32,7 @@
 | ID | 태스크 | 산출물 | 완료 기준 | h | 선행 | 상태 |
 |---|---|---|---|---|---|---|
 | A4-1-T1 | 코퍼스 구축 | `src/corpus.py` + `reports/metrics.json` | **20ng 4클래스 3,618건**(≥500 ✓·평균토큰 186.7) + 3단 폴백(캐시→다운로드→합성, 출처를 JSON에 남김) | 6 | G1 | ☑ |
-| A4-1-T2 | 토크나이저 | `src/preprocess.py` + `reports/preprocess_samples.json` | 샘플 10개 눈검 ✓ · 규칙 문서화 ✓ · 자체 불용어 79단어(**not/no/nor 는 제외** — 그 결정이 뒤집은 결론이 정정 기록 4) | 3 | T1 | ☑ |
+| A4-1-T2 | 토크나이저 | `src/preprocess.py` + `reports/preprocess_samples.json` | 샘플 10개 눈검 ✓ · 규칙 문서화 ✓ · 자체 불용어 78단어(**not/no/nor 는 제외** — 그 결정이 뒤집은 결론이 정정 기록 4) | 3 | T1 | ☑ |
 | A4-1-T3 | **검증 스크립트 먼저** | `src/tfidf.py::parity` + `scripts/check_requirements.py` | 설정 3종 명시 ✓ · **[원문] 47/47 [자체] 12/12**(+README 숫자 전수 대조), 미달 exit 1 · 동치 실패 시 어휘 집합까지 printed | 3 | T2 | ☑ |
 | A4-1-T4 | TF-IDF 직접 구현 | `src/tfidf.py` (NumPy) | vs sklearn **5.551e-16 ≤ 1e-6**(기대 1.11e-16) · 어휘 사전순+동률 정렬·idf `+1` 두 함정 실측으로 확인 · 대조군 3종은 의도적으로 붉힘 | 8 | T3 | ☑ |
 | A4-1-T5 | 전처리 Ablation | `reports/ablation.json` + `figures/03_ablation.png` | 6변형 0.8798~0.9116(기대 0.8125/0.8047) · 전 셀 1.0000인 쉬운 코퍼스를 **대조로 병기** · 특성예산(2000/8000열) 통제 추가 | 6 | T4 | ☑ |

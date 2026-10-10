@@ -241,7 +241,7 @@ def main() -> int:
     _common.write_json("metrics.json", metrics)
     analysis_md({"verify": v, "ablation": ab, "search": se, "classify": cl, "bonus": bo, "korean": ko})
     subprocess.run([sys.executable, "scripts/record_gates.py"], cwd=ROOT, check=True)
-    print(f"[run_all] 완료 {time.time() - t0:.1f}s → reports/(metrics·verify·ablation·search·classify·bonus·korean·gates) "
+    print(f"[run_all] 완료 {time.time() - t0:.1f}s → reports/(metrics·verify·ablation·search·classify·bonus·korean·gates·preprocess_samples) "
           f"· figures/ {len(metrics['그림'])}장 · reports/analysis.md")
     return 0
 

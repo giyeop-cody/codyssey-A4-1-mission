@@ -29,7 +29,7 @@
 ```bash
 pip install -r requirements.txt          # numpy·scikit-learn·matplotlib·pytest
 python scripts/fetch_data.py             # (선택) 20ng·NSMC 캐시를 data/ 에 만든다. 없으면 자동 시도 → 합성 대체
-python scripts/run_all.py                # reports/*.json 8종 · figures/*.png 8장 · analysis.md (실측 76.5s)
+python scripts/run_all.py                # reports/*.json 9종 · figures/*.png 8장 · analysis.md (실측 76.5s)
 python scripts/record_gates.py           # reports/gates.json — 게이트 판정은 여기서 계산된다(사람이 선언하지 않음)
 python scripts/check_requirements.py     # 원문 조항 자가채점 [원문] 47 · [자체] 12 (미달 시 exit 1)
 python scripts/cross_check_readme.py     # 리포트 숫자 전수 대조 + 안(A) 예시 출력 대조(지난 런이면 붉다)
@@ -76,7 +76,7 @@ c = corpus_mod.load("auto")
 s = Searcher(c.texts, labels=c.labels, label_names=c.label_names,
              min_df=3, max_df=0.85, max_features=2000)
 s.search("graphics card memory bandwidth for rendering")
-# 1번째 = (0.4491, 1524, '"invalid normal array" error 3ds gives you while rendering? it seems to present itself wh')
+# 1번째 = (0.4491, 1524, '…"invalid normal array" error 3ds gives you while rendering? it seems to present itself while re')
 # len == topk · 내림차순 · (score, doc_id, text_snippet) — reports/search.json 3번째 질의와 같은 값, 즉 이 예시도 리포트에 있다
 ```
 
@@ -96,7 +96,7 @@ s.search("graphics card memory bandwidth for rendering")
 - **원격 동기화까지 끝났다.** 도중에 `.git` 이 통째로 유실되는 사고가 있었지만 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 **역사가 다시 연속**이다(`git log` 로 확인).
   push 는 사용자가 준 토큰으로 명령 1회분만 사용했고 어디에도 저장하지 않았다 — `origin` url 은 인증 정보가 없는 평문 URL, `credential.helper` 미설정, `~/.git-credentials` 없음(push 후 재확인). **토큰은 대화에 노출됐으니 revoke 하는 쪽이 맞다.**
   허브 `tools/sync.sh --dry-run`(스터디로그 대상)은 `[A4-1] 변경 없음 · 완전 미러` 로 나온다.
-- 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 산출물 `reports/` 9종(run_all 8 + `fetch_data.json` 1) · `figures/` 8장
+- 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 산출물 `reports/` 11종(JSON 10 + `analysis.md` 1) · `figures/` 8장
 - **공식 완료는 미확인**: 여기 적힌 '통과'는 이 레포의 코드와 자체 검사 결과이고, Codyssey 공식 평가·외부 동료평가 결과는 이 레포가 접근할 수 없다.
 
 ---
@@ -109,10 +109,11 @@ s.search("graphics card memory bandwidth for rendering")
 
 **전처리 설계 근거(요구 §4-1b·e)** `lower → 구두점 제거 → 토큰화(정규식 추출) → 불용어 제거 →(선택) bigram`.
 - 순서가 곧 설계다. 구두점을 **뒤에** 제거하면 `don't` 는 `don`+`t` 로 갈라지고, **남기면** `don't` 로 산다. Ablation 의 '구두점 유지' 열이 정확히 그 차이(+2.9%p)를 센다.
-- 불용어는 sklearn 내장 목록을 쓰지 않고 **79단어를 직접 정의**했다(기준: 문서 빈도가 높고 주제 정보를 싣지 않는 기능어). 단 `not·no·nor` 는 **제외**했다 — 부정어는 주제 정보가 아니라 문장의 **성분**을 바꾸는 내용어이기 때문(감성·리스크 도메인으로 갈수록 커진다). 목록에 대한 주장은 주석으로 끝내지 않고 `tests/test_vs_sklearn.py::test_tokenizer_rules` 로 고정했다(초기 버전에서 이 세 단어가 목록에 들어가 있었고, 그 검사가 붉었다).
+- 불용어는 sklearn 내장 목록을 쓰지 않고 **78단어를 직접 정의**했다(기준: 문서 빈도가 높고 주제 정보를 싣지 않는 기능어). 단 `not·no·nor` 는 **제외**했다 — 부정어는 주제 정보가 아니라 문장의 **성분**을 바꾸는 내용어이기 때문(감성·리스크 도메인으로 갈수록 커진다). 목록에 대한 주장은 주석으로 끝내지 않고 `tests/test_vs_sklearn.py::test_tokenizer_rules` 로 고정했다(초기 버전에서 이 세 단어가 목록에 들어가 있었고, 그 검사가 붉었다).
+- **동의어·표제어 정책(요구 §4-1 "불용어/동의어 처리 기준")**: 기준은 **표면형 유지** — 동의어 사전·줄임어 풀기·lemma/integration 을 안 한다. 근거 두 가지: (a) 동의어 사전은 코퍼스·도메인 의존적이라 재현 변수가 되고, (b) 통합을 넣으면 Ablation 표가 기준선과 비교 불가가 되므로 "통합 없음"을 고정한다. 최근접 정량 근거는 §② 한국어 어미 2자 축약(품형 통합) 실험 — accuracy **+4.25%p**, 단 구분력 −0.0023. 그래서 §③ 개선 순서에서 품형·lemma 통합은 토큰화 순서 다음, 도메인 확장 앞에 둔다.
 - `max_df=0.85`+`max_features=2000` 캡을 쓰므로 초고빈 기능어는 어차피 잘린다. 그래서 "불용어 제거 = +0.55%p"는 **이 캡 아래에서만** 성립하는 문장이다(§③ 한계).
 
-**TF-IDF 직접 구현(요구 §4-2, `src/tfidf.py`)** 카운트·df·tf 는 dict 로 세고 밀 행렬은 최종 어휘에 대해서만 만든다(무제약 어휘 12,905열 → 밀 행렬은 이 환경에서 OOM). 수식: `idf = log((n+smooth)/(df+smooth)) + 1`; `sublinear_tf` 는 0이 아닌 칸에만 `1+log(cnt)`; 그 뒤 idf 곱 → 행 L2 정규화. **어휘 선정 규칙도 sklearn 의 것을 재현**했다(`max_features` 가 있으면 정렬→절단, 없으면 절단→정렬 — `text.py` 를 읽고 옮겼다). 동률 처리는 `np.argsort` 기본값(introsort)이어야 sklearn 과 같은 2000개가 고른다(`kind="stable"` 로 두면 집합이 달라져 오차가 `inf` 가 됐다 — 정정 기록 3).
+**TF-IDF 직접 구현(요구 §4-2, `src/tfidf.py`)** 카운트·df·tf 는 dict 로 세고 밀 행렬은 최종 어휘에 대해서만 만든다(무제약 어휘 12,905열이면 3,618×12,905 float64 ≈ 374MB — 개발 샌드박스에서 메모리 초과가 나, 2026-10-10 재검증(2GB)에서는 적합. 규모 문제이며, sparse 확장 계획은 갭 표). 수식: `idf = log((n+smooth)/(df+smooth)) + 1`; `sublinear_tf` 는 0이 아닌 칸에만 `1+log(cnt)`; 그 뒤 idf 곱 → 행 L2 정규화. **어휘 선정 규칙도 sklearn 의 것을 재현**했다(`max_features` 가 있으면 정렬→절단, 없으면 절단→정렬 — `text.py` 를 읽고 옮겼다). 동률 처리는 `np.argsort` 기본값(introsort)이어야 sklearn 과 같은 2000개가 고른다(`kind="stable"` 로 두면 집합이 달라져 오차가 `inf` 가 됐다 — 정정 기록 3).
 
 **검색(요구 §4-3)** 질의는 fit 때 고정한 어휘·idf 로 `transform`(어휘 밖 단어만 남으면 0 벡터 → NaN 이 아니라 0 을 반환한다) → 코사인은 `X @ q_norm` 를 NumPy 로 직접 계산. 상위 5건을 `(score, doc_id, snippet)` 으로 반환하고, 스니펫은 쿼리 단어가 처음 등장하는 지점 중심으로 잘라 '왜 걸렸나'가 보이게 한다.
 
@@ -203,7 +204,7 @@ s.search("graphics card memory bandwidth for rendering")
 
 **BoW 의 한계(목표 §3-4)** — 이 실험에서 한계는 세 얼굴로 나타났다. ① **어순·역할**: `doc_id=50` 의 `line` 은 'delay line'(음향 배선)이었지만, 모델에게 graphics 의 렌더링 line 과 같은 열 하나다. BoW 는 "개가 사람을 물었다"와 "사람이 개를 물었다"를 **같은 벡터**로 본다(집합이 같으니 TF 도 같다). ② **반복·길이**: double-norm 붕괴(0.5566) 와 BM25 순위이동(top5 교집합 2/5) 은 '횟수와 길이를 어떻게 세는가'가 순위 그 자체라는 뜻이다. ③ **부정 범위**: `not` 을 살려도 BoW 는 "not good"과 "not bad" 를 같은 열들의 합으로 본다 — 그래서 이 레포는 `not` 을 불용어에서 뺐고, 그것만으로도 +0.27%p 가 생겼다. 개선 순서는 (a) 어휘 통합(형태소·표제어) → (b) 예산을 준 뒤 n-gram → (c) 문맥 임베딩(A6 의 영역. 이 오분류 목록이 그 도입 논거다).
 
-**측정 자체의 한계** — (1) `max_df`+`max_features` 캡이 전처리보다 큰 변수여서, Ablation 의 수치는 '캡 아래에서의 상대 비교'다. 무제약 비교는 밀 행렬로는 불가능하고 scipy.sparse 로 다시 써야 한다(스캐폴드 관례상 넘긴다). (2) 역색인·전체스캔 ms 는 이 샌드박스 CPU 의 Python 루프 비용이 섞인 **상대값**이다. 평균 대신 min-of-5×200 반복으로 줄였지만 런간 ±10% 는 남는다 — 그래서 '몇 배 빠르다' 대신 **증가배율 3개**(문서수·전체스캔·역색인)를 함께 보고, 값은 `bonus.json` 에서만 가져온다. (3) BM25 는 후보 축소 없는 밀 구현(`O(쿼리어휘 × 전문서)`)이라 속도 비교의 상대가 되지 않는다. (4) 오분류 태그는 '어느 항이 결정적이었나'의 분류이지 **원인 그 자체의 증명**이 아니다. (5) NSMC 표본 4,000건은 감성 2클래스라 토크나이저 비교의 절대 수치는 이 도메인 한정이다.
+**측정 자체의 한계** — (1) `max_df`+`max_features` 캡이 전처리보다 큰 변수여서, Ablation 의 수치는 '캡 아래에서의 상대 비교'다. 무제약 12,905열 비교는 밀 행렬 기준 374MB — 개발 샌드박스 메모리 초과(10-10 2GB 재검증에서는 적합)라 이번에는 안 돌렸고, 코퍼스 규모가 크면 scipy.sparse 로 다시 써야 한다(스캐폴드 관례상 미구현 확장으로 유지). (2) 역색인·전체스캔 ms 는 이 샌드박스 CPU 의 Python 루프 비용이 섞인 **상대값**이다. 평균 대신 min-of-5×200 반복으로 줄였지만 런간 ±10% 는 남는다 — 그래서 '몇 배 빠르다' 대신 **증가배율 3개**(문서수·전체스캔·역색인)를 함께 보고, 값은 `bonus.json` 에서만 가져온다. (3) BM25 는 후보 축소 없는 밀 구현(`O(쿼리어휘 × 전문서)`)이라 속도 비교의 상대가 되지 않는다. (4) 오분류 태그는 '어느 항이 결정적이었나'의 분류이지 **원인 그 자체의 증명**이 아니다. (5) NSMC 표본 4,000건은 감성 2클래스라 토크나이저 비교의 절대 수치는 이 도메인 한정이다.
 
 **남은 절차** — ① 실데이터 'AI Hub 한국어 뉴스'(회원가입 필요) 로 §② 표 재현, ② 형태소 트랙이 있는 환경에서 `src/korean.py` 재실행(자동 활성화), ③ 외부 동료평가·Codyssey 공식 평가 확인 → `PROGRESS.md` 갱신.
 
@@ -212,28 +213,35 @@ s.search("graphics card memory bandwidth for rendering")
 | 요구 | 현재 | 부족분 | 계획 |
 |---|---|---|---|
 | §4-1 "한국어: 형태소 분석기 권장" | konlpy·kkma·soynlp·eunjeon 전부 ImportError, `mecab` 없음 → 허용된 Plan B + 차이 실측(+4.25%p / 구분력 −0.0023) | 형태소 3자 비교는 못 돌렸다 | 형태소 환경에서 재실행(자동 활성화) |
-| §4-2 "NumPy 로 TF-IDF 행렬" | 밀 행렬(2000열까지). 무제약 12,905열은 OOM | sparse 로 '내 구현'을 확장하지 않음 | A6·A5 의 행렬 연산과 합쳐 재작성 |
+| §4-2 "NumPy 로 TF-IDF 행렬" | 밀 행렬(2000열까지). 무제약 12,905열 = 374MB — 불가능한 게 아니라 규모 문제(개발 환경 메모리 초과, 10-10 2GB 재검증에서 적합) | sparse 로 '내 구현'을 확장하지 않음 | A6·A5 의 행렬 연산과 합쳐 재작성 |
 | §5 보너스 3 "역색인+복잡도" | 4개 규모·배율 4.31×→24.49×(증가 12.24× vs 2.15×)·AND 유실 43~50건까지 실측 | OR+점수화 하이브리드는 없음 | 실데이터 검색기에서 재사용 |
 | 데이터셋 종류 | 20ng(4클래스) + NSMC | 원문이 예시로 든 AI Hub 한국어 뉴스는 회원가입 필요 | M 과정에서 재현 |
 | 외부 동료평가·공식 평가 | 미확인 | 이 레포에서 알 수 없음 | 플랫폼 확인 후 `PROGRESS.md` |
 
-## 정정 기록 (2026-10-06 · probe → 구현)
+## 정정 기록 (2026-10-06 · probe → 구현 · 2026-10-10 재검증)
 
-`studylog/experiments/RESULTS.md` 의 기대값이 구현에서 뒤집힌 것들이다. 조용히 고치지 않고 남긴다.
+`studylog/experiments/RESULTS.md` 의 기대값이 구현에서 뒤집힌 것들이다. 조용히 고치지 않고 남긴다. (8~14번은 2026-10-10 독립 재검증 — 산출물을 믿지 않고 원문·코드·reports 를 다시 대조한 결과 — 에서 발견한 것들이다.)
 
 1. **"bigram 은 도움이 될 것(예상)" → 예산을 고정하면 −0.6%p, 예산을 늘리면 −1.25%p, 기본 설정에선 +0.28%p.** 세 값이 전부 나왔고, 부호는 설정에 종속된다. 즉 이 질문은 '특성 유형'이 아니라 '특성 예산'과 섞여 있었다. 04-plan 의 남은 질문을 이렇게 닫는다.
 2. **"BM25 의 `b`(길이 정규화)는 효과가 작다(합성 5/5)" → 실데이터는 top5 교집합 2/5, 길이 CV 3.363.** 짧고 긴 게 섞인 코퍼스에서는 b 가 순위를 크게 흔든다. probe 의 결론은 코퍼스 성질이었다.
 3. `max_features` 동률 처리를 `np.argsort(..., kind="stable")` 로 뒀더니 sklearn 과 **다른 2000개**가 골라져 오차가 `inf` 가 됐다. sklearn 은 기본 `argsort`(introsort)를 쓴다 → 되돌렸다. *검증 실패의 원인은 수식이 아니라 관례였다*(studylog Day 1 의 교훈이 여기서 재발).
-4. **불용어 목록에서 `not·no·nor` 를 제거한 채로 1번 결론을 냈었다.** 세 단어를 빼고 재실행하니 bigram 의 부호가 2000열에서 −0.6%p → **+0.28%p 로 뒤집혔고**, 1번·정정 1의 서술이 전부 바뀌었다. **문서 결론 하나가 리스트 오타에 걸려 있었다**는 게 이 미션에서 얻은 가장 비싼 교훈이고, 그래서 목록의 예외는 주석이 아니라 검사(`test_tokenizer_rules`)로 고정했다.
+4. **`not·no·nor` 가 불용어 목록에 **들어 있는 채로** 1번 결론을 냈었다** (의도와 반대로 목록 맨 끝에 붙여넣은 채로). 세 단어를 빼고 재실행하니 bigram 의 부호가 2000열에서 −0.6%p → **+0.28%p 로 뒤집혔고**, 1번·정정 1의 서술이 전부 바뀌었다. **문서 결론 하나가 리스트 오타에 걸려 있었다**는 게 이 미션에서 얻은 가장 비싼 교훈이고, 그래서 목록의 예외는 주석이 아니라 검사(`test_tokenizer_rules`)로 고정했다.
 5. `the` 가 목록에서 빠져 있었다(추가 후 최고 acc 는 0.9088 로 사실상 그대로 — `max_df=0.85` 가 이미 잘라낸 단어라 '결과 없는 수정'이었다. 이유가 표에 없으면 수정도 증거도 없다).
 6. **README 의 보너스·사례 숫자 6개가 지난 런의 파일에서 복사된 채 남아 있었다** — 0.170ms/2.245ms(→ 0.152/1.862), p50·p90 51·209(→ 52·215), log·double 의 macro F1 0.9101/0.5019(→ 0.9103/0.5016), 합성 오차 1.665e-16(→ 1.110e-16), 그리고 `doc_id=50` 의 pred 와 단어 목록(→ `comp.graphics` 의 `line/d/systems`). 사람이 재실행 뒤에 리포트를 고칠 때 **새 숫자만 보이고 바뀐 숫자는 안 보인다**. 그래서 `scripts/cross_check_readme.py` 를 만들어 [자체] 12로 박았다(전수 대조 + 핵심 26개는 키 경로로 대조 + 지어낸 숫자를 심어 self-test) · 안(A) '예시 출력' 은 코드블록이라 전수 대조가 스캔하지 못하므로 `search.json` 의 질의·상위 목록과 별도로 대조한다 — 터미널 출력이 사람이 손으로 옮겨 붙이는 마지막 영역이다. `검수:예외`(지난 런의 값이라 이 레포의 reports 에는 없다 — 그래서 오히려 검사가 잡아야 하는 것들이다).
 7. 스캐폴드의 `tests/conftest.py` 는 `src/data_gen.py` 를 보면 자동으로 돌린다(A5 계열 관례). A4-1 의 생성기는 `src/corpus.py` 이고, bootstrap 은 `scripts/run_all.py` 가 담당한다(conftest 가 그 파일을 우선 실행한다).
+8. **불용어 목록에 중복어가 하나 있었다** — `other` 가 2회 등재되어 "79단어"(토큰 개수)는 실제 셋 기준 **78단어**였다. 중복 제거 후 재검증(2026-10-10)에서 frozenset 이 불변임을 확인해 **모든 실험 수치는 그대로**다(바뀐 것 = `preprocess_samples.json` 의 `불용어_영어개수` 79→78). 문서의 "79단어" 표기(README·studylog 03·05·learning-map)를 78으로 교정.
+9. **산출물 수 표기 교정** — `run_all` 이 실제로 만드는 JSON 은 **9종**(완료 메시지는 8개만 나열해 `preprocess_samples` 가 빠졌다 → 메시지도 고침)이고, `reports/` 전체는 **11개(10 JSON + `analysis.md` 1)**다. README "reports/*.json 8종" → "9종"·"reports/ 9종" → "11종", 추적표 §4-1 판정 "[원문] 8건" → "7건"(4-1 런타임 검사 실제 개수: 4-1a×2·4-1b·4-1c·4-1d·4-1e·참고3)으로 교정. 같은 오류가 taskmap PROGRESS 의 "reports 9종" 셀에도 있어 11종으로 교정.
+10. **§4-1 "불용어/동의어 처리 기준" 중 동의어 기준이 한 줄도 없었다** — 원문이 요구한 '근거 서술' 의 절반에 대응 문장이 없던 것이다. §전처리 설계 근거에 "표면형 유지(사전·줄임·lemma 통합 없음)" 기준 + 근거 2가지 + 한국어 어미 축약(+4.25%p/구분력 −0.0023) 정량 근거를 추가.
+11. **"무제약 12,905열 OOM" 은 환경 의존적 사실이었다** — 2026-10-10 재검증(2GB)에서 dense 3,618×12,905(≈374MB) 는 정상 생성됨. "OOM·불가능" 절대표기 3곳(`tfidf.py` docstring·갭 표·§③ 한계 (1))을 "개발 샌드박스 메모리 초과, 2GB 재검증 머신에서는 적합 — 규모 문제" 로 교정.
+12. **안(B) 예시 주석의 스니펫이 커밋된 리포트와 달랐다** — README 주석은 앞 `…` 이 빠진 절단본(`…present itself wh`)이었고, `search.json` 3번째 질의의 실제 값은 `…present itself while re` 다. `search.json` 의 값과 바이트 단위로 동일하게 교정.
+13. **정정 기록 4 의 첫 문장이 사실과 반대로 적혀 있었다** — "제거한 채로 결론"이 아니라 1차 결론 시 세 단어는 **목록 안에 있었다**(RESULTS·studylog 03/05 기록과 대조해 교정). 정정 항목도 사람 글이라 같은 오류가 생긴다는 증거다.
+14. **`preprocess.py` 의 목록 주석이 자기모순이었다** — "넣되 … / 제외했다" 가 4행에 걸쳐 뒤섞여 실제 상태를 읽을 수 없었다. "의도적 미등재 + 검사로 고정" 으로 한 서술로 재작성.
 
 ## 요구 ↔ 산출물 ↔ 게이트
 
 | 원문 조항 | 구현·증거 | 판정 |
 |---|---|---|
-| §4-1 데이터 ≥500·정제·토큰화·불용어 정의·**근거 서술** | `src/corpus.py`·`src/preprocess.py`(79단어)·`reports/preprocess_samples.json`·README §전처리 설계 근거 | [원문] 8건 · **G2** 6변형 |
+| §4-1 데이터 ≥500·정제·토큰화·불용어 정의·**근거 서술** | `src/corpus.py`·`src/preprocess.py`(78단어)·`reports/preprocess_samples.json`·README §전처리 설계 근거 | [원문] 7건 · **G2** 6변형 |
 | §4-2 NumPy TF-IDF + **1e-6 검증** + 설정 명시 | `src/tfidf.py`(`idf_vector` 분리)·`reports/verify.json`·README §검증 설정 | **G1** 5.551e-16 · 대조군 3종 |
 | §4-3 쿼리 벡터·코사인 직접·상위5(점수/ID/스니펫) | `src/search.py`(`X @ q`)·`reports/search.json`·`figures/06_query_scores.png` | 코사인 2.220e-16 ≤1e-10 |
 | §4-4 LR/SVC·8:2·rs 고정·acc/F1·**혼동행렬 시각화**·오분류 ≥5·BoW 연결 | `src/classify.py`·`reports/classify.json`·`figures/01_confusion_*.png` | **G3** 66건·6유형 |
