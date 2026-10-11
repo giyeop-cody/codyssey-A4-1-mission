@@ -1,9 +1,9 @@
 {
   "source": {
-    "\ucd9c\ucc98": "\uce90\uc2dc(data/20ng.json)",
-    "\ub77c\uc774\uc120\uc2a4": "BSD-like, sklearn \ub0b4\uc7a5 fetcher (20 Newsgroups, Ken Lang)",
-    "\uc6d0\uc2dc\ubb38\uc11c\uc218": 3864,
-    "\uc815\uc81c\ud6c4_\ubb38\uc11c\uc218": 3618,
+    "출처": "캐시(data/20ng.json)",
+    "라이선스": "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)",
+    "원시문서수": 3864,
+    "정제후_문서수": 3618,
     "min_chars": 60,
     "n_docs_cap": 4000
   },
@@ -79,5 +79,6 @@
       "cosine_max_error": 0.0,
       "top5_matches": true
     }
-  ]
+  ],
+  "license_correction": "2026-10-12: sklearn fetcher BSD does not establish the underlying 20 Newsgroups corpus license. Historical measurements are retained; no fresh full corpus run due to source HTTP 403."
 }

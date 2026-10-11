@@ -1,0 +1,8 @@
+{
+  "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz",
+  "sklearn_url": "https://ndownloader.figshare.com/files/5975967",
+  "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610",
+  "bytes": 14464277,
+  "checksum_matches_sklearn": true,
+  "scope": "Original archive restored; corpus oracle is a separate execution."
+}

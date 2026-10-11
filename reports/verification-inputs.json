@@ -5,6 +5,11 @@
       "url": "https://raw.githubusercontent.com/e9t/nsmc/eafdd77e310f399a4d0083a58ade40b55a5a308d/ratings_train.txt",
       "sha256": "e03b7d14e9e41be8d464a28057cd25d7396c53e67aa7fd5f7e552c59b0ee2940",
       "bytes": 14628807
+    },
+    {
+      "path": "data/20news-bydate.tar.gz",
+      "url": "https://people.csail.mit.edu/jrennie/20Newsgroups/20news-bydate.tar.gz",
+      "sha256": "8f1b2514ca22a5ade8fbb9cfa5727df95fa587f4c87b786e15c759fa66d95610"
     }
   ]
 }
