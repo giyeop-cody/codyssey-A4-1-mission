@@ -61,7 +61,7 @@ class Searcher:
 
     def hits(self, query: str, topk: int = TOPK) -> list[Hit]:
         q = l2_normalize(self.query_vector(query).reshape(1, -1))[0]
-        s = self.X @ q
+        s = cosine(q, self.X)
         order = np.argsort(-s, kind="stable")[:topk]
         terms = tokenize(query, self.cfg)
         out = []
@@ -101,7 +101,7 @@ def verify(s: Searcher, queries: list[str]) -> dict:
     rows, worst = [], 0.0
     for q in queries:
         v = l2_normalize(s.query_vector(q).reshape(1, -1))
-        mine = s.X @ v[0]
+        mine = cosine(v[0], s.X)
         ref = cosine_similarity(v, s.X).ravel()
         err = float(np.abs(mine - ref).max())
         worst = max(worst, err)
