@@ -12,9 +12,9 @@
         "sci.space": 931,
         "talk.politics.guns": 865
       },
-      "출처": "캐시(data/20ng.json)",
+      "출처": "sklearn fetch_20newsgroups(subset='all', remove=headers/footers/quotes)",
       "라이선스": "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)",
-      "캐시": "/home/user/work/codyssey-A4-1-mission/data/20ng.json"
+      "캐시": "/Users/rlduq19938319/Downloads/codyssey/codyssey/A4-1/data/20ng.json"
     },
     {
       "코퍼스": "nsmc",
@@ -26,9 +26,9 @@
         "부정": 1992,
         "긍정": 2008
       },
-      "출처": "캐시(data/nsmc.json)",
+      "출처": "e9t/nsmc ratings_train.txt",
       "라이선스": "CC BY-NC 4.0 (e9t/nsmc)",
-      "캐시": "/home/user/work/codyssey-A4-1-mission/data/nsmc.json"
+      "캐시": "/Users/rlduq19938319/Downloads/codyssey/codyssey/A4-1/data/nsmc.json"
     }
   ],
   "실패": 0

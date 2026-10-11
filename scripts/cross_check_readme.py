@@ -45,6 +45,9 @@ INLINE = re.compile(r"-?\d+\.?\d*(?:[eE][-+]?\d+)?")
 
 
 def fmts(v: float) -> set:
+    import math
+    if not math.isfinite(v):
+        return set()  # overflowed derived formatting is not numeric evidence
     out = {f"{v:.{d}f}" for d in range(0, 7)} | {f"{v:,.{d}f}" for d in range(0, 4)}
     out |= {f"{v:.1e}", f"{v:.2e}", f"{v:.3e}", f"{v:.4e}"}
     if abs(v - round(v)) < 1e-12:
@@ -56,6 +59,9 @@ def numbers_in(obj, acc):
     if isinstance(obj, bool):
         return
     if isinstance(obj, (int, float)):
+        import math
+        if not math.isfinite(float(obj)):
+            raise ValueError("non-finite numeric report value")
         acc.append(float(obj))
     elif isinstance(obj, dict):
         for v in obj.values():
@@ -64,9 +70,14 @@ def numbers_in(obj, acc):
         for v in obj:
             numbers_in(v, acc)
     elif isinstance(obj, str):
+        if re.fullmatch(r"[0-9a-fA-F]{40,64}", obj):
+            return  # source/commit SHA is an identifier, not a measurement
         for m in INLINE.finditer(obj):
             try:
-                acc.append(float(m.group()))
+                import math
+                value = float(m.group())
+                if math.isfinite(value):
+                    acc.append(value)
             except ValueError:
                 pass
 

@@ -1,0 +1,22 @@
+{
+  "mission": "A4-1",
+  "source": {
+    "taskmap_commit": "e032f3468fab2ee1922e7219f8864a3f8c5c1150",
+    "evalmap_commit": "f1bafa175c06d0f1e7bc34ba3de99db3d5cf18f6",
+    "task_sha256": "e13752df45f19c76fdb925888b4f10d1caed65698bb0be4552482022fd2505c1",
+    "evaluation_sha256": "cc836fe86af11c678817b3ac7750690685077ae7e124c9d0cd95ca070bbe4b1b"
+  },
+  "exact_question_count": 16,
+  "tests": {
+    "mission": "A4-1",
+    "command": "python -m pytest -q",
+    "exit_code": 0,
+    "summary": [
+      "25 passed in 4.93s"
+    ]
+  },
+  "verification_scope": "25 tests 통과. 실제20NG3618문서/NSMC4000문서 원본을 확보했고 독립 sklearn TF-IDF/cosine 대조가 일치했다. 새 출처 SHA를 문서 숫자로 읽어 오버플로하던 검증기를 수정했다. 해시는 식별자로 처리하고 보고서의 비유한 수치 자체는 명시적 오류로 거부한다.",
+  "all_requirements_certified": false,
+  "remaining": [],
+  "verification_scope_complete": true
+}

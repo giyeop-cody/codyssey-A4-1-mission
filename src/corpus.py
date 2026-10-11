@@ -17,9 +17,9 @@ import numpy as np
 from _common import DATA, SEED, sha256
 
 CATS20 = ["comp.graphics", "rec.sport.baseball", "sci.space", "talk.politics.guns"]
-NSMC_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_train.txt"
+NSMC_URL = "https://raw.githubusercontent.com/e9t/nsmc/eafdd77e310f399a4d0083a58ade40b55a5a308d/ratings_train.txt"
 NSMC_LICENSE = "CC BY-NC 4.0 (e9t/nsmc)"
-NG_LICENSE = "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)"
+NG_LICENSE = "20 Newsgroups (Ken Lang); sklearn fetcher license does not establish corpus license"
 
 
 @dataclass
@@ -69,7 +69,8 @@ def load_20ng(n_docs: int = 4000, min_chars: int = 60) -> Corpus:
         from sklearn.datasets import fetch_20newsgroups
         try:
             d = fetch_20newsgroups(subset="all", categories=CATS20,
-                                   remove=("headers", "footers", "quotes"), random_state=SEED)
+                                   remove=("headers", "footers", "quotes"), random_state=SEED,
+                                   data_home=str(DATA / "sklearn"))
         except Exception as exc:                      # 오프라인·차단 → 합성 대체
             raise RuntimeError(f"20ng 다운로드 실패({type(exc).__name__}: {exc}) → synthetic 사용") from exc
         rows = []
