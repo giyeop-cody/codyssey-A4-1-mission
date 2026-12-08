@@ -160,8 +160,11 @@ def plot(cm: np.ndarray, per: list[dict], names: list[str], acc: float, tag: str
     return {"confusion": f"figures/01_confusion_{tag}.png", "metrics": f"figures/02_metrics_{tag}.png"}
 
 
-def main(corpus_name: str = "auto", **caps) -> dict:
-    """같은 TF-IDF 특성 위에서 LR·LinearSVC 를 비교하고 오분류 원인을 태깅한다."""
+def main(corpus_name: str = "auto", save: bool = True, **caps) -> dict:
+    """같은 TF-IDF 특성 위에서 LR·LinearSVC 를 비교하고 오분류 원인을 태깅한다.
+
+    save=False 면 reports/·figures/ 를 쓰지 않는다 — CLI(`main.py --classify`)가 커밋된 리포트를 덮어쓰지 않게.
+    """
     import corpus as corpus_mod
     c = corpus_mod.load(corpus_name)
     m = TfidfModel(**{"min_df": 3, "max_df": 0.85, "max_features": 2000, **caps})
@@ -182,6 +185,8 @@ def main(corpus_name: str = "auto", **caps) -> dict:
     out["오분류"] = analyze_errors(terms=m.terms, X=X, y=c.labels, texts=c.texts, tok_docs=tok_docs,
                                  est=lr["_est"], tr=lr["_tr"], te=lr["_te"], pred=lr["_pred"],
                                  label_names=c.label_names)
+    if not save:
+        return out
     out["figure_LR"] = plot(np.array(lr["혼동행렬"]), lr["클래스별"], c.label_names, lr["accuracy"], "lr")
     out["figure_linearsvc"] = plot(np.array(runs["linearsvc"]["혼동행렬"]), runs["linearsvc"]["클래스별"],
                                    c.label_names, runs["linearsvc"]["accuracy"], "linearsvc")

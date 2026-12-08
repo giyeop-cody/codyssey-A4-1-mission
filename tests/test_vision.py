@@ -7,6 +7,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
 import vision  # noqa: E402
 from tfidf import TfidfModel, l2_normalize  # noqa: E402
@@ -82,3 +83,13 @@ def test_한글_질의는_영어_문서에_닿지_않는다():
     ko_en, en_ko = t["교차언어_top5"]["ko→en"], t["교차언어_top5"]["en→ko"]
     assert ko_en["대상"] >= 10 and ko_en["점수0"] == ko_en["대상"] and ko_en["top5"] == 0
     assert en_ko["top5"] > 0 and en_ko["점수0"] < en_ko["대상"]
+
+
+def test_CLI_분류는_커밋된_리포트를_덮어쓰지_않는다(tmp_path, monkeypatch):
+    """main.py --classify 는 출력만 한다. 예전에는 reports/classify.json·figures 를 덮어써서 이후 자가채점이 실패했다."""
+    import importlib
+    import main as cli
+    before = {p: p.read_bytes() for p in [ROOT / "reports" / "classify.json", ROOT / "figures" / "01_confusion_lr.png"]}
+    importlib.reload(cli)
+    assert cli.main(["--classify", "--corpus", "synthetic"]) == 0
+    assert all(p.read_bytes() == b for p, b in before.items())

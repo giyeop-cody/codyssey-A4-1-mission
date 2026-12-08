@@ -26,7 +26,7 @@ AI/SW 심화 · 자연어 처리(NLP) 미션 A4-1 제출물. 토큰화, TF-IDF, 
 8. [한계와 정직한 메모](#8-한계와-정직한-메모)
 9. [가설 검증과 수정 (정정 기록)](#9-가설-검증과-수정-정정-기록)
 10. [평가 항목 답변과 재검증 기록](#10-평가-항목-답변과-재검증-기록)
-- [부록. Codyssey 연결](#부록-codyssey-연결)
+- [부록: 🔗 Codyssey 연결](#-codyssey-연결)
 
 ---
 
@@ -115,11 +115,11 @@ s.search("graphics card memory bandwidth for rendering")
 ```
 
 ```bash
-.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (32 passed)
+.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (33 passed)
 ```
 
 ```bash
-MISSION_STRICT=1 .venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (32 passed · skip 0)
+MISSION_STRICT=1 .venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (33 passed · skip 0)
 ```
 
 추가 실험(6절)은 네트워크로 arXiv·위키백과를 받는다(약 10분, 위키백과가 요청 속도를 제한한다).
@@ -159,7 +159,7 @@ scripts/
   cross_check_readme.py       README 숫자 ↔ reports/*.json 전수 대조
   fetch_data.py               20ng · NSMC 캐시
   fetch_vision.py             (추가 실험) arXiv · 위키백과 수집, 출처 목록(ID·URL·라이선스)만 레포에 남김
-tests/                        sklearn 동치 · 게이트 · 레포 형태 · 자가채점 · 추가 실험 (32개)
+tests/                        sklearn 동치 · 게이트 · 레포 형태 · 자가채점 · 추가 실험 (33개)
 reports/                      모든 숫자의 출처(JSON) + analysis.md(전체 표)
 figures/                      혼동행렬 · 지표 · Ablation · 보너스 · 한국어 · 검색 점수 · 추가 실험 그림
 docs/
@@ -468,7 +468,7 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 ## 8. 한계와 정직한 메모
 
 - **공식 완료는 미확인이다.** 이 레포의 '통과'는 코드와 자체 검사 결과다. Codyssey 공식 평가와 외부 동료평가 결과는 이 레포에서 알 수 없다.
-- **현재 상태(2026-12-08).** 게이트 3/3 PASS(`reports/gates.json`) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 32 passed(skip 0, STRICT 모드 포함). 데이터 없이 새로 clone 한 상태에서도 같은 결과다.
+- **현재 상태(2026-12-08).** 게이트 3/3 PASS(`reports/gates.json`) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 33 passed(skip 0, STRICT 모드 포함). 데이터 없이 새로 clone 한 상태에서도 같은 결과다.
 - **숫자는 그 런의 스냅샷이다.** 다시 돌리면 소요초·ms·배율이 바뀌고 `cross_check_readme.py` 가 실패한다. 그때는 README 를 새 런에 맞춰 다시 쓴다.
 - **추가 실험의 정답은 사전이 정했다.** 사람이 판정한 관련성이 아니다. arXiv '최신 논문' 표본은 수집 시점에 따라 달라지므로, 같은 표본은 `fetch_vision.py --from-manifest` 로 ID 목록에서 다시 받는다(6절, 기준 문서 §4).
 - **`.git` 유실 사고가 한 번 있었다.** 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 역사가 다시 연속이다(`git log` 로 확인).
@@ -516,6 +516,7 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 12. **안(B) 예시 주석의 스니펫이 커밋된 리포트와 달랐다** — README 주석은 앞 `…` 이 빠진 절단본(`…present itself wh`)이었고, `search.json` 3번째 질의의 실제 값은 `…present itself while re` 다. `search.json` 의 값과 바이트 단위로 동일하게 교정.
 13. **정정 기록 4 의 첫 문장이 사실과 반대로 적혀 있었다** — "제거한 채로 결론"이 아니라 1차 결론 시 세 단어는 **목록 안에 있었다**(RESULTS·studylog 03/05 기록과 대조해 교정). 정정 항목도 사람 글이라 같은 오류가 생긴다는 증거다.
 14. **`preprocess.py` 의 목록 주석이 자기모순이었다** — "넣되 … / 제외했다" 가 4행에 걸쳐 뒤섞여 실제 상태를 읽을 수 없었다. "의도적 미등재 + 검사로 고정" 으로 한 서술로 재작성.
+15. **README 가 안내한 `main.py --classify` 가 커밋된 리포트를 덮어썼다** (2026-12-08 제출 전 점검). 새 가상환경에서 이 명령을 합성 코퍼스로 돌리자 `reports/classify.json`·혼동행렬 그림이 합성 데이터 결과로 바뀌었다. 그 뒤 자가채점의 README 숫자 대조가 실패했다. CLI 는 이제 출력만 하고(`classify.main(save=False)`), 리포트는 `run_all.py` 만 쓴다. `tests/test_vision.py` 의 회귀 테스트로 고정했다.
 
 ---
 
@@ -526,8 +527,6 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 - 학습·결정 기록: [codyssey-A4-1-studylog](https://github.com/giyeop-cody/codyssey-A4-1-studylog) (probe·계획·결정 로그가 이 레포의 선행 문서다) · 일정과 게이트: [`docs/learning-map.md`](docs/learning-map.md)
 
 ---
-
-## 부록. Codyssey 연결
 
 <!-- codyssey-links:start -->
 ## 🔗 Codyssey 연결

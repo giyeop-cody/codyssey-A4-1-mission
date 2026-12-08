@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.classify:
         import classify
-        out = classify.main(a.corpus, **caps)
+        out = classify.main(a.corpus, save=False, **caps)   # 출력만 — 커밋된 reports/ 를 덮어쓰지 않는다
         print(json.dumps({"비교": out["비교"], "상위_혼선3": out["상위_혼선3_LR"],
                           "오분류건수": out["오분류"]["오분류건수"], "유형집계": out["오분류"]["유형집계"]},
                          ensure_ascii=False, indent=2))
