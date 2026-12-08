@@ -1,5 +1,6 @@
 """레포 꼴 검사 — 항상 실행된다(구현 여부와 무관하게 지켜야 할 것)."""
 import pathlib
+import re
 import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -12,9 +13,18 @@ def test_READM_존재하고_실행법포함():
     assert "실행" in t, "README에 실행 방법이 있어야 한다"
 
 
-def test_학습맵_존재():
-    p = ROOT / "docs" / "learning-map.md"
-    assert p.exists() and "게이트" in p.read_text(encoding="utf-8")
+def test_게이트_표가_README에_있다():
+    t = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert all(g in t for g in ("G1", "G2", "G3")) and "게이트" in t
+
+
+def test_제출물만_있다():
+    """제출 레포에는 제출물만 둔다 — 개인 학습기록·과정 허브로 가는 링크나 발췌본이 없어야 한다."""
+    banned = re.compile(r"studylog|codyssey-taskmap|learning-map|학습맵|학습 맵|학습기록")
+    files = [ROOT / "README.md", ROOT / "main.py"] + [p for d in ("src", "scripts", "tests", "docs")
+             for p in (ROOT / d).rglob("*") if p.suffix in (".py", ".md") and p.name != "test_repo_shape.py"]
+    hits = [str(p.relative_to(ROOT)) for p in files if banned.search(p.read_text(encoding="utf-8"))]
+    assert not hits, f"개인 기록 참조가 남아 있다: {hits}"
 
 
 def test_데이터를_커밋하지_않는다():

@@ -3,7 +3,7 @@
   "n_docs": 4000,
   "라이선스": "CC BY-NC 4.0 (e9t/nsmc)",
   "환경": {
-    "java": "openjdk version \"11\" 2018-09-25",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
     "시도": {
       "kkma": "ImportError(No module named 'kkma')",
       "soynlp": "ImportError(No module named 'soynlp')",

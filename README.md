@@ -2,12 +2,12 @@
 
 AI/SW 심화 · 자연어 처리(NLP) 미션 A4-1 제출물. 토큰화, TF-IDF, 코사인 유사도를 NumPy 로 직접 구현하고, scikit-learn `TfidfVectorizer` 와 1e-6 이내로 같은지 검증했다. 그 위에 문서 검색(상위 5건)과 분류(LogisticRegression · LinearSVC)를 만들었다. 데이터는 20 Newsgroups 4개 카테고리 3,618문서다. 미션의 질문은 "단어의 출현 빈도만으로 문서의 의미를 파악할 수 있는가?"이고, 그 답을 숫자로 냈다.
 
-**한 줄 결론.** 주제마다 쓰는 단어가 다르면 빈도만으로 충분하다. 직접 구현한 TF-IDF 는 sklearn 과 최대 5.551e-16 차이로 같고, 분류 accuracy 는 0.9088 이다. 하지만 **같은 뜻을 다른 단어로 쓰면 만나지 못한다.** 비전 논문 코퍼스에서 `canny` 로 검색하면, 그 단어를 쓰지 않은 같은 개념(edge detection) 논문의 교차 재현율이 0.0 이었다. 이것이 BoW 의 한계다.
+**한 줄 결론.** 주제마다 쓰는 단어가 다르면 빈도만으로 충분하다. 직접 구현한 TF-IDF 는 sklearn 과 최대 4.441e-16 차이로 같고, 분류 accuracy 는 0.9116 이다. 하지만 **같은 뜻을 다른 단어로 쓰면 만나지 못한다.** 비전 논문 코퍼스에서 `canny` 로 검색하면, 그 단어를 쓰지 않은 같은 개념(edge detection) 논문의 교차 재현율이 0.0 이었다. 이것이 BoW 의 한계다.
 
-- **검증.** 내 토크나이저를 sklearn 에 그대로 넣고 3가지 설정을 비교했다. 최대절대오차는 5.551e-16 / 2.220e-16 / 0.000e+00 이다. 검사가 진짜로 틀린 것을 잡는지도 확인했다. 일부러 어휘 순서를 바꾸거나 idf 의 `+1` 을 빼면 검사가 실패한다.
-- **분류와 오분류.** LR accuracy 0.9088 · macro F1 0.9090. 오분류 66건의 원인을 가중치 분해로 단어 단위까지 쪼갰다. 7건은 사례별로 BoW 한계와 연결했다(5.2절).
-- **전처리 근거.** 전처리 규칙 6가지를 바꿔 가며 같은 조건에서 비교했다(Ablation). 구두점을 남기면 accuracy 가 0.8798 로 가장 낮았다.
-- **추가 실험 (6절).** 같은 구현을 비전 논문 초록 3,097건과 위키백과 ko/en 문서에 다시 썼다. 동의어·다의어·교차언어 한계를 쟀고, 의사 연관 피드백(PRF)이 교차 재현율을 0.3042 → 0.4835 로 되돌렸다.
+- **검증.** 내 토크나이저를 sklearn 에 그대로 넣고 3가지 설정을 비교했다. 최대절대오차는 4.441e-16 / 1.665e-16 / 0.000e+00 이다. 검사가 진짜로 틀린 것을 잡는지도 확인했다. 일부러 어휘 순서를 바꾸거나 idf 의 `+1` 을 빼면 검사가 실패한다.
+- **분류와 오분류.** LR accuracy 0.9116 · macro F1 0.9118. 오분류 64건의 원인을 가중치 분해로 단어 단위까지 쪼갰다. 7건은 사례별로 BoW 한계와 연결했다(5.2절).
+- **전처리 근거.** 전처리 규칙 6가지를 바꿔 가며 같은 조건에서 비교했다(Ablation). 기본 전처리가 가장 높았고(0.9116), 아무것도 지우지 않으면(lower 만) 0.8826 으로 가장 낮았다. 불용어는 공개 목록(NLTK)에 묶은 규칙으로 정했다.
+- **추가 실험 (6절).** 같은 구현을 비전 논문 초록 3,097건과 위키백과 ko/en 문서에 다시 썼다. 동의어·다의어·교차언어 한계를 쟀고, 의사 연관 피드백(PRF)이 교차 재현율을 0.3053 → 0.4829 로 되돌렸다. 정답을 정한 개념 사전도 따로 판정해 감사했다(사전 정답 정밀도 0.82).
 - **이 README 의 숫자는 모두 `reports/*.json` 에서 나온다.** 그 파일은 `scripts/run_all.py`(본 실험)와 `src/vision.py`(추가 실험)가 만든다. `scripts/cross_check_readme.py` 가 숫자를 전수 대조한다. 손으로 채운 숫자는 없다.
 
 ![혼동행렬 — LogisticRegression (카운트 + 행 정규화)](figures/01_confusion_lr.png)
@@ -25,8 +25,6 @@ AI/SW 심화 · 자연어 처리(NLP) 미션 A4-1 제출물. 토큰화, TF-IDF, 
 7. [요구사항 대조표](#7-요구사항-대조표)
 8. [한계와 정직한 메모](#8-한계와-정직한-메모)
 9. [가설 검증과 수정 (정정 기록)](#9-가설-검증과-수정-정정-기록)
-10. [평가 항목 답변과 재검증 기록](#10-평가-항목-답변과-재검증-기록)
-- [부록: 🔗 Codyssey 연결](#-codyssey-연결)
 
 ---
 
@@ -58,22 +56,22 @@ Windows 는 `python -m venv .venv` 로 만들고, 이 문서의 `.venv/bin/pytho
 .venv/bin/python main.py --query "rocket launch to the international space station" --topk 5
 ```
 
-예시 출력(2026-10-06, 이 환경의 실제 stdout):
+예시 출력(2026-12-08, 이 환경의 실제 stdout):
 
 ```text
 $ python main.py --query "rocket launch to the international space station" --topk 5
 [index] 20ng · 3618문서 · 어휘 2000열 (min_df=3, max_df=0.85, max_features=2000)
 
 질의: 'rocket launch to the international space station'
-  [1] score=0.3572  doc_id=1137  label=sci.space
+  [1] score=0.3651  doc_id=1137  label=sci.space
       commercial space news/space technology investor number 22 this is number twenty-two in an irregular series on commercial space activities. t
-  [2] score=0.3517  doc_id=3523  label=sci.space
+  [2] score=0.3621  doc_id=3523  label=sci.space
       : >the single launch core station concept. a shuttle external tank and solid : >rocket boosters would be used to launch the station into orb
-  [3] score=0.3417  doc_id=2503  label=sci.space
+  [3] score=0.3388  doc_id=2503  label=sci.space
       a brief political/cultural item. radio station wgms in washington is a classical music station with a large audience among high officials (e
-  [4] score=0.3126  doc_id=2988  label=sci.space
+  [4] score=0.3135  doc_id=2988  label=sci.space
       …ver. many of the topics recently discussed on sci.space are covered in this. gibbons outlines space station redesign guidance dr. john h. g
-  [5] score=0.3066  doc_id=893   label=sci.space
+  [5] score=0.3078  doc_id=893   label=sci.space
       ------- blind-carbon-copy to: spacenews@austen.rand.org, cti@austen.rand.org subject: white house outlines options for station, russian coop
 ```
 
@@ -90,8 +88,8 @@ c = corpus_mod.load("auto")
 s = Searcher(c.texts, labels=c.labels, label_names=c.label_names,
              min_df=3, max_df=0.85, max_features=2000)
 s.search("graphics card memory bandwidth for rendering")
-# 1번째 = (0.4491, 1524, '…"invalid normal array" error 3ds gives you while rendering? it seems to present itself while re')
-# len == topk · 내림차순 · (score, doc_id, text_snippet) — reports/search.json 3번째 질의와 같은 값, 즉 이 예시도 리포트에 있다
+# 1번째 = (0.4833, 3527, "yes. there are many methods of rendering, raytracing is one of them. you didn't say what you mean by …")
+# len == topk · 내림차순 · (score, doc_id, text_snippet) — 점수·doc_id 는 reports/search.json 3번째 질의와 같다(리포트의 스니펫은 96자로 잘라 저장)
 ```
 
 형식(3-tuple·topk·내림차순)은 `tests/test_vs_sklearn.py::test_search_signature` 가 검사한다.
@@ -99,7 +97,7 @@ s.search("graphics card memory bandwidth for rendering")
 ### 실험 재현
 
 ```bash
-.venv/bin/python scripts/run_all.py              # 본 실험 전체: reports/*.json 9종 · figures 8장 · analysis.md (실측 76.5s)
+.venv/bin/python scripts/run_all.py              # 본 실험 전체: reports/*.json 9종 · figures 8장 · analysis.md (실측 72.1s)
 ```
 
 ```bash
@@ -115,11 +113,11 @@ s.search("graphics card memory bandwidth for rendering")
 ```
 
 ```bash
-.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (33 passed)
+.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (35 passed)
 ```
 
 ```bash
-MISSION_STRICT=1 .venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (33 passed · skip 0)
+MISSION_STRICT=1 .venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (35 passed · skip 0)
 ```
 
 추가 실험(6절)은 네트워크로 arXiv·위키백과를 받는다(약 10분, 위키백과가 요청 속도를 제한한다).
@@ -143,7 +141,7 @@ main.py                       안(A) CLI: --query/--topk · --json · --classify
 src/
   _common.py                  경로, SEED(유일한 시드 리터럴), 미션 최소치 상수(500문서·1e-6·top5·오분류 5건)
   corpus.py                   20 Newsgroups / NSMC / 합성 코퍼스 로드, 정제(헤더·인용 제거, 60자 미만 제거), 캐시
-  preprocess.py               전처리 파이프라인 tokenize() · PreprocConfig(전략을 값으로) · 불용어 78개
+  preprocess.py               전처리 파이프라인 tokenize() · PreprocConfig(전략을 값으로) · 불용어 131개(NLTK 목록 − 부정어)
   tfidf.py                    TF-IDF 직접 구현(어휘 선정 · count · idf · tf 변형 · L2) + sklearn 대조 parity()
   search.py                   코사인 검색 Searcher.search() → (score, doc_id, snippet) · 스니펫
   classify.py                 LR/LinearSVC 8:2 · 지표 · 혼동행렬 그림 · 오분류 가중치 분해 analyze_errors()
@@ -152,6 +150,7 @@ src/
   korean.py                   한국어: 형태소 분석기 실제 시도 + 공백 토큰화(Plan B) 대조
   vision.py                   (추가 실험) 비전 코퍼스 V1 동의어 · V2 다의어 · V3 분류 · V4 교차언어
   vision_lexicon.py           (추가 실험) 개념 사전 6개 · 다의어 정의
+  vision_judgments.py         (추가 실험) 개념 사전 감사용 관련성 판정(모델 판정 · 사람 검수 아님)
 scripts/
   run_all.py                  본 실험 전체 재현 → reports/ · figures/ · analysis.md
   record_gates.py             게이트 G1~G3 판정 계산
@@ -159,13 +158,11 @@ scripts/
   cross_check_readme.py       README 숫자 ↔ reports/*.json 전수 대조
   fetch_data.py               20ng · NSMC 캐시
   fetch_vision.py             (추가 실험) arXiv · 위키백과 수집, 출처 목록(ID·URL·라이선스)만 레포에 남김
-tests/                        sklearn 동치 · 게이트 · 레포 형태 · 자가채점 · 추가 실험 (33개)
+tests/                        sklearn 동치 · 게이트 · 레포 형태 · 자가채점 · 추가 실험 (35개)
 reports/                      모든 숫자의 출처(JSON) + analysis.md(전체 표)
 figures/                      혼동행렬 · 지표 · Ablation · 보너스 · 한국어 · 검색 점수 · 추가 실험 그림
 docs/
   vision-extension.md         (추가 실험) 기준 문서: 가정 · 자료와 저작권 · 측정 규칙 · 결과 · 판정
-  learning-map.md             학습 맵(허브에서 발췌, 손으로 고치지 않음)
-  evaluation-improvements.md · independent-reverification.md · 15-current-platform-verification.md   평가·재검증 기록
 ```
 
 ---
@@ -177,7 +174,7 @@ docs/
 | 단계 | 기법 | 구현 위치 | 통과 조건 (검사) |
 |---|---|---|---|
 | 데이터 | 20 Newsgroups 4카테고리 `subset='all'`, 헤더·꼬리말·인용 제거, 60자 미만(결측성) 제거 | `corpus.load_20ng` | 문서 ≥ 500, 카테고리 ≥ 2 (`check_requirements.py`) |
-| 전처리 | 소문자 → 구두점 제거 → 정규식 토큰화 → 불용어 78개 제거 → (선택) bigram | `preprocess.tokenize`, `PreprocConfig` | `not·no·nor` 가 살아 있다 (`test_tokenizer_rules`) |
+| 전처리 | 소문자 → 구두점 제거 → 정규식 토큰화 → 불용어 131개 제거 → (선택) bigram | `preprocess.tokenize`, `PreprocConfig` | `not·no·nor` 가 살아 있다 (`test_tokenizer_rules`) |
 | TF-IDF | 어휘 선정(sklearn 규칙 재현) → 카운트 → idf → tf(raw/log/double) → 행 L2 정규화 | `tfidf.vocab_terms` · `count_matrix` · `idf_vector` · `TfidfModel` | **G1**: sklearn 대비 ≤ 1e-6, 3설정, 대조군은 실패해야 함 (`tfidf.parity`) |
 | 검색 | 질의 `transform` → 코사인 = 내적 / (노름 × 노름) → 상위 5건 + 질의어 중심 스니펫 | `search.cosine` · `Searcher.search` · `make_snippet` | 코사인 오차 ≤ 1e-10, 반환 형식 3-tuple·topk·내림차순 (`test_search_signature`) |
 | 분류 | LogisticRegression(기본선) · LinearSVC, 8:2 stratify, `random_state=SEED` | `classify.train_eval` | 혼동행렬 합 = 테스트 수 |
@@ -195,14 +192,14 @@ docs/
 
 | # | 요구 | 가정 | 검증 방법 | 판정 | 기법 | 구현 위치 |
 |---|---|---|---|---|---|---|
-| A1 | §4-1 전처리 | 전처리는 '어떤 정보를 버릴지'의 결정이다. 순서와 규칙마다 효과가 숫자로 드러난다 | 같은 분할·같은 특성 예산에서 전처리만 바꾼 6변형 비교(**G2**) | 채택. 구두점 처리가 불용어 처리보다 크다 | 정규식 토큰화 · 직접 정의한 불용어 78개 · 전략을 값으로 묶은 설정 객체 | `src/preprocess.py` `tokenize`, `PreprocConfig`, `EN_STOP` · `src/ablation.py` `table` |
-| A2 | §4-1 불용어 기준 | `not·no·nor` 는 기능어가 아니라 문장 성분을 바꾸는 내용어다 | 목록에서 빼고 재실행 + 규칙을 테스트로 고정 | 채택. bigram 결론의 부호가 바뀌었다(9절) | 불용어 목록에서 의도적으로 제외 | `preprocess.EN_STOP` · `tests/test_vs_sklearn.py::test_tokenizer_rules` |
+| A1 | §4-1 전처리 | 전처리는 '어떤 정보를 버릴지'의 결정이다. 순서와 규칙마다 효과가 숫자로 드러난다 | 같은 분할·같은 특성 예산에서 전처리만 바꾼 6변형 비교(**G2**) | 채택. 구두점 제거(+2.21%p)가 불용어 제거(+0.83%p)보다 크다 | 정규식 토큰화 · 공개 목록(NLTK)에 묶은 불용어 131개 · 전략을 값으로 묶은 설정 객체 | `src/preprocess.py` `tokenize`, `PreprocConfig`, `EN_STOP` · `src/ablation.py` `table` |
+| A2 | §4-1 불용어 기준 | 불용어는 손으로 고르면 빈칸이 생긴다. 검증 가능한 공개 목록에 규칙을 묶고, `not·no·nor` 같은 부정 표지만 뺀다 | 손 목록(78어)과 규칙 목록(131어)으로 전부 재실행 + 규칙을 테스트로 고정 | 채택. 손 목록에는 `with·between` 이 빠져 있었고, 바꾸자 bigram 결론의 부호가 다시 바뀌었다(9절 16) | NLTK 목록 − 부정 표지 + also | `preprocess.EN_STOP` · `tests/test_vs_sklearn.py::test_tokenizer_rules` |
 | A3 | §4-1 동의어 기준 | 동의어 사전은 코퍼스 의존적이라 재현 변수가 된다. 표면형을 그대로 둔다 | 한국어 어미 축약(가장 가까운 통합 실험)으로 통합의 득실을 잰다 | 채택(득실 양면). 6절 추가 실험에서 표면형 유지의 대가를 쟀다 | 표면형 유지(사전·lemma 없음) | `src/korean.py` `metrics_for` · `src/vision.py` |
 | A4 | §4-2 TF-IDF | 오차는 수식보다 **관례**(어휘 정렬·idf 의 `+1`·빈도 동률 처리)에서 생긴다. 토크나이저가 다르면 비교가 성립하지 않는다 | 내 `tokenize` 를 sklearn 에 `analyzer` 로 주입, 3설정 비교 + 대조군 3종(**G1**) | 채택. 동률을 stable sort 로 고르면 실제로 어휘가 달라졌다 | sklearn `text.py` 의 어휘 선정 규칙 재현 · NumPy 행렬 연산 | `src/tfidf.py` `vocab_terms`, `count_matrix`, `idf_vector`, `TfidfModel._tf`·`_tfidf`, `parity` · `tests/test_vs_sklearn.py` |
-| A5 | §4-3 검색 | 질의는 학습 때 고정한 어휘·idf 로 변환해야 하고, 어휘 밖 질의는 NaN 이 아니라 0 이어야 한다 | sklearn 코사인과 대조 · 0 벡터·`norm=None` 경계 테스트 · 반환 형식 테스트 | 채택. 코사인 오차 2.220e-16 | 코사인 = 내적 / 노름 곱(0 노름 보호) · 질의어 중심 스니펫 | `src/search.py` `cosine`, `Searcher.hits`·`search`, `make_snippet` · `main.py` |
-| A6 | §4-4 분류·오분류 | 오분류 원인은 감이 아니라 모델 가중치에서 증명할 수 있다 | 단어별 기여도 `(W[pred] − W[true]) × x` + 그 단어의 클래스별 문서 포함율(**G3**) | 채택. 66건 중 '두 클래스에 흔한 단어'가 38건 | LR/LinearSVC · 가중치 분해 · 원인 태그 6종 | `src/classify.py` `train_eval`, `analyze_errors`, `plot` |
+| A5 | §4-3 검색 | 질의는 학습 때 고정한 어휘·idf 로 변환해야 하고, 어휘 밖 질의는 NaN 이 아니라 0 이어야 한다 | sklearn 코사인과 대조 · 0 벡터·`norm=None` 경계 테스트 · 반환 형식 테스트 | 채택. 코사인 오차 1.110e-16 | 코사인 = 내적 / 노름 곱(0 노름 보호) · 질의어 중심 스니펫 | `src/search.py` `cosine`, `Searcher.hits`·`search`, `make_snippet` · `main.py` |
+| A6 | §4-4 분류·오분류 | 오분류 원인은 감이 아니라 모델 가중치에서 증명할 수 있다 | 단어별 기여도 `(W[pred] − W[true]) × x` + 그 단어의 클래스별 문서 포함율(**G3**) | 채택. 64건 중 '두 클래스에 흔한 단어'가 29건 | LR/LinearSVC · 가중치 분해 · 원인 태그 6종 | `src/classify.py` `train_eval`, `analyze_errors`, `plot` |
 | A7 | §4-1 한국어 | 형태소 분석기 없이 공백으로 자르면 같은 뜻이 여러 열로 쪼개져 성능이 떨어진다 | 형태소 분석기를 실제로 설치·실행해 보고, 안 되면 공백 / 어미 축약 / 불용어 유지 3종 비교 | 채택. 어미 2글자 축약으로 accuracy +4.25%p | 공백+정규식(Plan B) · 어미 축약 | `src/korean.py` `morph_probe`, `metrics_for` |
-| A8 | §5 보너스 | (probe 단계) BM25 의 길이 정규화 `b` 는 효과가 작다 | 실데이터 문서 길이 분포(CV)와 top5 교집합 측정 | **반증**. 실데이터는 CV 3.363, 교집합 2/5 | BM25 · TF 변형 3종 · 역색인 | `src/index.py` `BM25`, `b_effect`, `tf_variant_table`, `InvertedIndex` |
+| A8 | §5 보너스 | (probe 단계) BM25 의 길이 정규화 `b` 는 효과가 작다 | 실데이터 문서 길이 분포(CV)와 top5 교집합 측정 | **반증**. 실데이터는 CV 3.441, top5 교집합 질의 평균 1.4/5 | BM25 · TF 변형 3종 · 역색인 | `src/index.py` `BM25`, `b_effect`, `tf_variant_table`, `InvertedIndex` |
 | A9 | 리포트 | 사람이 옮겨 적은 숫자는 재실행 뒤 낡는다 | README 숫자를 리포트 JSON 으로 전수 재구성 + 일부러 숫자를 바꾼 README 가 실패하는지 확인 | 채택. 실제로 지난 런 숫자 6개를 잡았다(9절) | 숫자 출처 대조 · 게이트 계산 | `scripts/cross_check_readme.py` · `scripts/record_gates.py` · `scripts/check_requirements.py` |
 
 ### 4.1 A1·A2 전처리 — 순서가 곧 설계다
@@ -210,8 +207,8 @@ docs/
 - **가정.** 구두점을 언제 지우느냐에 따라 토큰이 달라진다. 구두점을 남기면 `don't` 가 한 토큰으로 살고, 지우면 `don` + `t` 로 갈라진다. 이 차이는 성능 차이로 드러날 것이다.
 - **검증.** `ablation.table` 이 같은 8:2 분할, 같은 특성 예산(2000열)에서 `PreprocConfig` 하나만 바꿔 6변형을 돌린다. 쉬운 합성 코퍼스에서는 전 칸이 1.0000 이 되므로, 그런 표는 '무의미'로 판정한다(G2).
 - **기법.** `tokenize(text, cfg)` 는 `lower → PUNCT_EN 치환 → TOKEN_EN 정규식 추출 → 불용어 제거 → (ngram≥2) 인접 bigram` 순서다. bigram 은 불용어 제거 **뒤에** 붙인다. 앞에 붙이면 `of_the` 같은 쌍이 살아남는다.
-- **코드.** `src/preprocess.py` 의 `PreprocConfig` 는 frozen dataclass 다. 전처리 전략이 하나의 값이라 Ablation 이 이 객체만 바꾼다. `EN_STOP` 은 78단어이고 `not·no·nor` 는 의도적으로 넣지 않았다.
-- **결과.** 기본 0.9088 · 불용어 유지 0.9033 · 구두점 유지 **0.8798**(최저) · bigram 0.9116. 상세는 5.2절 G2.
+- **코드.** `src/preprocess.py` 의 `PreprocConfig` 는 frozen dataclass 다. 전처리 전략이 하나의 값이라 Ablation 이 이 객체만 바꾼다. `EN_STOP` 은 NLTK english 목록에서 부정 표지(`not·no·nor`·`t`·`don` …)를 빼고 `also` 를 더한 131단어다. 규칙이 주석 첫 줄에 있고, `test_tokenizer_rules` 가 `not` 은 살고 `with` 는 지워지는지 검사한다.
+- **결과.** 기본 **0.9116**(최고) · 불용어 유지 0.9033 · 구두점 유지 0.8895 · lower 만 **0.8826**(최저) · bigram 0.9102. 상세는 5.2절 G2.
 
 ### 4.2 A4 TF-IDF — 오차는 관례에서 생긴다
 
@@ -226,7 +223,7 @@ docs/
   - `count_matrix` 는 최종 어휘에 대해서만 밀집 행렬을 만든다.
   - `idf_vector`, `TfidfModel._tf`, `_tfidf` 가 수식을 그대로 옮긴다.
   - `transform` 은 학습 때 고정한 어휘와 idf 를 재사용한다. 그래서 질의 벡터의 열이 문서 행렬의 열과 맞는다.
-- **결과.** 5.551e-16 / 2.220e-16 / 0.000e+00 (3설정). 대조군은 0.982, 2.004e-01 로 실패한다.
+- **결과.** 4.441e-16 / 1.665e-16 / 0.000e+00 (3설정). 대조군은 0.982, 1.485e-01 로 실패한다.
 
 ### 4.3 A5 검색 — 코사인은 내적과 정규화다
 
@@ -234,7 +231,7 @@ docs/
 - **검증.** `test_cosine_direct_matches_sklearn_pairwise` 가 sklearn `cosine_similarity` 와 대조한다. `test_query_parity_with_sklearn_transform` 은 질의 벡터를, `test_search_signature` 는 반환 형식(3-tuple, topk, 내림차순)을 검사한다.
 - **기법.** `X @ q` 를 행 노름과 질의 노름으로 나눈다. 노름이 0 이면 0 을 돌려준다. 스니펫은 질의어가 처음 나오는 위치를 중심으로 잘라 '왜 걸렸나'를 보이게 한다.
 - **코드.** `src/search.py` 의 `cosine`, `Searcher.hits`(점수 → `np.argsort` → 상위 k), `Searcher.search`(안(B) 서명), `make_snippet`. `main.py` 는 안(A) CLI 다.
-- **결과.** 코사인 오차 2.220e-16. 질의 "rocket launch …" 의 상위 5건이 모두 sci.space 였다(1절 예시 출력).
+- **결과.** 코사인 오차 1.110e-16. 질의 "rocket launch …" 의 상위 5건이 모두 sci.space 였다(1절 예시 출력).
 
 ### 4.4 A6 분류와 오분류 — 원인을 가중치로 증명한다
 
@@ -245,7 +242,7 @@ docs/
   - `split_indices`, `make_model`, `train_eval` 이 지표, 혼동행렬, 상위 혼선을 만든다.
   - `analyze_errors` 가 가중치 분해와 태그를 맡는다.
   - `plot` 이 혼동행렬(카운트 + 행 정규화)과 클래스별 P/R/F1 그림을 그린다.
-- **결과.** LR 0.9088 / LinearSVC 0.9033. 오분류 66건. 사례 7건은 5.2절 표에 있다.
+- **결과.** LR 0.9116 / LinearSVC 0.9006. 오분류 64건. 사례 7건은 5.2절 표에 있다.
 
 ### 4.5 A7 한국어 — 대안을 쓰되 '왜 달라지나'를 잰다
 
@@ -257,7 +254,7 @@ docs/
 
 - **가정.** 재실행 뒤 README 를 고칠 때 사람 눈에는 새 숫자만 보이고 바뀐 숫자는 안 보인다.
 - **검증·기법.** `scripts/cross_check_readme.py` 가 README·`analysis.md` 의 모든 숫자를 `reports/*.json` 의 값(반올림·%p 환산 포함)으로 재구성한다. 핵심 26개는 JSON 키 경로로 대조하고, 안(A) 예시 출력은 `search.json` 과 따로 대조한다. 자기 검사(self-test)로 숫자 하나를 바꾼 README 가 실패하는지도 확인한다.
-- **결과.** 실제로 지난 런의 숫자 6개를 잡았다(9절 정정 6). 지금은 출처 없는 숫자 0건이다.
+- **결과.** 실제로 지난 런의 숫자 6개를 잡았다(9절 정정 6). 불용어를 바꾼 이번 재실행에서도 README 를 표부터 다시 썼고, 지금은 출처 없는 숫자 0건이다.
 
 ---
 
@@ -267,25 +264,25 @@ docs/
 
 ### 5.1 ① 구현 요약
 
-**데이터(요구 §4-1a)** 20 Newsgroups 4개 뉴스그룹 카테고리(comp.graphics·rec.sport.baseball·sci.space·talk.politics.guns), `subset='all'`·`remove=('headers','footers','quotes')` → 원시 3,864건, 60자 미만(정제 후 빈 문서·cut 신호만 남은 결측성 레거시) 246건 제거 → **3,618문서**. 요구 최소치 500 ✓, 카테고리 4 ✓, 클래스별 919/903/931/865, 8:2 분리 가능 ✓, 개인정보는 헤더·인용부 제거로 제거 ✓, 라이선스 = sklearn 내장(BSD-like, Ken Lang). 한국어 대조에는 NSMC 영화 리뷰 4,000건(CC BY-NC 4.0)을 seed=42 로 표본추출했다. 평균토큰 186.7, 최소 1 · 최대 9,196(σ 539.7) — **길이 분포가 극단적 긴 꼬리**(§② BM25 결론에 직접 영향).
+**데이터(요구 §4-1a)** 20 Newsgroups 4개 뉴스그룹 카테고리(comp.graphics·rec.sport.baseball·sci.space·talk.politics.guns), `subset='all'`·`remove=('headers','footers','quotes')` → 원시 3,864건, 60자 미만(정제 후 빈 문서·cut 신호만 남은 결측성 레거시) 246건 제거 → **3,618문서**. 요구 최소치 500 ✓, 카테고리 4 ✓, 클래스별 919/903/931/865, 8:2 분리 가능 ✓, 개인정보는 헤더·인용부 제거로 제거 ✓. 라이선스: 20 Newsgroups 는 Ken Lang 이 모은 공개 연구용 데이터셋이다. sklearn fetcher 의 BSD 라이선스는 내려받는 코드의 라이선스이지 코퍼스의 라이선스가 아니므로, 코퍼스는 레포에 넣지 않고 교육·연구 목적으로만 쓴다. 한국어 대조에는 NSMC 영화 리뷰 4,000건(CC BY-NC 4.0)을 seed=42 로 표본추출했다. 평균토큰 186.7, 최소 1 · 최대 9,196(σ 539.7) — **길이 분포가 극단적 긴 꼬리**(§② BM25 결론에 직접 영향).
 
 **전처리 설계 근거(요구 §4-1b·e)** `lower → 구두점 제거 → 토큰화(정규식 추출) → 불용어 제거 →(선택) bigram`.
-- 순서가 곧 설계다. 구두점을 **뒤에** 제거하면 `don't` 는 `don`+`t` 로 갈라지고, **남기면** `don't` 로 산다. Ablation 의 '구두점 유지' 열이 정확히 그 차이(+2.9%p)를 센다.
-- 불용어는 sklearn 내장 목록을 쓰지 않고 **78단어를 직접 정의**했다(기준: 문서 빈도가 높고 주제 정보를 싣지 않는 기능어). 단 `not·no·nor` 는 **제외**했다 — 부정어는 주제 정보가 아니라 문장의 **성분**을 바꾸는 내용어이기 때문(감성·리스크 도메인으로 갈수록 커진다). 목록에 대한 주장은 주석으로 끝내지 않고 `tests/test_vs_sklearn.py::test_tokenizer_rules` 로 고정했다(초기 버전에서 이 세 단어가 목록에 들어가 있었고, 그 검사가 붉었다).
-- **동의어·표제어 정책(요구 §4-1 "불용어/동의어 처리 기준")**: 기준은 **표면형 유지** — 동의어 사전·줄임어 풀기·lemma/integration 을 안 한다. 근거 두 가지: (a) 동의어 사전은 코퍼스·도메인 의존적이라 재현 변수가 되고, (b) 통합을 넣으면 Ablation 표가 기준선과 비교 불가가 되므로 "통합 없음"을 고정한다. 최근접 정량 근거는 §② 한국어 어미 2자 축약(품형 통합) 실험 — accuracy **+4.25%p**, 단 구분력 −0.0023. 그래서 §③ 개선 순서에서 품형·lemma 통합은 토큰화 순서 다음, 도메인 확장 앞에 둔다.
-- `max_df=0.85`+`max_features=2000` 캡을 쓰므로 초고빈 기능어는 어차피 잘린다. 그래서 "불용어 제거 = +0.55%p"는 **이 캡 아래에서만** 성립하는 문장이다(§③ 한계).
+- 순서가 곧 설계다. 구두점을 **뒤에** 제거하면 `don't` 는 `don`+`t` 로 갈라지고, **남기면** `don't` 로 산다. Ablation 의 '구두점 유지' 열이 정확히 그 차이(+2.21%p)를 센다.
+- 불용어는 sklearn 내장 목록을 쓰지 않고 **직접 정의**했다. 규칙은 한 줄이다: **NLTK english 불용어 목록(대명사·한정사·전치사·접속사·조동사) − 부정 표지 + `also` = 131단어**. 공개 목록에 묶은 이유는 '기능어'의 범위를 남이 검증할 수 있게 하려는 것이다. 처음에는 손으로 고른 78단어였는데 `with`·`between`·`which` 같은 기능어가 빠져 있었다(정정 기록 16). `not·no·nor` 와 축약 부정 조각(`t`, `don`, `isn` …)은 **제외**했다 — 부정어는 주제 정보가 아니라 문장의 **성분**을 바꾸는 내용어이기 때문(감성·리스크 도메인으로 갈수록 커진다). 이 예외는 주석으로 끝내지 않고 `tests/test_vs_sklearn.py::test_tokenizer_rules` 로 고정했다. 알려진 빈칸: NLTK 목록에 없는 조동사(`would·could·may`)와 일부 전치사(`without·upon`)는 남는다. 규칙을 임의로 넓히지 않고 빈칸으로 둔다.
+- **동의어·표제어 정책(요구 §4-1 "불용어/동의어 처리 기준")**: 기준은 **표면형 유지** — 동의어 사전·줄임어 풀기·lemma 통합을 안 한다. 근거 두 가지: (a) 동의어 사전은 코퍼스·도메인 의존적이라 재현 변수가 되고, (b) 통합을 넣으면 Ablation 표가 기준선과 비교 불가가 되므로 "통합 없음"을 고정한다. 최근접 정량 근거는 §② 한국어 어미 2자 축약(표면형 통합) 실험 — accuracy **+4.25%p**, 단 구분력 −0.0023. 표면형 유지의 대가는 6절 추가 실험에서 따로 쟀다.
+- `max_df=0.85`+`max_features=2000` 캡을 쓰므로 초고빈 기능어는 어차피 잘린다. 그래서 "불용어 제거 = +0.83%p"는 **이 캡 아래에서만** 성립하는 문장이다(§③ 한계).
 
-**TF-IDF 직접 구현(요구 §4-2, `src/tfidf.py`)** 카운트·df·tf 는 dict 로 세고 밀 행렬은 최종 어휘에 대해서만 만든다(무제약 어휘 12,905열이면 3,618×12,905 float64 ≈ 374MB — 개발 샌드박스에서 메모리 초과가 나, 2026-10-10 재검증(2GB)에서는 적합. 규모 문제이며, sparse 확장 계획은 갭 표). 수식: `idf = log((n+smooth)/(df+smooth)) + 1`; `sublinear_tf` 는 0이 아닌 칸에만 `1+log(cnt)`; 그 뒤 idf 곱 → 행 L2 정규화. **어휘 선정 규칙도 sklearn 의 것을 재현**했다(`max_features` 가 있으면 정렬→절단, 없으면 절단→정렬 — `text.py` 를 읽고 옮겼다). 동률 처리는 `np.argsort` 기본값(introsort)이어야 sklearn 과 같은 2000개가 고른다(`kind="stable"` 로 두면 집합이 달라져 오차가 `inf` 가 됐다 — 정정 기록 3).
+**TF-IDF 직접 구현(요구 §4-2, `src/tfidf.py`)** 카운트·df·tf 는 dict 로 세고 밀집 행렬은 최종 어휘에 대해서만 만든다(무제약 어휘 12,855열이면 3,618×12,855 float64 ≈ 372MB — 규모 문제이며, sparse 확장 계획은 갭 표). 수식: `idf = log((n+smooth)/(df+smooth)) + 1`; `sublinear_tf` 는 0이 아닌 칸에만 `1+log(cnt)`; 그 뒤 idf 곱 → 행 L2 정규화. **어휘 선정 규칙도 sklearn 의 것을 재현**했다(`max_features` 가 있으면 정렬→절단, 없으면 절단→정렬 — `text.py` 를 읽고 옮겼다). 동률 처리는 `np.argsort` 기본값(introsort)이어야 sklearn 과 같은 2000개를 고른다(`kind="stable"` 로 두면 집합이 달라져 오차가 `inf` 가 됐다 — 정정 기록 3).
 
 **검색(요구 §4-3)** 질의는 fit 때 고정한 어휘·idf 로 `transform`(어휘 밖 단어만 남으면 0 벡터 → NaN 이 아니라 0 을 반환한다) → 코사인은 `X @ q_norm` 를 NumPy 로 직접 계산. 상위 5건을 `(score, doc_id, snippet)` 으로 반환하고, 스니펫은 쿼리 단어가 처음 등장하는 지점 중심으로 잘라 '왜 걸렸나'가 보이게 한다.
 
-**분류(요구 §4-4)** 같은 특성 행렬 위에서 LogisticRegression(기본선)·LinearSVC 를 `train_test_split(8:2, stratify, random_state=42)` 로 비교 → accuracy·macro F1·클래스별 P/R/F1·혼동행렬(카운트 + 행정규 그림). 오분류 원인은 감이 아니라 **가중치 분해**다: `score(pred) − score(true)` 를 단어 단위로 쪼개 '어느 단어가 Pred 쪽으로 밀었나'를 뽑고, 그 단어의 pred/true 클래스 문서포함율(df%)과 짝지어 태그한다.
+**분류(요구 §4-4)** 같은 특성 행렬 위에서 LogisticRegression(기본선)·LinearSVC 를 `train_test_split(8:2, stratify, random_state=42)` 로 비교 → accuracy·macro F1·클래스별 P/R/F1·혼동행렬(카운트 + 행 정규화 그림). 오분류 원인은 감이 아니라 **가중치 분해**다: `score(pred) − score(true)` 를 단어 단위로 쪼개 '어느 단어가 pred 쪽으로 밀었나'를 뽑고, 그 단어의 pred/true 클래스 문서 포함율(df%)과 짝지어 태그한다.
 
 ### 5.2 ② 검증·실험 결과
 
 **검증 설정 명시 (미션 §4-2 마지막 항목)**
 
-> 직접 구현체는 **`sublinear_tf=False`, `smooth_idf=True`, `norm='l2'`** 설정의 `TfidfVectorizer`(scikit-learn 1.6.1)와 비교해 최대절대오차 **5.551e-16** 이었다(어휘 사전순 정렬·`min_df=3, max_df=0.85, max_features=2000` 규칙까지 동일 적용). `sublinear_tf=True` 설정은 **2.220e-16**, `smooth_idf=False + norm=None` 설정은 **0.000e+00**(정규화 없는 경로) 이었다.
+> 직접 구현체는 **`sublinear_tf=False`, `smooth_idf=True`, `norm='l2'`** 설정의 `TfidfVectorizer`(scikit-learn 1.9.1)와 비교해 최대절대오차 **4.441e-16** 이었다(어휘 사전순 정렬·`min_df=3, max_df=0.85, max_features=2000` 규칙까지 동일 적용). `sublinear_tf=True` 설정은 **1.665e-16**, `smooth_idf=False + norm=None` 설정은 **0.000e+00**(정규화 없는 경로) 이었다.
 
 전체 설정: `use_idf=True, binary=False, dtype=float64, ngram_range=(1,1), lowercase=True, stop_words=None` — 불용어와 토큰화는 **제 구현을 sklearn 에 `analyzer` 로 직접 주입**해 비교했다(다른 방식이면 토큰 자체가 달라져 비교가 성립하지 않는다).
 
@@ -293,17 +290,17 @@ docs/
 
 | sublinear_tf | smooth_idf | norm | 어휘 동일 | 차원 | 최대절대오차 | ≤1e-6 |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|
-| False | True | l2 | ✓ | 3618×2000 | **5.551e-16** | PASS |
-| True | True | l2 | ✓ | 3618×2000 | **2.220e-16** | PASS |
+| False | True | l2 | ✓ | 3618×2000 | **4.441e-16** | PASS |
+| True | True | l2 | ✓ | 3618×2000 | **1.665e-16** | PASS |
 | False | False | None | ✓ | 3618×2000 | **0.000e+00** | PASS |
 
-합성 코퍼스(무제약 121열)에서도 1.110e-16 / 1.110e-16 / 0.000e+00 — 두 종류의 데이터에서 같다.
+합성 코퍼스(무제약 116열)에서도 1.110e-16 / 1.110e-16 / 0.000e+00 — 두 종류의 데이터에서 같다.
 그리고 **검사가 구분력을 갖는 것**까지 확인한다(통과만 보는 테스트는 무의미하므로):
 
 | 일부러 틀리게 만든 대조군 | 실측 오차 | 판정 |
 |---|---:|---|
 | 어휘를 등장순으로(집합은 동일, 순서만) | 0.982 (설정3 은 2,161) | 검사가 붉어진다 ✓ |
-| idf 의 `+1` 을 뺀다 | 2.004e-01 | 붉어진다 ✓ |
+| idf 의 `+1` 을 뺀다 | 1.485e-01 | 붉어진다 ✓ |
 | `max_features` 동률을 stable sort 로 처리 | 어휘 집합 불일치 → 비교 성립 안 함 | ✓ (정정 기록 3) |
 
 **G2 — 전처리 Ablation(요구 §4-1 '설계 근거 서술')** · 같은 분할·같은 특성 예산, 전처리만 변경 · `reports/ablation.json` · `figures/03_ablation.png`
@@ -312,17 +309,17 @@ docs/
 
 | 변형 | 전처리 | 어휘 수(캡 이전) | accuracy | macro F1 | 오분류 |
 |---|---|---:|---:|---:|---:|
-| 불용어+구두점 제거(기본) | lower+구두점+불용어 | 12,905 | 0.9088 | 0.9090 | 66 |
+| 불용어+구두점 제거(기본) | lower+구두점+불용어 | 12,855 | **0.9116** | 0.9118 | 64 |
 | 불용어 유지 | lower+구두점 | 12,982 | 0.9033 | 0.9033 | 70 |
-| 구두점 유지 | lower+불용어 | 14,818 | **0.8798** | 0.8803 | 87 |
-| 그대로(lower 만) | lower | 14,895 | 0.8826 | 0.8826 | 85 |
-| 여기에 bigram | +bigram | 32,981 | **0.9116** | 0.9117 | 64 |
+| 구두점 유지 | lower+불용어 | 14,768 | 0.8895 | 0.8900 | 80 |
+| 그대로(lower 만) | lower | 14,895 | **0.8826** | 0.8826 | 85 |
+| 여기에 bigram | +bigram | 29,899 | 0.9102 | 0.9105 | 65 |
 | sklearn 내장 불용어 목록(318단어) | (not·no·nor 제거됨) | 12,686 | 0.9061 | 0.9063 | 68 |
 
-- **구두점 제거(+2.9%p)가 불용어 제거(+0.55%p)보다 이득이 크다.** 20ng 처럼 인용(`>` )·오타·`<SIG>` 이 섞인 텍스트에서는 '어휘를 더 두는 것'보다 '잡음을 덜 두는 것'이 낫다.
-- sklearn 목록 대비 +0.27%p: 차이의 내용은 **부정어 보존**이다(내 목록은 not/no/nor 를 남긴다).
-- 같은 표를 **쉬운 코퍼스(합성, 클래스 간 어휘 불교차)** 로 돌리면 6개 변형이 전부 **1.0000** 이다(어휘 121 vs 135 vs 505 vs 104). 그래서 저 표는 '무의미함의 증거'로만 쓰고 채점 근거로 쓰지 않는다 — 학습맵 G2 가 '코퍼스가 쉬우면 결과도 무의미'를 게이트로 둔 이유.
-- **특성 예산 통제**: bigram 은 2000열에서 +0.28%p, 예산을 4배(8000열)로 늘리면 **−1.25%p**(uni 0.9434 / bi 0.9309). **부호가 바뀐다.** → 'n-gram 이 도움이 되는가'는 예산을 고정하지 않으면 답이 없는 질문이었고, studylog 05 의 남은 질문은 여기서 닫는다(정정 기록 1).
+- **구두점 제거(+2.21%p)가 불용어 제거(+0.83%p)보다 이득이 크다.** 20ng 처럼 인용(`>` )·오타·서명이 섞인 텍스트에서는 '어휘를 더 두는 것'보다 '잡음을 덜 두는 것'이 낫다.
+- sklearn 목록 대비 +0.55%p. 다만 두 목록은 부정어만 다른 게 아니다. sklearn 목록은 `computer·system·fire·find` 같은 내용어성 단어도 지운다. 그래서 이 차이를 부정어 보존 하나의 효과로 읽지 않는다.
+- 같은 표를 **쉬운 코퍼스(합성, 클래스 간 어휘 불교차)** 로 돌리면 6개 변형이 전부 **1.0000** 이다(어휘 116 vs 135 vs 495 vs 104). 그래서 저 표는 '무의미함의 증거'로만 쓰고 채점 근거로 쓰지 않는다 — 게이트 G2 가 '코퍼스가 쉬우면 결과도 무의미'를 조건으로 둔 이유.
+- **특성 예산 통제**: bigram 은 2000열에서 −0.14%p, 예산을 4배(8000열)로 늘려도 **−0.42%p**(uni 0.9351 / bi 0.9309). 이 데이터에서 bigram 의 이득은 입증되지 않았다. 그리고 이 결론은 불용어 목록에 따라 부호가 바뀌어 왔다(정정 기록 4·16) — 작은 차이를 결론으로 쓰지 않는 이유다.
 
 **G3 — 분류와 오류 해석** · `reports/classify.json` · `figures/01_confusion_lr.png`
 
@@ -330,54 +327,52 @@ docs/
 
 | 모델 | accuracy | macro F1 | train/test |
 |---|---:|---:|---|
-| LogisticRegression | **0.9088** | 0.9090 | 2894/724 |
-| LinearSVC | 0.9033 | 0.9036 | 2894/724 |
+| LogisticRegression | **0.9116** | 0.9118 | 2894/724 |
+| LinearSVC | 0.9006 | 0.9007 | 2894/724 |
 
-혼동행렬(행=true): `[[165,3,12,4],[2,174,2,3],[10,3,166,7],[3,4,13,153]]` (합 724) → 상위 혼선 **talk.politics.guns→sci.space 13**, **comp.graphics→sci.space 12**, **sci.space→comp.graphics 10**. 클래스별 F1 은 sci.space **0.8760** 이 최저 — sci.space 가 세 클래스 모두로 새고(10+3+7), 세 클래스에서 sci.space 로 흘러 들어온다.
+혼동행렬(행=true): `[[168,2,10,4],[2,170,3,6],[8,4,166,8],[3,3,11,156]]` (합 724) → 상위 혼선 **talk.politics.guns→sci.space 11**, **comp.graphics→sci.space 10**, **sci.space→talk.politics.guns 8**. 클래스별 F1 은 sci.space **0.8830** 이 최저 — sci.space 가 세 클래스 모두로 새고(8+4+8), 세 클래스에서 sci.space 로 흘러 들어온다(10+3+11).
 
-오분류 66건(724건 중 9.1%)의 원인 태그(중복 허용): 유어 공유 38 · 라벨 경계(두 클래스 대표 어휘를 각 2개 이상) 20 · 단일 유어 주도 15 · 드문 어휘 편중(어휘 밖 ≥50%) 14 · 단어 반복(max≥4회) 10 · 긴 문서(상위 10%) 2. 사례를 하나 벌면:
+오분류 64건(724건 중 8.8%)의 원인 태그(중복 허용): 유어 공유 29 · 드문 어휘 편중(어휘 밖 ≥50%) 18 · 라벨 경계(두 클래스 대표 어휘를 각 2개 이상) 18 · 단일 유어 주도 17 · 단어 반복(max≥4회) 10 · 긴 문서(상위 10%) 2. 사례를 하나 벌리면:
 
-> `doc_id=50` true=sci.space → pred=comp.graphics. 이 문장을 graphics 로 민 단어와 기여도: `line` **0.3068**
-(comp.graphics 문서의 9.1% · sci.space 문서의 3.8%), `d` 0.2076(13.2% vs 13.2% — 두 클래스에 똑같이 흔함),
-`systems` 0.2026(6.9% vs 7.1%). sci.space 로 붙잡은 단어는 `notice · t · how` 로 더 작다.
-어휘 밖 토큰 46.2% · 최대반복 1 · pred 대표어휘 2개 vs true 대표어휘 0개.
+> `doc_id=50` true=sci.space → pred=comp.graphics. 이 문장을 graphics 로 민 단어와 기여도: `line` **0.2868**
+(comp.graphics 문서의 9.1% · sci.space 문서의 3.8%), `systems` 0.1784(6.9% vs 7.1% — 두 클래스에 비슷하게 흔함),
+`wouldn` 0.1006(1.0% vs 2.4%). sci.space 로 붙잡은 단어는 `phase · notice · oh` 로 더 작다.
+어휘 밖 토큰 43.5% · 최대반복 1 · pred 대표어휘 2개 vs true 대표어휘 0개.
 >
 > 여기서 두 개가 한꺼번에 보인다. ① 모델은 **주제를 본 게 아니라 '어느 클래스가 그 명사를 더 자주 쓰나'를** 봤다 —
 `line` 은 이 문장에서 delay line 이지만 학습에서는 graphics 쪽 line 이 2.4배 흔했으니 그쪽이 이긴다.
 ② 원문은 기타 이펙트 얘기(analog delay line and the Fuzz box)인데 라벨은 sci.space 다 — **20ng 의 라벨 노이즈 자체가
-이 표의 일부**이고, acc 0.9088 은 그것을 포함해 재는 값이다.
+이 표의 일부**이고, acc 0.9116 은 그것을 포함해 재는 값이다.
 
-
-
-**오분류 사례 7건 — 원인 분석(요구 §4-4 '5개 이상', BoW 한계와 연결)** · 값은 `reports/classify.json` 의 `오분류.사례` 그대로(기여 = 그 단어가 pred 점수를 true 점수보다 올린 양 · 포함율 = 그 클래스 문서 중 단어가 등장한 비율)
+**오분류 사례 7건 — 원인 분석(요구 §4-4 '5개 이상', BoW 한계와 연결)** · 값은 `reports/classify.json` 의 `오분류.사례` 그대로(기여 = 그 단어가 pred 점수를 true 점수보다 올린 양 · 포함율 = 그 클래스 학습 문서 중 단어가 등장한 비율). 원문은 사례마다 다시 읽고 썼다.
 
 | doc_id · true→pred | pred 로 민 단어(기여 · pred%/true%) | true 로 붙잡은 단어 | 어휘 밖 토큰율 | 원인과 BoW 한계 |
 |---|---|---|---:|---|
-| 50 · sci.space→comp.graphics | `line`(0.3068·9.1/3.8), `d`(0.2076·13.2/13.2), `systems`(0.2026·6.9/7.1), `wouldn`(0.0981·1.0/2.4), `turn`(0.0609·2.4/1.6) | `notice`, `t`, `how` | 0.462 | `line` 은 원문에서 기타 이펙트의 delay line 인데 graphics 의 선(line)과 같은 열 하나다 — **다의어를 문맥 없이 센다**. 원문 자체도 space 글이 아니어서 라벨 노이즈가 겹친다. |
-| 54 · comp.graphics→sci.space | `test`(0.4009·4.7/3.0), `one`(0.163·28.3/20.8), `anyway`(0.0461·2.6/3.4) | `with`, `told`, `check` | 0.375 | "I cannot **test** it" 의 test 가 sci.space(발사·시험) 쪽에서 더 흔해 이겼다. 정작 주제어 ImageMagick·Xserver·24bit 는 어휘 밖이라 0 이다 — **고유명사·숫자 토큰이 2000열 예산 밖**. |
-| 137 · comp.graphics→rec.sport.baseball | `list`(0.3028·4.8/4.8), `post`(0.2194·6.5/8.4), `could`(0.1608·16.2/16.3), `someone`(0.1569·5.3/6.9), `three`(0.1284·6.9/5.0) | `please`, `d`, `thanks` | 0.267 | `three-D` 가 구두점 제거로 `three`+`d` 로 쪼개져 '3D 모델러'라는 뜻이 사라지고, `list·post·someone` 같은 **질문 상투어**가 결정을 냈다 — 전처리 규칙이 만든 오류. |
-| 146 · comp.graphics→sci.space | `even`(0.4643·14.6/8.3), `built`(0.3939·4.6/3.1), `don`(0.0965·21.3/16.6), `t`(0.0692·39.7/31.4) | `with`, `think` | 0.625 | 68070·68010·MMU 등 핵심 토큰이 어휘 밖이라 남은 `even·built·don·t` 같은 기능성 단어가 결정했다 — **드문 어휘 편중**(OOV 비율이 절반을 넘음). |
-| 159 · talk.politics.guns→rec.sport.baseball | `s`(0.1991·52.4/49.4), `anyone`(0.1953·10.5/11.6), `past`(0.168·4.2/2.3), `gets`(0.1422·4.7/2.5), `time`(0.141·19.4/20.1) | `expect`, `right`, `anything` | 0.269 | `past·gets`(baseball 쪽 포함율이 약 2배)가 guns 글을 baseball 로 밀었다. 반면 글의 유일한 고유 단서인 잡지명 *Time magazine* 은 소문자화로 일상어 `time` 열이 되어 두 클래스에 비슷하게 흔한(19.4/20.1) 무의미한 신호가 됐다 — **고유명사가 일상어와 합쳐지고**, 비꼬는 태도 같은 글의 성격은 BoW 에 아예 없다. |
-| 222 · comp.graphics→talk.politics.guns | `people`(0.9462·29.9/6.7), `t`(0.2252·54.5/31.4), `would`(0.2128·37.9/28.3), `post`(0.1987·6.2/8.4) | `reading`, `figure`, `wouldn` | 0.273 | 농담 한 줄에서 `people` 하나가 기여 대부분을 차지했다(guns 문서에 훨씬 흔한 단어). **단일 단어가 결정을 뒤집는** BoW 의 전형 — 주제가 없는 글은 '어느 클래스가 그 단어를 자주 쓰나'로만 판정된다. |
-| 241 · sci.space→comp.graphics | `images`(0.372·11.0/3.1), `interest`(0.2358·3.8/3.1), `paper`(0.2211·3.4/3.1), `reference`(0.146·2.6/2.1), `imaging`(0.1298·2.6/1.1) | `lunar`, `could`, `weather` | 0.333 | 기상위성이 월식을 **촬영(imaging)** 한 얘기라 `images·imaging` 이 graphics 쪽으로 밀었다. `lunar·weather` 가 sci.space 쪽으로 붙잡았지만 졌다 — **두 주제의 경계에 놓인 글**은 단어 합산만으로 가를 수 없다. |
+| 50 · sci.space→comp.graphics | `line`(0.2868·9.1/3.8), `systems`(0.1784·6.9/7.1), `wouldn`(0.1006·1.0/2.4), `turn`(0.0623·2.4/1.6), `course`(0.0542·4.5/7.5) | `phase`, `notice`, `oh` | 0.435 | `line` 은 원문에서 기타 이펙트의 delay line 인데 graphics 의 선(line)과 같은 열 하나다 — **다의어를 문맥 없이 센다**. 원문 자체도 space 글이 아니어서 라벨 노이즈가 겹친다. |
+| 54 · comp.graphics→sci.space | `test`(0.3956·4.7/3.0), `one`(0.1807·28.3/20.8), `anyway`(0.0465·2.6/3.4) | `told`, `try`, `check` | 0.4 | "I cannot **test** it" 의 test 가 sci.space(발사·시험) 쪽에서 더 흔해 이겼다. 정작 주제어 ImageMagick·Xserver·24bit 는 어휘 밖이라 0 이다 — **고유명사·숫자 토큰이 2000열 예산 밖**. |
+| 137 · comp.graphics→rec.sport.baseball | `list`(0.3422·4.8/4.8), `post`(0.2172·6.5/8.4), `could`(0.1612·16.2/16.3), `someone`(0.1563·5.3/6.9), `three`(0.1313·6.9/5.0) | `please`, `thanks`, `cheap` | 0.286 | `three-D` 가 구두점 제거로 `three`+`d` 로 쪼개지고 `d` 는 축약 조각이라 불용어로 지워져, '3D 모델러'라는 뜻이 사라졌다. 남은 `list·post·someone` 같은 **질문 상투어**가 결정을 냈다 — 전처리 규칙이 만든 오류. |
+| 146 · comp.graphics→sci.space | `even`(0.4753·14.6/8.3), `built`(0.3827·4.6/3.1), `don`(0.1112·21.3/16.6), `t`(0.0705·39.7/31.4) | `think` | 0.667 | 68070·68010·MMU 등 핵심 토큰이 어휘 밖이라 남은 `even·built·don·t` 같은 기능성 단어가 결정했다 — **드문 어휘 편중**(어휘 밖 비율이 절반을 넘음). |
+| 159 · talk.politics.guns→sci.space | `gets`(0.133·3.9/2.5), `mark`(0.114·1.9/1.4), `fair`(0.1099·1.5/1.7), `parts`(0.072·2.7/2.0), `imagine`(0.0578·2.3/1.6) | `expect`, `written`, `magazine` | 0.292 | 잡지 신뢰도를 비꼬는 글이다. 서명 `=Mark` 가 `mark`(점·표시) 열이 되고, `fair stretch`·`body parts` 의 `fair·parts` 처럼 관용구의 낱말이 따로 세어져 sci.space 쪽으로 밀었다. 기여가 모두 0.14 미만인 작은 값들의 합이다 — **관용구와 서명이 낱말로 흩어지고**, 비꼬는 태도는 BoW 에 아예 없다. |
+| 222 · comp.graphics→talk.politics.guns | `people`(0.9757·29.9/6.7), `t`(0.2322·54.5/31.4), `would`(0.2189·37.9/28.3), `post`(0.203·6.2/8.4) | `reading`, `figure`, `wouldn` | 0.273 | 농담 한 줄에서 `people` 하나가 기여 대부분을 차지했다(guns 문서에 훨씬 흔한 단어). **단일 단어가 결정을 뒤집는** BoW 의 전형 — 주제가 없는 글은 '어느 클래스가 그 단어를 자주 쓰나'로만 판정된다. `would` 는 NLTK 목록에 없는 조동사라 남았다(불용어 규칙의 알려진 빈칸). |
+| 439 · talk.politics.guns→sci.space | `pressure`(0.2246·2.7/0.7), `long`(0.214·14.5/7.9), `small`(0.1289·7.1/3.5), `though`(0.1248·5.6/5.5), `volume`(0.1227·2.6/0.4) | `country`, `not`, `today` | 0.439 | 금주법·마약 밀수의 경제학을 말하는 글인데 "less **pressure** on the producer", "a small **volume** goes a long way" 의 비유가 물리 단어로 세어져 sci.space 쪽으로 갔다 — **비유적 용법(다의어)을 문자 그대로 센다**. 두 클래스 대표 어휘가 다 있는 **라벨 경계** 글이기도 하다. |
 
-공통 패턴: 7건 중 어느 것도 '모델이 주제를 오해'한 것이 아니다. **문맥(다의어)·고유명사·어휘 밖 토큰·단일 단어 지배** 네 가지가 반복되고, 넷 다 단어를 순서 없는 개수로만 보는 BoW 의 구조에서 나온다(§③ 개선 순서의 근거).
+공통 패턴: 7건 중 어느 것도 '모델이 주제를 오해'한 것이 아니다. **문맥(다의어·비유)·고유명사와 서명·어휘 밖 토큰·단일 단어 지배** 네 가지가 반복되고, 넷 다 단어를 순서 없는 개수로만 보는 BoW 의 구조에서 나온다(§③ 개선 순서의 근거).
 
 **보너스 1·2·3** · `reports/bonus.json` · `figures/04_bonus_index_bm25.png`
 
 | TF 변형 | accuracy | macro F1 | top5 중복도(vs raw) |
 |---|---:|---:|---:|
-| raw | 0.9088 | 0.9090 | — |
-| log(1+cnt) | **0.9102** | 0.9103 | 0.72 |
-| double(0.5+0.5·cnt/max) | **0.5566** | 0.5016 | 0.36 |
+| raw | 0.9116 | 0.9118 | — |
+| log(1+cnt) | 0.9116 | 0.9117 | 0.72 |
+| double(0.5+0.5·cnt/max) | **0.5552** | 0.5007 | 0.44 |
 
-- log 는 순위를 28% 바꾸고 분류는 +0.14%p 올린다(고빈어 과대평가를 눌러서). **double 은 붕괴**한다 — 문서 내 최대값으로 나눠버리면 '몇 번 했나'와 함께 '얼마나 드문 문서인가'의 정보가 사라진다(L2 정규화 후 신호가 얕아짐). 보너스를 얕본 실험이 아니라, TF 정규화가 순위를 **만드는** 인자라는 증거다.
-- **BM25(k1=1.5, b=0.75) vs TF-IDF**: top5 교집합 **2/5**, 평균 순위이동 58.6. 문서 길이 CV = **3.363**(p10·p50·p90 = 16·52·215, 평균 127.3 · 최대 9,196)이라 길이 정규화 `b` 가 순위를 실제로 흔든다. studylog probe 의 '길이가 비슷해 b 영향이 작다(5/5 교집합)'는 **합성 코퍼스의 성질**이었다(정정 기록 2).
-- **역색인 vs 전체 스캔**(min-of-5×200 반복): 512건 0.152ms→3,618건 1.862ms(전체 스캔) vs 0.035ms→0.076ms(역색인) — 문서수 7.07× 에 **12.24× / 2.15×**, 질의 1회 배율 4.31×→**24.49×** (배율은 런마다 ±10% 튄다. 그래서 증가배율 3개를 함께 적고 측정 규칙은 `bonus.json` 의 `반복` 열에 남긴다). 대신 AND 는 후보를 0~9건으로 줄여 TF-IDF top50 중 **43~50건을 통째로 놓친다**(OR 로 바꾸면 유실 0건, 후보 491건). "속도 27배 = 재현율 0.04배"의 교환이고, 실제 검색엔진이 OR + 점수화로 되돌리는 것이 이 표의 의미다.
+- log 는 검색 순위를 28% 바꾸지만 분류 accuracy 는 그대로다. **double 은 붕괴**한다 — 문서 내 최대값으로 나눠버리면 '몇 번 했나'와 함께 '얼마나 드문 문서인가'의 정보가 사라진다(L2 정규화 후 신호가 얕아짐). TF 정규화가 순위를 **만드는** 인자라는 증거다.
+- **BM25(k1=1.5, b=0.75) vs TF-IDF**: top5 교집합 질의 평균 **1.4/5**(비율 0.28), 평균 순위이동 70.12. 문서 길이 CV = **3.441**(p10·p50·p90 = 15·47·196, 평균 118.1)이라 길이 정규화 `b` 가 순위를 실제로 흔든다. 처음 세운 '길이가 비슷해 b 영향이 작다(5/5 교집합)'는 **합성 코퍼스의 성질**이었다(정정 기록 2).
+- **역색인 vs 전체 스캔**(min-of-5×200 반복): 512건 0.0542ms→3,618건 1.1101ms(전체 스캔) vs 0.02472ms→0.07737ms(역색인). 문서수 7.07× 에 **20.48× / 3.13×**, 질의 1회 배율 2.19×→**14.35×**. 이 규모(1ms 안팎)에서는 측정값이 런마다 크게 흔들린다 — 같은 코드의 앞선 두 런에서 전체 스캔 증가배율은 4.78× 와 7.78× 였다. 그래서 '몇 배 빠르다'는 결론으로 쓰지 않고, 런마다 바뀌지 않는 부분만 결론으로 쓴다: AND 는 후보를 0~9건으로 줄여 TF-IDF top50 중 **44~50건을 통째로 놓친다**(OR 로 바꾸면 유실 0건, 후보 491건). 속도와 재현율의 교환이고, 실제 검색엔진이 OR + 점수화로 되돌리는 것이 이 표의 의미다.
 
 **한국어 Plan B(요구 §4-1 부속)** · `reports/korean.json` · `figures/05_korean_planb.png`
 
-형태소 분석기를 **실제로 시도해 확인했다**: JDK 11 은 있으나 `konlpy`·`kkma`·`soynlp`·`eunjeon` 모두 ImportError, `mecab` 바이너리 없음 → 미션이 허용한 공백+정규식(Plan B). 차이는 이렇다(NSMC 4,000건, 같은 caps·분할):
+형태소 분석기를 **실제로 시도해 확인했다**: JDK 는 있으나 `konlpy`·`kkma`·`soynlp`·`eunjeon` 모두 ImportError, `mecab` 바이너리 없음 → 미션이 허용한 공백+정규식(Plan B). 차이는 이렇다(NSMC 4,000건, 같은 caps·분할):
 
 | 토크나이저 | 총토큰 | 어휘 수(min_df 적용 후) | 동일라벨 코사인 | 이기간 | 구분력 | accuracy | macro F1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -389,11 +384,11 @@ docs/
 
 ### 5.3 ③ 한계와 개선 방향
 
-**BoW 의 한계(목표 §3-4)** — 이 실험에서 한계는 세 얼굴로 나타났다. ① **어순·역할**: `doc_id=50` 의 `line` 은 'delay line'(음향 배선)이었지만, 모델에게 graphics 의 렌더링 line 과 같은 열 하나다. BoW 는 "개가 사람을 물었다"와 "사람이 개를 물었다"를 **같은 벡터**로 본다(집합이 같으니 TF 도 같다). ② **반복·길이**: double-norm 붕괴(0.5566) 와 BM25 순위이동(top5 교집합 2/5) 은 '횟수와 길이를 어떻게 세는가'가 순위 그 자체라는 뜻이다. ③ **부정 범위**: `not` 을 살려도 BoW 는 "not good"과 "not bad" 를 같은 열들의 합으로 본다 — 그래서 이 레포는 `not` 을 불용어에서 뺐고, 그것만으로도 +0.27%p 가 생겼다. 개선 순서는 (a) 어휘 통합(형태소·표제어) → (b) 예산을 준 뒤 n-gram → (c) 문맥 임베딩(A6 의 영역. 이 오분류 목록이 그 도입 논거다).
+**BoW 의 한계(목표 §3-4)** — 이 실험에서 한계는 세 얼굴로 나타났다. ① **어순·역할·문맥**: `doc_id=50` 의 `line` 은 'delay line'(음향 배선)이었지만, 모델에게 graphics 의 렌더링 line 과 같은 열 하나다. `doc_id=439` 의 `pressure·volume` 은 경제 비유였지만 물리 단어로 세어졌다. BoW 는 "개가 사람을 물었다"와 "사람이 개를 물었다"를 **같은 벡터**로 본다(집합이 같으니 TF 도 같다). ② **반복·길이**: double-norm 붕괴(0.5552) 와 BM25 순위이동(top5 교집합 질의 평균 1.4/5) 은 '횟수와 길이를 어떻게 세는가'가 순위 그 자체라는 뜻이다. ③ **부정 범위**: `not` 을 살려도 BoW 는 "not good"과 "not bad" 를 같은 열들의 합으로 본다. 그래서 이 레포는 `not` 을 불용어에서 뺐지만, 그것이 성능을 얼마나 바꾸는지는 이 주제 분류 데이터로는 가를 수 없었다(sklearn 목록과의 차이에 다른 단어들이 섞여 있다). 개선 순서는 (a) 어휘 통합(형태소·표제어) → (b) 예산을 준 뒤 n-gram → (c) 문맥 임베딩(A6 의 영역. 이 오분류 목록이 그 도입 논거다).
 
-**측정 자체의 한계** — (1) `max_df`+`max_features` 캡이 전처리보다 큰 변수여서, Ablation 의 수치는 '캡 아래에서의 상대 비교'다. 무제약 12,905열 비교는 밀 행렬 기준 374MB — 개발 샌드박스 메모리 초과(10-10 2GB 재검증에서는 적합)라 이번에는 안 돌렸고, 코퍼스 규모가 크면 scipy.sparse 로 다시 써야 한다(스캐폴드 관례상 미구현 확장으로 유지). (2) 역색인·전체스캔 ms 는 이 샌드박스 CPU 의 Python 루프 비용이 섞인 **상대값**이다. 평균 대신 min-of-5×200 반복으로 줄였지만 런간 ±10% 는 남는다 — 그래서 '몇 배 빠르다' 대신 **증가배율 3개**(문서수·전체스캔·역색인)를 함께 보고, 값은 `bonus.json` 에서만 가져온다. (3) BM25 는 후보 축소 없는 밀 구현(`O(쿼리어휘 × 전문서)`)이라 속도 비교의 상대가 되지 않는다. (4) 오분류 태그는 '어느 항이 결정적이었나'의 분류이지 **원인 그 자체의 증명**이 아니다. (5) NSMC 표본 4,000건은 감성 2클래스라 토크나이저 비교의 절대 수치는 이 도메인 한정이다.
+**측정 자체의 한계** — (1) `max_df`+`max_features` 캡이 전처리보다 큰 변수여서, Ablation 의 수치는 '캡 아래에서의 상대 비교'다. 무제약 12,855열 비교는 밀집 행렬로 372MB 라 이번에는 돌리지 않았고, 코퍼스 규모가 크면 scipy.sparse 로 다시 써야 한다(미구현 확장으로 유지). (2) 역색인·전체스캔 ms 는 1ms 안팎이라 런마다 크게 흔들린다(전체 스캔 증가배율이 런마다 4.78×·7.78×·20.48×). 그래서 속도 배율은 결론으로 쓰지 않고, 값은 `bonus.json` 에서만 가져온다. (3) BM25 는 후보 축소 없는 밀집 구현(`O(쿼리어휘 × 전문서)`)이라 속도 비교의 상대가 되지 않는다. (4) 오분류 태그는 '어느 항이 결정적이었나'의 분류이지 **원인 그 자체의 증명**이 아니다. (5) NSMC 표본 4,000건은 감성 2클래스라 토크나이저 비교의 절대 수치는 이 도메인 한정이다. (6) 불용어 규칙은 NLTK 목록에 묶었으므로 그 목록의 빈칸(`would·could·without` 등)을 그대로 물려받는다. `doc_id=222` 의 `would` 가 그 예다.
 
-**남은 절차** — ① 실데이터 'AI Hub 한국어 뉴스'(회원가입 필요) 로 §② 표 재현, ② 형태소 트랙이 있는 환경에서 `src/korean.py` 재실행(자동 활성화), ③ 외부 동료평가·Codyssey 공식 평가 확인 → `PROGRESS.md` 갱신.
+**남은 절차** — ① 실데이터 'AI Hub 한국어 뉴스'(회원가입 필요) 로 §② 표 재현, ② 형태소 분석기가 있는 환경에서 `src/korean.py` 재실행(자동 활성화).
 
 ---
 
@@ -403,7 +398,7 @@ docs/
 
 | # | 가정 | 검증 방법 | 판정 | 기법 | 구현 위치 |
 |---|---|---|---|---|---|
-| H1 | 같은 개념을 다른 표현(`canny` vs `edge detection`)으로 물으면, TF-IDF 는 질의 표현이 없는 같은 개념 논문을 거의 찾지 못한다 | 개념 사전 6개로 정답 집합을 정하고, 표현마다 교차 재현율@R(질의 표현을 안 쓴 정답을 상위 R 건에서 찾은 비율)을 잰다 | **채택**. 단어 하나짜리 표현은 0.0 | TF-IDF 코사인 | `src/vision.py` `synonym_experiment` · `src/vision_lexicon.py` `CONCEPTS` |
+| H1 | 같은 개념을 다른 표현(`canny` vs `edge detection`)으로 물으면, TF-IDF 는 질의 표현이 없는 같은 개념 논문을 거의 찾지 못한다 | 개념 사전 6개로 정답 집합을 정하고, 표현마다 교차 재현율@R(질의 표현을 안 쓴 정답을 상위 R 건에서 찾은 비율)을 잰다 | **채택**. 단어 하나짜리 표현은 0.0. 정답 사전을 따로 판정해 감사했다(정밀도 0.82) | TF-IDF 코사인 · 판정 감사 | `src/vision.py` `synonym_experiment`, `judged_audit` · `src/vision_lexicon.py` `CONCEPTS` · `src/vision_judgments.py` |
 | H2 | 사전 없이 데이터만 쓰는 방법이 그 손실을 되돌린다 | 같은 질의로 PRF(Rocchio)·LSA 와 비교, P@10 도 함께 | **PRF 채택 · LSA 부분 채택** | Rocchio(1차 상위 10건 평균을 질의에 더함) · TruncatedSVD | `vision.rocchio` · `synonym_experiment` |
 | H3 | `kernel`·`feature` 한 열이 여러 뜻을 섞고, bigram 이 뜻을 갈라낸다 | 열마다 문서의 분류를 뜻으로 묶어 '뜻 순도'를 재고, 질의별 뜻 정밀도(top-20)를 비교 | **열 단위 채택 · 검색 단위 보류** | unigram vs bigram TF-IDF | `vision.polysemy_experiment` · `sense_purity` |
 | H4 | 5분류 혼선은 영상 두 분류(cs.CV · eess.IV) 사이에 몰린다 | 본 실험과 같은 LR 8:2 + 가중치 분해 | **채택** | LR · `classify.analyze_errors` 재사용 | `vision.classify_experiment` |
@@ -421,33 +416,49 @@ docs/
 
 | 방법 | R-precision | 교차 재현율@R (질의 표현이 없는 같은 개념 논문) | P@10 |
 |---|---:|---:|---:|
-| TF-IDF | 0.483 | 0.3042 | 0.9731 |
-| TF-IDF + PRF (Rocchio) | 0.6183 | **0.4835** | 0.9731 |
-| LSA k=200 | 0.5175 | 0.3555 | 0.9538 |
+| TF-IDF | 0.4838 | 0.3053 | 0.9692 |
+| TF-IDF + PRF (Rocchio) | 0.6181 | **0.4829** | 0.9731 |
+| LSA k=200 | 0.5179 | 0.3562 | 0.9538 |
 
 - `canny`·`sobel`·`speckle` 처럼 한 단어로 된 표현은 TF-IDF 의 교차 재현율이 **0.0** 이다. 질의 단어가 없는 문서의 코사인은 수학적으로 0 이다.
-- 같은 개념의 다른 표현끼리 상위 20건이 거의 겹치지 않는다(Jaccard 0.0365).
-- 사전 없이 1차 결과의 동반 단어를 질의에 더하는 PRF 가 가장 많이 되돌렸다. `canny` 0.0 → 0.6235, `speckle` 0.0 → 0.6897. 상위 10건 정밀도는 그대로다.
+- 같은 개념의 다른 표현끼리 상위 20건이 거의 겹치지 않는다(Jaccard 0.0373).
+- 사전 없이 1차 결과의 동반 단어를 질의에 더하는 PRF 가 가장 많이 되돌렸다. `canny` 0.0 → 0.6235, `speckle` 0.0 → 0.6897. 상위 10건 정밀도는 줄지 않았다.
 
 ![V1 동의어](figures/07_vision_synonym.png)
 
+**V1 감사 — 정답(개념 사전)은 맞았나** · `src/vision_judgments.py` · `reports/vision.json` 의 `V1_판정감사`
+
+V1 의 정답은 '개념 사전 표현을 하나라도 포함한 비전 논문'이다. 사전이 틀리면 위 표도 틀린다. 그래서 사전이 가장 흔들릴 만한 한 단어 질의 5개(`canny·sobel·speckle·sift·keypoint`)에서 문서 풀을 만들고, 문서마다 '그 개념에 관한 논문인가'를 제목+초록으로 따로 판정했다. **판정은 Claude(AI 모델)가 했고 사람이 다시 확인하지 않았다.** 기준: 개념이 논문의 주제이거나 방법의 이름 붙은 핵심 단계이면 1.
+
+| 질의 | 사전 정답 중 판정 1 (상위 10) | PRF 상위 R 에서 사전이 오답이라 한 문서 중 판정 1 | 어긋난 이유 |
+|---|---:|---:|---|
+| canny | 10/10 | 1/6 | 'edge-aware' 처럼 사전에 없는 표현 |
+| sobel | 10/10 | 0/6 | — |
+| speckle | 8/10 | 1/6 | speckle 을 **신호·조명 패턴**으로 쓰는 논문 2건이 정답에 들어감 / 'video denoising' 은 사전에 없음 |
+| sift | 10/10 | 4/6 | 'local descriptor**s**'(복수형)가 사전 구절과 문자열이 달라 정답에서 빠짐 |
+| keypoint | **3/10** | 0/6 | 사람·동물 **자세의 관절 keypoint** 논문 7건이 정답에 들어감 |
+
+- 감사한 상위 문서 50건에서 사전 정답의 정밀도는 **0.82** 이다. 사전 자체가 다의어(`keypoint`·`speckle`)와 표기 차이(복수형)에 걸렸다 — V1 이 재려던 바로 그 한계가 정답을 만드는 단계에도 있었다.
+- 사전이 '오답'이라 한 상위 후보 30건 중 6건은 실제로 관련 논문이었다. 그러니 교차 재현율의 분모(정답 수)는 실제보다 작고, 절대값은 사전에 묶인 근사치다.
+- 결론은 그래도 선다. 한 단어 질의의 TF-IDF 교차 재현율 0.0 은 정답 정의와 무관한 수학적 사실이고(공유 단어가 없으면 코사인 0), 판정 기준으로 본 상위 10건 정밀도는 PRF 와 TF-IDF 가 같았다(`keypoint` 만 둘 다 0.3). PRF 의 이득을 몇 %p 로 말하는 것은 사전의 한계 안에서만 유효하다.
+
 **V2 다의어** — `kernel` 한 열에 OS 커널 162 · 합성곱 필터 136 · 커널 방법 103 문서가 섞여 뜻 순도가 **0.3857** 이다. idf 도 하나다.
-bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_kernel` 0.96, 가중 평균 0.7538). 맨 단어 질의 `kernel` 은 top-20 중 stat.ML 이 14건이다.
+bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_kernel` 0.96, 가중 평균 0.788). 맨 단어 질의 `kernel` 은 top-20 중 stat.ML 이 14건이다.
 다만 `linux kernel scheduler` 처럼 **질의에 문맥 단어가 있으면 bigram 의 이득이 거의 없었다**(뜻 정밀도 0.8 = 0.8). `convolution kernel size` 가 0.55 에 그친 원인은 오히려 `size`(stat.ML 의 sample size)였다.
 분류에서는 다의어가 손해가 아니었다. `kernel` 포함 문서의 정확도 0.9186 > 미포함 0.867. **다의어는 짧은 질의의 문제다.**
 
 ![V2 다의어](figures/08_vision_polysemy.png)
 
-**V3 분류**(5개 arXiv 분류, LR 8:2 · random_state 고정) — accuracy 0.8742 · macro F1 0.8855.
-혼선은 eess.IV → cs.CV 34, cs.CV → eess.IV 23 으로 영상 두 분류 사이에 몰렸다. 교차 등재가 흔한 **라벨 경계**다.
-다른 원인도 있다. MRI 복원 논문이 `agent`·`repair` 때문에 cs.SE 로 갔다(doc 638, 유행 어휘가 분야를 건넘). 주식 논문이 cs.OS 라벨을 달고 있었다(doc 1012, 라벨 오류).
+**V3 분류**(5개 arXiv 분류, LR 8:2 · random_state 고정) — accuracy 0.8742 · macro F1 0.8854.
+혼선은 eess.IV → cs.CV 33, cs.CV → eess.IV 24 로 영상 두 분류 사이에 몰렸다. 교차 등재가 흔한 **라벨 경계**다.
+다른 원인도 있다. 영상 복원 논문이 `agent`·`repair` 때문에 cs.SE 로 갔다(doc 638, 유행 어휘가 분야를 건넘). 주식 논문이 cs.OS 라벨을 달고 있었다(doc 1012, 라벨 오류).
 
 **V4 한국어·교차언어**(위키백과) — 한국어 질의는 영어 문서에 **0/12**(전부 점수 0) 닿았다. 영어 질의는 한국어 문서에 **5/12** top-5 로 닿았다.
 한국어 문서의 98.04% 가 "윤곽선 검출(edge detection)"처럼 원어를 병기하기 때문이다. 다리는 한 방향뿐이다.
 `경계 검출` 은 '윤곽선 검출' 문서를 1위로 찾았지만, 동의어 처리 덕이 아니다. 공통 낱말 `검출` 덕이다(부분 공유).
 
 **가정별 판정**: H1 동의어 실패 채택 · H2 PRF 채택 / LSA 부분 채택 · H3 열 단위 채택 / 검색 단위 보류 · H4 라벨 경계 채택 · H5 교차언어 단절 채택(비대칭).
-반증된 것은 두 가지다. 한국어 동의 표기는 공유 낱말로 넘어갔고, 어미 1글자 축약은 전문 용어를 과잉 통합했다(`수학적 형태학` 1위 → 12위). 상세는 기준 문서 §5~6.
+반증된 것은 두 가지다. 한국어 동의 표기는 공유 낱말로 넘어갔고, 어미 1글자 축약은 전문 용어를 과잉 통합했다(`수학적 형태학` 1위 → 12위). 그리고 감사에서 **정답 사전 자체가 다의어·복수형에 걸린다**는 것이 드러났다(정밀도 0.82). 상세는 기준 문서 §5~6.
 
 ---
 
@@ -455,10 +466,10 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 
 | 원문 조항 | 구현·증거 | 판정 |
 |---|---|---|
-| §4-1 데이터 ≥500·정제·토큰화·불용어 정의·**근거 서술** | `src/corpus.py`·`src/preprocess.py`(78단어)·`reports/preprocess_samples.json`·README §전처리 설계 근거 | [원문] 7건 · **G2** 6변형 |
-| §4-2 NumPy TF-IDF + **1e-6 검증** + 설정 명시 | `src/tfidf.py`(`idf_vector` 분리)·`reports/verify.json`·README §검증 설정 | **G1** 5.551e-16 · 대조군 3종 |
-| §4-3 쿼리 벡터·코사인 직접·상위5(점수/ID/스니펫) | `src/search.py`(`X @ q`)·`reports/search.json`·`figures/06_query_scores.png` | 코사인 2.220e-16 ≤1e-10 |
-| §4-4 LR/SVC·8:2·rs 고정·acc/F1·**혼동행렬 시각화**·오분류 ≥5·BoW 연결 | `src/classify.py`·`reports/classify.json`·`figures/01_confusion_*.png` | **G3** 66건·6유형 |
+| §4-1 데이터 ≥500·정제·토큰화·불용어 정의·**근거 서술** | `src/corpus.py`·`src/preprocess.py`(131단어 · NLTK 목록 − 부정어)·`reports/preprocess_samples.json`·README §전처리 설계 근거 | [원문] 7건 · **G2** 6변형 |
+| §4-2 NumPy TF-IDF + **1e-6 검증** + 설정 명시 | `src/tfidf.py`(`idf_vector` 분리)·`reports/verify.json`·README §검증 설정 | **G1** 4.441e-16 · 대조군 3종 |
+| §4-3 쿼리 벡터·코사인 직접·상위5(점수/ID/스니펫) | `src/search.py`(`X @ q`)·`reports/search.json`·`figures/06_query_scores.png` | 코사인 1.110e-16 ≤1e-10 |
+| §4-4 LR/SVC·8:2·rs 고정·acc/F1·**혼동행렬 시각화**·오분류 ≥5·BoW 연결 | `src/classify.py`·`reports/classify.json`·`figures/01_confusion_*.png` | **G3** 64건·6유형 |
 | §3 목표 5문장 설명 | README ①·③ · `reports/analysis.md` §0 대응표 | [원문] 목표1~5 |
 | §5 보너스 1·2·3 | `src/index.py`·`reports/bonus.json`·`figures/04_bonus_index_bm25.png` | TF 3종·BM25·역색인 |
 | §2 결과물 1~4(안A·안B 포함) | `main.py` CLI·`Searcher.search`·README 3단 구성 | [원문] 2-1~2-4 |
@@ -467,22 +478,21 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 
 ## 8. 한계와 정직한 메모
 
-- **공식 완료는 미확인이다.** 이 레포의 '통과'는 코드와 자체 검사 결과다. Codyssey 공식 평가와 외부 동료평가 결과는 이 레포에서 알 수 없다.
-- **현재 상태(2026-12-08).** 게이트 3/3 PASS(`reports/gates.json`) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 33 passed(skip 0, STRICT 모드 포함). 데이터 없이 새로 clone 한 상태에서도 같은 결과다.
+- **공식 평가는 미확인이다.** 이 레포의 '통과'는 코드와 자체 검사 결과이고, 공식 평가 결과는 이 레포에서 알 수 없다.
+- **현재 상태(2026-12-08).** 게이트 3/3 PASS(`reports/gates.json`) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 35 passed(skip 0, STRICT 모드 포함). 데이터 없이 새로 clone 한 상태에서도 같은 결과다.
 - **숫자는 그 런의 스냅샷이다.** 다시 돌리면 소요초·ms·배율이 바뀌고 `cross_check_readme.py` 가 실패한다. 그때는 README 를 새 런에 맞춰 다시 쓴다.
-- **추가 실험의 정답은 사전이 정했다.** 사람이 판정한 관련성이 아니다. arXiv '최신 논문' 표본은 수집 시점에 따라 달라지므로, 같은 표본은 `fetch_vision.py --from-manifest` 로 ID 목록에서 다시 받는다(6절, 기준 문서 §4).
-- **`.git` 유실 사고가 한 번 있었다.** 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 역사가 다시 연속이다(`git log` 로 확인).
-- 학습 맵 태스크는 모두 ☑ 이다. 태스크 보드는 허브 `docs/03-task-board.md` 에 있고, `docs/learning-map.md` 는 그 발췌본이다(손으로 갱신하지 않는다).
+- **추가 실험의 정답은 사전이 정했다.** 사전을 감사한 관련성 판정도 모델(Claude)이 했고 사람이 검수하지 않았다(6절 V1 감사). arXiv '최신 논문' 표본은 수집 시점에 따라 달라지므로, 같은 표본은 `fetch_vision.py --from-manifest` 로 ID 목록에서 다시 받는다(6절, 기준 문서 §4).
+- **실데이터 처음부터 재현 확인(2026-12-08).** 새 clone + `fetch_data.py` 로 20 Newsgroups 를 원본에서 다시 받아 `run_all.py` 를 돌렸다. 문서 3,618건·검색 상위 5건·분류 지표·오분류가 커밋된 리포트와 같았고, 달라진 것은 소요 시간·라이브러리 버전·1e-16 수준의 부동소수 차이뿐이었다.
 
 ### 갭 표 (명세 요구 vs 현재)
 
 | 요구 | 현재 | 부족분 | 계획 |
 |---|---|---|---|
 | §4-1 "한국어: 형태소 분석기 권장" | konlpy·kkma·soynlp·eunjeon 전부 ImportError, `mecab` 없음 → 허용된 Plan B + 차이 실측(+4.25%p / 구분력 −0.0023) | 형태소 3자 비교는 못 돌렸다 | 형태소 환경에서 재실행(자동 활성화) |
-| §4-2 "NumPy 로 TF-IDF 행렬" | 밀 행렬(2000열까지). 무제약 12,905열 = 374MB — 불가능한 게 아니라 규모 문제(개발 환경 메모리 초과, 10-10 2GB 재검증에서 적합) | sparse 로 '내 구현'을 확장하지 않음 | A6·A5 의 행렬 연산과 합쳐 재작성 |
-| §5 보너스 3 "역색인+복잡도" | 4개 규모·배율 4.31×→24.49×(증가 12.24× vs 2.15×)·AND 유실 43~50건까지 실측 | OR+점수화 하이브리드는 없음 | 실데이터 검색기에서 재사용 |
-| 데이터셋 종류 | 20ng(4클래스) + NSMC | 원문이 예시로 든 AI Hub 한국어 뉴스는 회원가입 필요 | M 과정에서 재현 |
-| 외부 동료평가·공식 평가 | 미확인 | 이 레포에서 알 수 없음 | 플랫폼 확인 후 `PROGRESS.md` |
+| §4-2 "NumPy 로 TF-IDF 행렬" | 밀집 행렬(2000열까지). 무제약 12,855열 = 372MB — 불가능한 게 아니라 규모 문제 | sparse 로 '내 구현'을 확장하지 않음 | 다음 과제의 행렬 연산과 합쳐 재작성 |
+| §5 보너스 3 "역색인+복잡도" | 4개 규모·질의 1회 배율 2.19×→14.35×(증가 20.48× vs 3.13×, 런마다 크게 흔들림)·AND 유실 44~50건까지 실측 | OR+점수화 하이브리드는 없음 · 속도 배율은 1ms 안팎이라 결론으로 쓰지 않음 | 실데이터 검색기에서 재사용 |
+| 데이터셋 종류 | 20ng(4클래스) + NSMC | 원문이 예시로 든 AI Hub 한국어 뉴스는 회원가입 필요 | 접근 가능할 때 재현 |
+| 추가 실험의 정답 | 개념 사전 + 모델 판정 감사(50+30건) | 사람이 판정한 관련성 없음 | 사람 판정으로 감사 풀 재검수 |
 
 ---
 
@@ -492,56 +502,29 @@ bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_k
 
 | 기대(가설) | 판정 | 근거 | 수정 |
 |---|---|---|---|
-| bigram 은 도움이 될 것이다 | **설정에 따라 부호가 바뀜** | 예산 고정 −0.6%p, 예산 확대 −1.25%p, 기본 설정 +0.28%p | '특성 유형'이 아니라 '특성 예산'의 질문으로 다시 정의 |
-| BM25 의 길이 정규화 `b` 는 효과가 작다(합성 5/5) | **반증** | 실데이터 top5 교집합 2/5, 문서 길이 CV 3.363 | probe 의 결론은 합성 코퍼스의 성질이었다고 기록 |
+| bigram 은 도움이 될 것이다 | **입증 안 됨** | 지금 목록: 2000열 −0.14%p, 8000열 −0.42%p. 앞선 목록에서는 +0.28%p 도 나왔다 | 불용어 목록에 따라 부호가 바뀌는 작은 차이는 결론으로 쓰지 않는다 |
+| BM25 의 길이 정규화 `b` 는 효과가 작다(합성 5/5) | **반증** | 실데이터 top5 교집합 질의 평균 1.4/5, 문서 길이 CV 3.441 | 처음 결론은 합성 코퍼스의 성질이었다고 기록 |
 | 동률은 stable sort 로 처리해도 같다 | **반증** | sklearn 과 다른 2000개가 골라져 오차가 `inf` | `np.argsort` 기본값(introsort)으로 되돌림 |
-| 불용어 목록은 의도대로 되어 있다 | **반증** | `not·no·nor` 가 목록에 들어 있었다. 빼자 bigram 결론의 부호가 뒤집힘 | 목록 교정 + `test_tokenizer_rules` 로 고정 |
+| 불용어 목록은 의도대로 되어 있다 | **반증(두 번)** | ① `not·no·nor` 가 목록에 들어 있었다 ② 손 목록에 `with·between` 같은 기능어가 빠져 있었다. 두 번 다 bigram 결론의 부호가 바뀜 | 목록을 공개 목록에 묶은 규칙으로 재정의 + `test_tokenizer_rules` 로 고정 |
 | README 숫자는 최신이다 | **반증** | 지난 런 숫자 6개가 남아 있었다 | `cross_check_readme.py` 추가 |
 
 전체 기록:
 
-`studylog/experiments/RESULTS.md` 의 기대값이 구현에서 뒤집힌 것들이다. 조용히 고치지 않고 남긴다. (8~14번은 2026-10-10 독립 재검증 — 산출물을 믿지 않고 원문·코드·reports 를 다시 대조한 결과 — 에서 발견한 것들이다.)
+처음 세운 기대값이 구현에서 뒤집힌 것들이다. 조용히 고치지 않고 남긴다. (8~14번은 2026-10-10 독립 재검증 — 산출물을 믿지 않고 원문·코드·reports 를 다시 대조한 결과 — 에서, 15~16번은 2026-12-08 제출 전 점검에서 발견한 것들이다. 1~15번의 숫자는 그 당시 목록 기준이다.)
 
-1. **"bigram 은 도움이 될 것(예상)" → 예산을 고정하면 −0.6%p, 예산을 늘리면 −1.25%p, 기본 설정에선 +0.28%p.** 세 값이 전부 나왔고, 부호는 설정에 종속된다. 즉 이 질문은 '특성 유형'이 아니라 '특성 예산'과 섞여 있었다. 04-plan 의 남은 질문을 이렇게 닫는다.
+1. **"bigram 은 도움이 될 것(예상)" → 예산을 고정하면 −0.6%p, 예산을 늘리면 −1.25%p, 기본 설정에선 +0.28%p.** 세 값이 전부 나왔고, 부호는 설정에 종속된다. 즉 이 질문은 '특성 유형'이 아니라 '특성 예산'과 섞여 있었다. (지금 목록에서는 두 예산 모두 음수다 — 16번.)
 2. **"BM25 의 `b`(길이 정규화)는 효과가 작다(합성 5/5)" → 실데이터는 top5 교집합 2/5, 길이 CV 3.363.** 짧고 긴 게 섞인 코퍼스에서는 b 가 순위를 크게 흔든다. probe 의 결론은 코퍼스 성질이었다.
-3. `max_features` 동률 처리를 `np.argsort(..., kind="stable")` 로 뒀더니 sklearn 과 **다른 2000개**가 골라져 오차가 `inf` 가 됐다. sklearn 은 기본 `argsort`(introsort)를 쓴다 → 되돌렸다. *검증 실패의 원인은 수식이 아니라 관례였다*(studylog Day 1 의 교훈이 여기서 재발).
+3. `max_features` 동률 처리를 `np.argsort(..., kind="stable")` 로 뒀더니 sklearn 과 **다른 2000개**가 골라져 오차가 `inf` 가 됐다. sklearn 은 기본 `argsort`(introsort)를 쓴다 → 되돌렸다. *검증 실패의 원인은 수식이 아니라 관례였다.*
 4. **`not·no·nor` 가 불용어 목록에 **들어 있는 채로** 1번 결론을 냈었다** (의도와 반대로 목록 맨 끝에 붙여넣은 채로). 세 단어를 빼고 재실행하니 bigram 의 부호가 2000열에서 −0.6%p → **+0.28%p 로 뒤집혔고**, 1번·정정 1의 서술이 전부 바뀌었다. **문서 결론 하나가 리스트 오타에 걸려 있었다**는 게 이 미션에서 얻은 가장 비싼 교훈이고, 그래서 목록의 예외는 주석이 아니라 검사(`test_tokenizer_rules`)로 고정했다.
 5. `the` 가 목록에서 빠져 있었다(추가 후 최고 acc 는 0.9088 로 사실상 그대로 — `max_df=0.85` 가 이미 잘라낸 단어라 '결과 없는 수정'이었다. 이유가 표에 없으면 수정도 증거도 없다).
 6. **README 의 보너스·사례 숫자 6개가 지난 런의 파일에서 복사된 채 남아 있었다** — 0.170ms/2.245ms(→ 0.152/1.862), p50·p90 51·209(→ 52·215), log·double 의 macro F1 0.9101/0.5019(→ 0.9103/0.5016), 합성 오차 1.665e-16(→ 1.110e-16), 그리고 `doc_id=50` 의 pred 와 단어 목록(→ `comp.graphics` 의 `line/d/systems`). 사람이 재실행 뒤에 리포트를 고칠 때 **새 숫자만 보이고 바뀐 숫자는 안 보인다**. 그래서 `scripts/cross_check_readme.py` 를 만들어 [자체] 12로 박았다(전수 대조 + 핵심 26개는 키 경로로 대조 + 지어낸 숫자를 심어 self-test) · 안(A) '예시 출력' 은 코드블록이라 전수 대조가 스캔하지 못하므로 `search.json` 의 질의·상위 목록과 별도로 대조한다 — 터미널 출력이 사람이 손으로 옮겨 붙이는 마지막 영역이다. `검수:예외`(지난 런의 값이라 이 레포의 reports 에는 없다 — 그래서 오히려 검사가 잡아야 하는 것들이다).
 7. 스캐폴드의 `tests/conftest.py` 는 `src/data_gen.py` 를 보면 자동으로 돌린다(A5 계열 관례). A4-1 의 생성기는 `src/corpus.py` 이고, bootstrap 은 `scripts/run_all.py` 가 담당한다(conftest 가 그 파일을 우선 실행한다).
-8. **불용어 목록에 중복어가 하나 있었다** — `other` 가 2회 등재되어 "79단어"(토큰 개수)는 실제 셋 기준 **78단어**였다. 중복 제거 후 재검증(2026-10-10)에서 frozenset 이 불변임을 확인해 **모든 실험 수치는 그대로**다(바뀐 것 = `preprocess_samples.json` 의 `불용어_영어개수` 79→78). 문서의 "79단어" 표기(README·studylog 03·05·learning-map)를 78으로 교정.
-9. **산출물 수 표기 교정** — `run_all` 이 실제로 만드는 JSON 은 **9종**(완료 메시지는 8개만 나열해 `preprocess_samples` 가 빠졌다 → 메시지도 고침)이고, `reports/` 전체는 **11개(10 JSON + `analysis.md` 1)**다. README "reports/*.json 8종" → "9종"·"reports/ 9종" → "11종", 추적표 §4-1 판정 "[원문] 8건" → "7건"(4-1 런타임 검사 실제 개수: 4-1a×2·4-1b·4-1c·4-1d·4-1e·참고3)으로 교정. 같은 오류가 taskmap PROGRESS 의 "reports 9종" 셀에도 있어 11종으로 교정.
+8. **불용어 목록에 중복어가 하나 있었다** — `other` 가 2회 등재되어 "79단어"(토큰 개수)는 실제 셋 기준 **78단어**였다. 중복 제거 후 재검증(2026-10-10)에서 frozenset 이 불변임을 확인해 **모든 실험 수치는 그대로**다(바뀐 것 = `preprocess_samples.json` 의 `불용어_영어개수` 79→78). 문서의 "79단어" 표기를 78으로 교정.
+9. **산출물 수 표기 교정** — `run_all` 이 실제로 만드는 JSON 은 **9종**(완료 메시지는 8개만 나열해 `preprocess_samples` 가 빠졌다 → 메시지도 고침)이고, `reports/` 전체는 **11개(10 JSON + `analysis.md` 1)**다. README "reports/*.json 8종" → "9종"·"reports/ 9종" → "11종", 추적표 §4-1 판정 "[원문] 8건" → "7건"(4-1 런타임 검사 실제 개수: 4-1a×2·4-1b·4-1c·4-1d·4-1e·참고3)으로 교정.
 10. **§4-1 "불용어/동의어 처리 기준" 중 동의어 기준이 한 줄도 없었다** — 원문이 요구한 '근거 서술' 의 절반에 대응 문장이 없던 것이다. §전처리 설계 근거에 "표면형 유지(사전·줄임·lemma 통합 없음)" 기준 + 근거 2가지 + 한국어 어미 축약(+4.25%p/구분력 −0.0023) 정량 근거를 추가.
 11. **"무제약 12,905열 OOM" 은 환경 의존적 사실이었다** — 2026-10-10 재검증(2GB)에서 dense 3,618×12,905(≈374MB) 는 정상 생성됨. "OOM·불가능" 절대표기 3곳(`tfidf.py` docstring·갭 표·§③ 한계 (1))을 "개발 샌드박스 메모리 초과, 2GB 재검증 머신에서는 적합 — 규모 문제" 로 교정.
-12. **안(B) 예시 주석의 스니펫이 커밋된 리포트와 달랐다** — README 주석은 앞 `…` 이 빠진 절단본(`…present itself wh`)이었고, `search.json` 3번째 질의의 실제 값은 `…present itself while re` 다. `search.json` 의 값과 바이트 단위로 동일하게 교정.
-13. **정정 기록 4 의 첫 문장이 사실과 반대로 적혀 있었다** — "제거한 채로 결론"이 아니라 1차 결론 시 세 단어는 **목록 안에 있었다**(RESULTS·studylog 03/05 기록과 대조해 교정). 정정 항목도 사람 글이라 같은 오류가 생긴다는 증거다.
+12. **안(B) 예시 주석의 스니펫이 커밋된 리포트와 달랐다** — README 주석은 앞 `…` 이 빠진 절단본(`…present itself wh`)이었고, `search.json` 3번째 질의의 실제 값은 `…present itself while re` 다. `search.json` 의 값과 같게 교정.
+13. **정정 기록 4 의 첫 문장이 사실과 반대로 적혀 있었다** — "제거한 채로 결론"이 아니라 1차 결론 시 세 단어는 **목록 안에 있었다**(당시 실험 기록과 대조해 교정). 정정 항목도 사람 글이라 같은 오류가 생긴다는 증거다.
 14. **`preprocess.py` 의 목록 주석이 자기모순이었다** — "넣되 … / 제외했다" 가 4행에 걸쳐 뒤섞여 실제 상태를 읽을 수 없었다. "의도적 미등재 + 검사로 고정" 으로 한 서술로 재작성.
 15. **README 가 안내한 `main.py --classify` 가 커밋된 리포트를 덮어썼다** (2026-12-08 제출 전 점검). 새 가상환경에서 이 명령을 합성 코퍼스로 돌리자 `reports/classify.json`·혼동행렬 그림이 합성 데이터 결과로 바뀌었다. 그 뒤 자가채점의 README 숫자 대조가 실패했다. CLI 는 이제 출력만 하고(`classify.main(save=False)`), 리포트는 `run_all.py` 만 쓴다. `tests/test_vision.py` 의 회귀 테스트로 고정했다.
-
----
-
-## 10. 평가 항목 답변과 재검증 기록
-
-- [개선 기록](docs/evaluation-improvements.md): 과제 문항별 답변과 검증 범위. 관측 한계를 성공 수치로 바꾸지 않는다.
-- [독립 재검증 기록](docs/independent-reverification.md) · [현재 플랫폼 재검증](docs/15-current-platform-verification.md): 남아 있던 차이를 이후 재검증에서 '차단 오류 없음'으로 정리했다.
-- 학습·결정 기록: [codyssey-A4-1-studylog](https://github.com/giyeop-cody/codyssey-A4-1-studylog) (probe·계획·결정 로그가 이 레포의 선행 문서다) · 일정과 게이트: [`docs/learning-map.md`](docs/learning-map.md)
-
----
-
-<!-- codyssey-links:start -->
-## 🔗 Codyssey 연결
-
-| 항목 | 링크 |
-|---|---|
-| **과제** | **A4-1** — 원하는 내용이 들어있는 문서를 똑똑하게 찾아주는 검색기 만들기 · 심화(Advanced) 「AI/SW 심화」 · 자연어 처리(NLP) · 70h |
-| 미션 원문 (정의서) | [`A4-1/a4-1-description.md`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/A4-1/a4-1-description.md) · [`A4-1-mission.jpg`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/A4-1/a4-1-mission.jpg) · [`meta.json`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/A4-1/meta.json) |
-| 이 과제 연결 카드 | [`A4-1/links.md`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/A4-1/links.md) |
-| 전체 연결 대장 | [`LINKS.md`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/LINKS.md) · 진행 현황 [`PROGRESS.md`](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/PROGRESS.md) · [원문 API URL 41개](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/codyssey-all-urls.md) |
-| 과정 허브 | [codyssey-A-studylog-hub](https://github.com/giyeop-cody/codyssey-A-studylog-hub) `missions/A4-1/` · `repos/A4-1/` 서브모듈 |
-| 통합 레포 | [codyssey](https://github.com/giyeop-cody/codyssey) → `A4-1/`(제출물) · `A4-1-studylog/`(학습기록) 서브모듈 |
-| A→M 연결 | [codyssey-AI-Applied](https://github.com/giyeop-cody/codyssey-AI-Applied) '다음 단계 (M 과정 연결)' |
-| 같은 과제의 다른 레포 | <sub>학습기록(스터디)</sub> [giyeop-cody/codyssey-A4-1-studylog](https://github.com/giyeop-cody/codyssey-A4-1-studylog) 🔒 |
-| 같은 과목 다른 과제 | [A4-2](https://github.com/giyeop-cody/codyssey-taskmap/blob/main/A4-2/links.md) |
-
-> 🔒 = 비공개 레포. 상태·pin 커밋은 연결 카드와 `PROGRESS.md` 에 있다. 이 표는 2026-10-10 기준이며 미션 원문 3종은 원본 데이터라 진행 상태를 쓰지 않는다.
-<!-- codyssey-links:end -->
+16. **손으로 고른 불용어 78단어에 기능어 빈칸이 있었다** (2026-12-08 제출 전 점검). `with`·`between`·`which`·`through` 같은 전치사·관계사가 빠져 있어, "기능어를 지운다"는 규칙과 목록이 어긋나 있었다. 그래서 규칙부터 공개 목록에 묶었다: **NLTK english 목록 − 부정 표지 + also = 131단어**. 전부 다시 돌리자 기본 accuracy 0.9088 → 0.9116, 오분류 66 → 64건, Ablation 최저가 '구두점 유지'에서 'lower 만'으로 바뀌었다. 특히 **bigram 의 부호가 다시 바뀌었다**(2000열 +0.28%p → −0.14%p). 정정 4 에 이어 두 번째다. 그래서 bigram 의 작은 차이는 결론에서 뺐다. 오분류 사례 표도 새 리포트에서 다시 골라, 원문을 읽고 해설을 새로 썼다(`doc_id=241` 은 이제 맞게 분류되어 `doc_id=439` 로 바꿨다). 남은 빈칸(`would·could` 등 NLTK 목록에 없는 조동사)은 한계로 적었다.

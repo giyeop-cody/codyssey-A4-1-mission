@@ -91,7 +91,9 @@ def test_search_signature(docs):
 def test_tokenizer_rules(docs):
     """전처리 규칙이 문서화된 대로 동작하는지(요구 1)."""
     cfg = PreprocConfig()
-    assert tokenize("Don't panic!! 3-D printing", cfg) == ["don", "t", "panic", "3", "d", "printing"]
+    # 'd' 는 축약 조각(I'd)으로 불용어 — 3-D 의 d 도 함께 지워진다. 부정 조각 don/t 는 남는다.
+    assert tokenize("Don't panic!! 3-D printing", cfg) == ["don", "t", "panic", "3", "printing"]
+    assert "with" not in tokenize("rocket with fuel", cfg), "기능어 규칙: 전치사 with 는 불용어"
     assert "the" not in tokenize("the ball and the bat", cfg)
     assert "not" in tokenize("it is not clear", cfg), "not 은 내용어로 유지한다(설계 근거)"
     big = tokenize("the ball bat", PreprocConfig(ngram=2))

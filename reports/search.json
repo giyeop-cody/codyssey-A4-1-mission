@@ -15,7 +15,7 @@
     "tf_mode": "raw"
   },
   "queries": 5,
-  "최대오차": 2.220446049250313e-16,
+  "최대오차": 1.1102230246251565e-16,
   "요구_≤1e-10": true,
   "rows": [
     {
@@ -24,34 +24,34 @@
       "요구_≤1e-10": true,
       "top5": [
         {
-          "score": 0.5434,
+          "score": 0.5516,
           "doc_id": 832,
           "label": "rec.sport.baseball",
           "snippet": "…roger, but we can make a pretty good estimate. i won't claim to split hairs and say that we can"
         },
         {
-          "score": 0.517,
+          "score": 0.5309,
           "doc_id": 2097,
           "label": "rec.sport.baseball",
           "snippet": "…e that alfredo griffin could bring something to a team that that team needs to win while larkin"
         },
         {
-          "score": 0.5131,
+          "score": 0.5227,
           "doc_id": 2130,
           "label": "rec.sport.baseball",
           "snippet": "…turns last year. how could you possibly know what team he would be on if manny lee was on his t"
         },
         {
-          "score": 0.3969,
+          "score": 0.4017,
           "doc_id": 2511,
           "label": "rec.sport.baseball",
           "snippet": "…flat, you have to consider what is happening on a team-by-team basis. when the tv money dries u"
         },
         {
-          "score": 0.3765,
-          "doc_id": 1008,
-          "label": "rec.sport.baseball",
-          "snippet": "er..yes. if manny lee was on your team last year, your team would have been the toronto blue jay"
+          "score": 0.3825,
+          "doc_id": 3033,
+          "label": "comp.graphics",
+          "snippet": "…the stealth from what i've heard is that diamond won't tell anyone how to program their proprie"
         }
       ],
       "스니펫_모두_비어있지않음": true,
@@ -59,35 +59,35 @@
     },
     {
       "쿼리": "rocket launch to the international space station",
-      "오차_vs_sklearn": 1.1102230246251565e-16,
+      "오차_vs_sklearn": 5.551115123125783e-17,
       "요구_≤1e-10": true,
       "top5": [
         {
-          "score": 0.3572,
+          "score": 0.3651,
           "doc_id": 1137,
           "label": "sci.space",
           "snippet": "commercial space news/space technology investor number 22 this is number twenty-two in an irregu"
         },
         {
-          "score": 0.3517,
+          "score": 0.3621,
           "doc_id": 3523,
           "label": "sci.space",
           "snippet": ": >the single launch core station concept. a shuttle external tank and solid : >rocket boosters "
         },
         {
-          "score": 0.3417,
+          "score": 0.3388,
           "doc_id": 2503,
           "label": "sci.space",
           "snippet": "a brief political/cultural item. radio station wgms in washington is a classical music station w"
         },
         {
-          "score": 0.3126,
+          "score": 0.3135,
           "doc_id": 2988,
           "label": "sci.space",
           "snippet": "…ver. many of the topics recently discussed on sci.space are covered in this. gibbons outlines s"
         },
         {
-          "score": 0.3066,
+          "score": 0.3078,
           "doc_id": 893,
           "label": "sci.space",
           "snippet": "------- blind-carbon-copy to: spacenews@austen.rand.org, cti@austen.rand.org subject: white hous"
@@ -98,38 +98,38 @@
     },
     {
       "쿼리": "graphics card memory bandwidth for rendering",
-      "오차_vs_sklearn": 8.326672684688674e-17,
+      "오차_vs_sklearn": 1.1102230246251565e-16,
       "요구_≤1e-10": true,
       "top5": [
         {
-          "score": 0.4491,
-          "doc_id": 1524,
-          "label": "comp.graphics",
-          "snippet": "…\"invalid normal array\" error 3ds gives you while rendering? it seems to present itself while re"
-        },
-        {
-          "score": 0.3645,
+          "score": 0.4833,
           "doc_id": 3527,
           "label": "comp.graphics",
           "snippet": "yes. there are many methods of rendering, raytracing is one of them. you didn't say what you mea"
         },
         {
-          "score": 0.3135,
+          "score": 0.4724,
+          "doc_id": 1524,
+          "label": "comp.graphics",
+          "snippet": "…\"invalid normal array\" error 3ds gives you while rendering? it seems to present itself while re"
+        },
+        {
+          "score": 0.3218,
           "doc_id": 3011,
           "label": "comp.graphics",
           "snippet": "this happens when your x server has run out of memory. you need more memory or you need to quit "
         },
         {
-          "score": 0.2817,
-          "doc_id": 43,
+          "score": 0.2975,
+          "doc_id": 1859,
           "label": "comp.graphics",
-          "snippet": "…n get a vga passthrough? i want to hook up my vga card to my xga card (whcih you can can). all "
+          "snippet": "…r information on how to directly manipulate video memory. i have an application that i would li"
         },
         {
-          "score": 0.2781,
-          "doc_id": 2688,
+          "score": 0.2857,
+          "doc_id": 1374,
           "label": "comp.graphics",
-          "snippet": "…so far i looked at the ati gup vlb as my favorite graphics-card. but recently i heard something"
+          "snippet": "…hich is under warranty and my trident 8900c video card is starting to play-up (surprise, surpri"
         }
       ],
       "스니펫_모두_비어있지않음": true,
@@ -141,34 +141,34 @@
       "요구_≤1e-10": true,
       "top5": [
         {
-          "score": 0.303,
-          "doc_id": 2053,
-          "label": "comp.graphics",
-          "snippet": "i worked in support for a while at a company and we had problems with several toshiba 1600's in "
-        },
-        {
-          "score": 0.2752,
-          "doc_id": 816,
-          "label": "sci.space",
-          "snippet": "…roven you saw the right stuff. however, as i said above, it takes politics and pr to keep the b"
-        },
-        {
-          "score": 0.27,
-          "doc_id": 2299,
-          "label": "sci.space",
-          "snippet": "…e any or all of the following as an answer to the above:"
-        },
-        {
-          "score": 0.2454,
+          "score": 0.2934,
           "doc_id": 1706,
           "label": "talk.politics.guns",
           "snippet": "…argument until i read the following. the facts as reported by the press and impartial governmen"
         },
         {
-          "score": 0.2059,
+          "score": 0.273,
+          "doc_id": 2053,
+          "label": "comp.graphics",
+          "snippet": "i worked in support for a while at a company and we had problems with several toshiba 1600's in "
+        },
+        {
+          "score": 0.2588,
+          "doc_id": 816,
+          "label": "sci.space",
+          "snippet": "…f regarding regular operation that belongs to the company and they have ever legal right to kee"
+        },
+        {
+          "score": 0.2373,
           "doc_id": 3580,
           "label": "sci.space",
           "snippet": "…i believe that my former employer hughes aircraft company has a working ion propulsion system f"
+        },
+        {
+          "score": 0.2365,
+          "doc_id": 1980,
+          "label": "sci.space",
+          "snippet": "this activity is regularly reported in ron's interesting posts. could someone explain what the c"
         }
       ],
       "스니펫_모두_비어있지않음": true,
@@ -176,35 +176,35 @@
     },
     {
       "쿼리": "gun control legislation debate in congress",
-      "오차_vs_sklearn": 2.220446049250313e-16,
+      "오차_vs_sklearn": 5.551115123125783e-17,
       "요구_≤1e-10": true,
       "top5": [
         {
-          "score": 0.5066,
+          "score": 0.5286,
           "doc_id": 1099,
           "label": "talk.politics.guns",
           "snippet": "…eastwood line in \"pink cadillac\" - \"i believe in gun control. if there's a gun around, i wanna "
         },
         {
-          "score": 0.4594,
+          "score": 0.4518,
           "doc_id": 2839,
           "label": "talk.politics.guns",
           "snippet": "…subdirectory bills are stored in was moved from \"congress\" to \"congress\", that is: godiva.necta"
         },
         {
-          "score": 0.3705,
+          "score": 0.3818,
           "doc_id": 2531,
           "label": "talk.politics.guns",
           "snippet": "…roughout 1992 but what actually happened to it in congress? did bush veto it? if so, when? also"
         },
         {
-          "score": 0.3626,
+          "score": 0.3698,
           "doc_id": 1612,
           "label": "talk.politics.guns",
           "snippet": "…. note that texas isn't unique in this \"more with-gun deaths than with-car deaths\", but some of"
         },
         {
-          "score": 0.3314,
+          "score": 0.3491,
           "doc_id": 1884,
           "label": "talk.politics.guns",
           "snippet": "…just miss the point. by your methods, i can prove gun control to be a total failure. new york's"

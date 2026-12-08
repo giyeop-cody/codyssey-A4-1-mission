@@ -1,7 +1,7 @@
 """공통 도구 — 경로·시드·저장 헬퍼.
 
 규칙: 시드 리터럴은 이 파일의 `SEED` 한 곳에만 있다(tests/test_repo_shape.py::시드_상수).
-미션 studylog `docs/07` 은 "random_state=42 가 코드에 리터럴로 존재"를 요구하는데, 두 요구는
+미션은 "random_state=42 가 코드에 고정되어 있음"을 요구하는데, 두 요구는
 `SEED = 42` + `scripts/check_requirements.py` 의 상수 검사로 동시에 만족한다.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ TEST_SIZE = 0.2              # 요구 4: Train/Test 8:2
 # ── 원문 조항이 요구하는 최소치 ───────────────────────────────────────────────
 MIN_DOCS = 500               # 요구 1: 최소 500개 이상 문서
 MAX_TFIDF_ERR = 1e-6         # 요구 2: sklearn 대비 오차 1e-6 이내
-MAX_COSINE_ERR = 1e-10       # 학습맵 P4: 코사인은 1e-10
+MAX_COSINE_ERR = 1e-10       # 검색 동치 기준: 코사인은 1e-10
 TOPK = 5                     # 요구 3: 유사도 상위 5개
 MIN_MISCLASSIFIED = 5        # 요구 4: 오분류 5개 이상 원인 분석
 

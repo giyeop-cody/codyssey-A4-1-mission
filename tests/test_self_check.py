@@ -28,4 +28,4 @@ def test_gates_file_has_three_gates():
     f = ROOT / "reports" / "gates.json"
     assert f.exists(), "reports/gates.json 은 run_all+record_gates 의 산출물이다(직접 쓰지 않는다)"
     d = json.loads(f.read_text(encoding="utf-8"))
-    assert set(d) == {"G1", "G2", "G3"}, f"게이트 집합이 learning-map 과 달라졌다: {sorted(d)}"
+    assert set(d) == {"G1", "G2", "G3"}, f"게이트 집합이 README 게이트 표(G1~G3)와 달라졌다: {sorted(d)}"

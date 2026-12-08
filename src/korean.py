@@ -26,7 +26,8 @@ def morph_probe() -> dict:
     rep = {"java": None, "시도": {}}
     try:
         r = subprocess.run(["java", "-version"], capture_output=True, text=True, timeout=20)
-        rep["java"] = (r.stderr or r.stdout).strip().splitlines()[0] if (r.stderr or r.stdout) else "출력없음"
+        lines = [l for l in (r.stderr or r.stdout or "").strip().splitlines() if not l.startswith("Picked up")]  # JAVA_TOOL_OPTIONS 알림(프록시 설정)은 버전이 아니다
+        rep["java"] = lines[0] if lines else "출력없음"
     except Exception as exc:
         rep["java"] = f"실패({type(exc).__name__})"
     for name in ("kkma", "soynlp", "eunjeon"):

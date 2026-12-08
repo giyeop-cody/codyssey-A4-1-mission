@@ -7,15 +7,15 @@
     "클래스": 4,
     "요구_≥500": true,
     "출처": "캐시(data/20ng.json)",
-    "라이선스": "BSD-like, sklearn 내장 fetcher (20 Newsgroups, Ken Lang)"
+    "라이선스": "20 Newsgroups (Ken Lang); sklearn fetcher license does not establish corpus license"
   },
   "env": {
-    "python": "3.13.14",
-    "numpy": "2.3.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "실행환경": "이 레포가 실제로 돌린 환경(가상화·다운로드 여부까지 포함)",
-    "scikit-learn": "1.6.1",
+    "scikit-learn": "1.9.1",
     "한국어형태소": "Plan B(공백+정규식) 사용 — 미션이 명시적으로 허용, 단 차이를 측정해야 한다",
-    "figure폰트": "Noto Sans CJK JP"
+    "figure폰트": "Noto Sans CJK KR"
   },
   "설정_명시": {
     "sublinear_tf": false,
@@ -33,31 +33,31 @@
     "ngram_range": "(1,1)"
   },
   "요구2_TF-IDF동치": {
-    "최대상대오차": 5.551115123125783e-16,
+    "최대상대오차": 4.440892098500626e-16,
     "3설정_전부통과": true,
     "검사구분력": true
   },
   "요구3_검색": {
-    "코사인최대오차": 2.220446049250313e-16,
+    "코사인최대오차": 1.1102230246251565e-16,
     "요구1e-10": true,
     "topk": 5
   },
   "요구4_분류": {
     "lr": {
-      "accuracy": 0.9088,
-      "macro_f1": 0.909
+      "accuracy": 0.9116,
+      "macro_f1": 0.9118
     },
     "linearsvc": {
-      "accuracy": 0.9033,
-      "macro_f1": 0.9036
+      "accuracy": 0.9006,
+      "macro_f1": 0.9007
     }
   },
-  "오분류": 66,
+  "오분류": 64,
   "오분류_유형": {
-    "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 38,
-    "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 20,
-    "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 15,
-    "드문 어휘 편중(어휘 밖 토큰 ≥50%)": 14,
+    "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 29,
+    "드문 어휘 편중(어휘 밖 토큰 ≥50%)": 18,
+    "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 18,
+    "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 17,
     "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)": 10,
     "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)": 2
   },
@@ -73,12 +73,16 @@
   "그림": [
     "01_confusion_linearsvc.png",
     "01_confusion_lr.png",
+    "01_confusion_vision_lr.png",
     "02_metrics_linearsvc.png",
     "02_metrics_lr.png",
+    "02_metrics_vision_lr.png",
     "03_ablation.png",
     "04_bonus_index_bm25.png",
     "05_korean_planb.png",
-    "06_query_scores.png"
+    "06_query_scores.png",
+    "07_vision_synonym.png",
+    "08_vision_polysemy.png"
   ],
-  "소요초": 76.5
+  "소요초": 72.1
 }

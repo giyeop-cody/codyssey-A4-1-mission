@@ -8,6 +8,7 @@
 실험 V2 다의어 — 'kernel'·'feature' 한 열이 분류별로 다른 뜻을 한데 섞는 정도(뜻 순도)와,
     bigram 열(convolution_kernel, linux_kernel …)이 뜻을 얼마나 갈라내는지. 질의 뜻 정밀도(top-20).
 실험 V3 분류 — 5개 arXiv 분류(cs.CV·eess.IV·cs.OS·cs.SE·stat.ML), LR 8:2 · random_state 고정, 오분류 원인 태깅.
+V1 감사 — 정답(개념 사전)이 맞는지, 따로 판정한 관련성(src/vision_judgments.py, 모델 판정)과 대조한다.
 실험 V4 한국어·교차언어 — 위키백과 ko/en 문서로 '경계 검출' ↔ 'edge detection' 이 만나는지(별도 함수).
 """
 from __future__ import annotations
@@ -23,6 +24,7 @@ from preprocess import PreprocConfig, tokenize
 from search import cosine
 from tfidf import TfidfModel, l2_normalize
 from vision_lexicon import CONCEPTS, POLYSEMY
+from vision_judgments import AUDIT_MISS, AUDIT_QUERIES, AUDIT_TOP, JUDGE, JUDGE_META
 
 VISION = ("cs.CV", "eess.IV")
 CATS = ["cs.CV", "eess.IV", "cs.OS", "cs.SE", "stat.ML"]
@@ -138,6 +140,46 @@ def synonym_experiment(texts, y, model: TfidfModel, X: np.ndarray) -> dict:
     return {"설정": {"PRF": f"Rocchio α=1 β={PRF_BETA} 상위 {PRF_TOP}건", "LSA": f"TruncatedSVD k={LSA_K}",
                    "검색 범위": "전체 코퍼스(비전 외 분류 포함)", "정답": "비전 분류 논문 중 개념 사전 표현을 하나라도 포함"},
             "평균": summary, "개념별": concepts, "질의별": rows}
+
+
+# ── V1 감사: 사전 정답 vs 따로 판정한 관련성 ─────────────────────────────────
+def judged_audit(texts, y, docs, model: TfidfModel, X: np.ndarray) -> dict:
+    """사전 정답이 틀리는 두 방향을 잰다. ① 정밀도: 사전이 '정답'이라 한 상위 문서 중 판정도 1 인 비율.
+    ② 누락: PRF 상위 R 에서 사전이 '오답'이라 한 문서 중 판정은 1 인 것. 풀은 vision_judgments 의 규칙대로 다시 만든다."""
+    normed = [norm_text(t) for t in texts]
+    vision = np.isin(y, [CATS.index(c) for c in VISION])
+    ids = [d["id"] for d in docs]
+    rows, missing = [], []
+    agg = {"사전정답_판정1": 0, "사전정답_수": 0, "사전오답_판정1": 0, "사전오답_수": 0}
+    for concept, ph in AUDIT_QUERIES:
+        gold = np.array([vision[i] and any(has_phrase(normed[i], p) for p in CONCEPTS[concept]) for i in range(len(texts))])
+        q = l2_normalize(model.transform([ph]))[0]
+        r_t, r_p = ranks(cosine(q, X)), ranks(cosine(rocchio(q, X), X))
+        miss = [i for i in r_p[:int(gold.sum())] if not gold[i]][:AUDIT_MISS]
+        pool = list(dict.fromkeys([*r_t[:AUDIT_TOP], *r_p[:AUDIT_TOP], *miss]))
+        lab = JUDGE[concept]
+        missing += [f"{concept}:{ids[i]}" for i in pool if ids[i] not in lab]
+
+        def judged_p(idx):
+            js = [lab[ids[i]] for i in idx if ids[i] in lab]
+            return round(float(np.mean(js)), 4) if js else None
+        in_gold = [i for i in pool if gold[i]]
+        g1 = sum(lab.get(ids[i], 0) for i in in_gold)
+        m1 = sum(lab.get(ids[i], 0) for i in miss)
+        agg["사전정답_판정1"] += g1; agg["사전정답_수"] += len(in_gold)
+        agg["사전오답_판정1"] += m1; agg["사전오답_수"] += len(miss)
+        rows.append({"개념": concept, "질의": ph, "풀": len(pool),
+                     "판정_P@10": {"tfidf": judged_p(r_t[:AUDIT_TOP]), "prf": judged_p(r_p[:AUDIT_TOP])},
+                     "사전_P@10": {"tfidf": round(float(gold[r_t[:AUDIT_TOP]].mean()), 4),
+                                  "prf": round(float(gold[r_p[:AUDIT_TOP]].mean()), 4)},
+                     "사전정답중_판정1": f"{g1}/{len(in_gold)}",
+                     "사전오답후보중_판정1": f"{m1}/{len(miss)}",
+                     "사전오답후보_PRF순위": [int(np.where(r_p == i)[0][0]) + 1 for i in miss]})
+    return {"판정": JUDGE_META, "풀_규칙": f"질의별 TF-IDF 상위 {AUDIT_TOP} ∪ PRF 상위 {AUDIT_TOP} ∪ PRF 상위 R 의 사전 오답 첫 {AUDIT_MISS}건",
+            "질의별": rows, "판정없는_풀문서": missing,
+            "사전정답_정밀도": round(agg["사전정답_판정1"] / max(agg["사전정답_수"], 1), 4),
+            "사전정답_수": agg["사전정답_수"],
+            "사전오답후보_실제관련": f"{agg['사전오답_판정1']}/{agg['사전오답_수']}"}
 
 
 # ── V2 다의어 ─────────────────────────────────────────────────────────────────
@@ -359,6 +401,7 @@ def main() -> dict:
                          "차원_unigram": list(X.shape), "차원_bigram": list(Xb.shape)},
            "개념사전_어휘밖단어": lex_oov}
     rep["V1_동의어"] = synonym_experiment(texts, y, uni, X)
+    rep["V1_판정감사"] = judged_audit(texts, y, docs, uni, X)
     rep["V2_다의어"] = polysemy_experiment(texts, y, tok_uni, tok_bi, uni, X, bi, Xb)
     rep["V3_분류"] = classify_experiment(texts, y, uni, X, tok_uni, Xb)
     wiki = DATA / "vision_wiki.json"

@@ -14,17 +14,25 @@ import re
 from dataclasses import dataclass, field
 
 # ── 불용어 목록(직접 정의) ────────────────────────────────────────────────────
-# 선정 기준: (a) 코퍼스에서 문서 빈도 상위이면서 (b) 주제 정보를 거의 싣지 않는 기능어.
-# 'not'·'no'·'nor' 는 **제외**했다 — 감성·부정 문장에서 성분을 뒤집는 내용어이기 때문(리뷰 도메인 교훈).
-# 78개 단어. not·no·nor 는 **의도적으로 넣지 않았다** — 부정어는 주제 정보가 아니라 문장의
-# **성분**(부정 범위)을 바꾸는 내용어이기 때문이다(감성·리스크 도메인으로 갈수록 이 선택이 커진다).
-# 이 예외는 주석으로 멈추지 않고 검사로 고정했다: tests/test_vs_sklearn.py::test_tokenizer_rules 가
+# 선정 규칙(한 줄): **NLTK english 불용어 목록(179어, 대명사·한정사·전치사·접속사·조동사) − 부정 표지 + also**.
+#   기준을 남이 검증할 수 있는 공개 목록에 묶으려고 NLTK 목록을 기준으로 삼았고, 목록 자체는 이 파일에 직접 적는다.
+#   빼는 것: not·no·nor 와 축약 부정 조각(t, don, isn, wasn, won …) — 부정어는 주제 정보가 아니라 문장의
+#   **성분**(부정 범위)을 바꾸는 내용어이기 때문이다(감성·리스크 도메인으로 갈수록 이 선택이 커진다).
+#   더하는 것: also(NLTK 목록에 없지만 같은 부류의 부사).  → 131개 단어.
+#   알려진 빈칸: NLTK 목록에 없는 조동사(would·could·may·must)와 일부 전치사(without·upon·among)는 남는다.
+#   규칙을 임의로 넓히지 않고 빈칸으로 둔다(README 한계 절).
+# 이전 판은 손으로 고른 78단어였고 with·what·which·between·through 같은 기능어가 빠져 있었다(정정 기록 16):
+# "기능어를 지운다"는 규칙과 목록이 어긋난 상태였으므로, 규칙을 먼저 적고 목록을 규칙에서 만들었다.
+# 부정어 예외는 주석으로 멈추지 않고 검사로 고정했다: tests/test_vs_sklearn.py::test_tokenizer_rules 가
 # "'not' 은 살아 있다"를 검사한다. 실제로 초기 버전에서 세 단어가 목록에 붙어 있었고, 그 상태로 내린
 # bigram 결론이 목록 교정 뒤 부호 그대로 뒤집혔다(README 정정 기록 4) — 그래서 예외가 검사로 바뀌었다.
-EN_STOP = tuple("""the a an and or but if then this that these those them they their there here of in on for to by
-from at as is are was were be been being am do does did doing have has had having i you he she it we me my your his
-its our can will just about into over under again further once also such than so each other own same all any both
-most more some""".split())
+EN_STOP = tuple("""i me my myself we our ours ourselves you your yours yourself yourselves he him his himself she her
+hers herself it its itself they them their theirs themselves what which who whom this that these
+those am is are was were be been being have has had having do does did doing a an the and but if or
+because as until while of at by for with about against between into through during before after
+above below to from up down in out on off over under again further then once here there when where
+why how all any both each few more most other some such only own same so than too very s can will
+just should now d ll m o re ve y ma also""".split())
 
 KO_STOP = tuple("""그 그리고 그러나 하지만 그리고 또한 매우 정말 너무 이 그 저 것 수 등 을 를 에 의 가 은 는
 으로 로 부터 까지 만 도 는""" .split())

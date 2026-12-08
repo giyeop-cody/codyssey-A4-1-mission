@@ -1,7 +1,7 @@
 {
   "샘플수": 10,
   "규칙": "lower → 구두점제거 → 토큰추출 → 불용어제거",
-  "불용어_영어개수": 78,
+  "불용어_영어개수": 131,
   "불용어_한국어개수": 29,
   "샘플": [
     {
@@ -66,11 +66,10 @@
     {
       "idx": 2,
       "원문": "the pitcher struck out the batter in the ninth inning",
-      "en_토큰수": 6,
+      "en_토큰수": 5,
       "en_토큰": [
         "pitcher",
         "struck",
-        "out",
         "batter",
         "ninth",
         "inning"
@@ -92,15 +91,13 @@
     {
       "idx": 3,
       "원문": "The stock market rallied after the central bank's surprise rate cut.",
-      "en_토큰수": 10,
+      "en_토큰수": 8,
       "en_토큰": [
         "stock",
         "market",
         "rallied",
-        "after",
         "central",
         "bank",
-        "s",
         "surprise",
         "rate",
         "cut"
@@ -191,11 +188,10 @@
     {
       "idx": 7,
       "원문": "The kernel panicked while the scheduler was migrating tasks.",
-      "en_토큰수": 6,
+      "en_토큰수": 5,
       "en_토큰": [
         "kernel",
         "panicked",
-        "while",
         "scheduler",
         "migrating",
         "tasks"
@@ -216,10 +212,9 @@
     {
       "idx": 8,
       "원문": "3-D printing of titanium parts cut build time by 40%.",
-      "en_토큰수": 9,
+      "en_토큰수": 8,
       "en_토큰": [
         "3",
-        "d",
         "printing",
         "titanium",
         "parts",

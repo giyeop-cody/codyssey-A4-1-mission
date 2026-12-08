@@ -1,6 +1,6 @@
-"""전처리 Ablation — '설계 근거'를 숫자로 증명한다(요구 1 마지막 항목 · 학습맵 P3·G2).
+"""전처리 Ablation — '설계 근거'를 숫자로 증명한다(요구 1 마지막 항목 · 게이트 G2).
 
-쉬운 코퍼스에서는 모든 변형이 1.0000 이 나와 표가 아무 말도 하지 않는다(studylog 05 Day 3 의 실측 재현).
+쉬운 코퍼스에서는 모든 변형이 1.0000 이 나와 표가 아무 말도 하지 않는다(합성 코퍼스로 실측해 대조로 병기).
 그래서 **두 코퍼스를 나란히** 싣는다: 합성(mix=0, 어휘가 클래스 간 불교차) vs 실데이터(20ng).
 """
 from __future__ import annotations
@@ -55,7 +55,7 @@ def table(corpus_obj, *, title: str) -> dict:
 
 def cap_control(corpus_obj) -> dict:
     """'bigram 이 성능을 깎는다' 의 함정: 특성 예산(2000)을_shared_하면 어순 정보가 아니라 예산이 줄어든 것이다.
-    같은 비교를 예산을 4배로 늘려 다시 재고, unigram/bigram 차이의 부호가 바뀌는지 본다(studylog 05 의 남은 질문)."""
+    같은 비교를 예산을 4배로 늘려 다시 재고, unigram/bigram 차이의 부호가 바뀌는지 본다(bigram 이 도움이 되는가는 예산에 달린 질문이다)."""
     rows = []
     for cap in (2000, 8000):
         for name, kw in (("unigram", dict()), ("bigram", dict(ngram=2))):

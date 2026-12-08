@@ -88,6 +88,12 @@ def figure_scores(search_rows: dict) -> str:
     return "figures/06_query_scores.png"
 
 
+def _gain(ab: dict, removed: str) -> str:
+    """기본 전처리 대비, 한 단계를 뺀 변형이 잃는 accuracy(%p). 숫자를 문장에 손으로 적지 않으려고 계산한다."""
+    t = {r["변형"]: r["accuracy"] for r in ab["실데이터"]["표"]}
+    return f"{(t['불용어+구두점 제거(기본)'] - t[removed]) * 100:+.2f}%p"
+
+
 def analysis_md(m: dict) -> str:
     v, ab, se, cl, bo, ko = m["verify"], m["ablation"], m["search"], m["classify"], m["bonus"], m["korean"]
     L = [f"# A4-1 리포트 — TF-IDF 문서 검색·분류 (실행으로 만든 숫자만)",
@@ -104,7 +110,8 @@ def analysis_md(m: dict) -> str:
          "| TF·IDF·TF-IDF 수식 | §1 설정·§2 | tf=문서 내 빈도(선택 1+log), idf=log((1+N)/(1+df))+1, 곱한 뒤 행 정규화 |",
          "| 코사인 유사도의 내적·정규화 원리 | §3 | 정규화된 행렬에서 내적이 곧 코사인이다. 정규화를 빼면 1을 넘는 점수가 나온다 |",
          "| BoW 가 어순·문맥을 못 보는 한계 | §4 오분류·§7 | 같은 단어 집합 = 같은 벡터. '개가 사람을 물었다'와 '사람이 개를 물었다'의 TF 벡터는 완전히 같다 |",
-         "| 전처리 기준 설계 근거 | §2 Ablation | 구두점 제거(+2.8%p) > 불용어 제거(+0.4%p), 그리고 이건 max_df=0.85 캡 아래에서만 성립한다 |",
+         f"| 전처리 기준 설계 근거 | §2 Ablation | 구두점 제거({_gain(ab, '구두점 유지')}) · 불용어 제거({_gain(ab, '불용어 유지')}) — "
+         "기본 대비 그 단계를 뺀 변형의 차이. 이건 max_df=0.85·max_features=2000 캡 아래에서만 성립한다 |",
          "",
          "## 1. 요구 2 — sklearn 과 동치인가 (3설정, 어휘 선정 규칙 포함)",
          "",
@@ -137,7 +144,7 @@ def analysis_md(m: dict) -> str:
     cc = ab["특성예산_대조"]
     L += ["", f"→ 쉬운 코퍼스는 전 셀 1.0000 이다({ab['쉬운코퍼스']['전셀1.0인가']}). 그래서 실데이터 표만 성능 근거로 쓴다.",
           "",
-          "### 특성 예산 통제(studylog 05 의 남은 질문: bigram 은 도움이 되는가)", "",
+          "### 특성 예산 통제(bigram 은 도움이 되는가 — 예산을 바꿔 다시 잰다)", "",
           "| max_features | 특성 | 차원 | accuracy | macro F1 | 오분류 |", "|---:|---|---:|---:|---:|---:|"]
     for r in cc["표"]:
         L.append(f"| {r['max_features']} | {r['특성']} | {r['차원']} | {r['accuracy']:.4f} | {r['macro_f1']:.4f} | "
@@ -176,7 +183,7 @@ def analysis_md(m: dict) -> str:
         L.append(f"| {r['변형']} | {r['accuracy']:.4f} | {r['macro_f1']:.4f} | {r.get('top5_중복도', '—')} |")
     _bm = bo["보너스2_BM25"]; _len = _bm["문서길이"]; _판 = _len["b_효과_판정"]
     L += ["", f"- BM25(k1={_bm['k1']}, b={_bm['b']}): top5 교집합 "
-              f"{round(_bm['top5_교집합'] * _common.TOPK)}/{_common.TOPK}(비율 {_bm['top5_교집합']}), "
+              f"질의 평균 {_bm['top5_교집합'] * _common.TOPK:.1f}/{_common.TOPK}(비율 {_bm['top5_교집합']}), "
               f"평균 순위이동 {_bm['평균순위이동']} · 문서길이 CV={_len['CV']} (p10·p50·p90 = "
               f"{'·'.join(str(v) for v in _len['p10_p50_p90'])})",
           f"  - b 규칙에 **대입해서** 내린 판정: {_판['규칙']} / 실측 CV {_판['CV']:.3f} vs 임계 {_판['임계']} → {_판['판정']}"
@@ -187,7 +194,7 @@ def analysis_md(m: dict) -> str:
         L.append(f"| {r['n_docs']} | {r['전체스캔_ms']:.4f} | {r['역색인AND_ms']:.5f} | {r['배율']}× | "
                  f"{r['AND후보']} | {r['top50_놓친건']} |")
     _해 = bo["보너스3_역색인"]["해석"]
-    L += [f"  - {_해['AND 의 대가']} · 문서수 {_해['문서수_증가배율']}× 늘 때 전체스캔 {_해['전체스캔_증가배율']}×(≈선형) vs 역색인 "
+    L += [f"  - {_해['AND 의 대가']} · 문서수 {_해['문서수_증가배율']}× 늘 때 전체스캔 {_해['전체스캔_증가배율']}× vs 역색인 "
           f"{_해['역색인_증가배율']}×(완만) · {_해['읽는 법']}"]
     L += ["", "## 6. 한국어 Plan B — '왜 달라지는가'의 답", "",
           f"- 환경 확인: {ko['환경']['결론']} (java: {ko['환경']['java']} · mecab: {ko['환경']['mecab_바이너리']})", "",
