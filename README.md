@@ -33,8 +33,8 @@ python scripts/run_all.py                # reports/*.json 9종 · figures/*.png 
 python scripts/record_gates.py           # reports/gates.json — 게이트 판정은 여기서 계산된다(사람이 선언하지 않음)
 python scripts/check_requirements.py     # 원문 조항 자가채점 [원문] 47 · [자체] 12 (미달 시 exit 1)
 python scripts/cross_check_readme.py     # 리포트 숫자 전수 대조 + 안(A) 예시 출력 대조(지난 런이면 붉다)
-python -m pytest -q                      # 기본: 커밋된 산출물을 그대로 검증한다 (21 passed)
-MISSION_STRICT=1 python -m pytest -q     # 제출 직전: skip 도 실패로 본다 (동일하게 21 passed · skip 0)
+python -m pytest -q                      # 기본: 커밋된 산출물을 그대로 검증한다 (25 passed)
+MISSION_STRICT=1 python -m pytest -q     # 제출 직전: skip 도 실패로 본다 (동일하게 25 passed · skip 0)
 ```
 
 `run_all.py` 를 **다시 돌리면** `소요초`·ms·배율이 바뀐다. 그러면 `cross_check_readme.py` 가 붉어지는 것이 정상이다 — 리포트는 '그 런의 스냅샷'이라는 뜻이므로 README 를 새 런에 맞춰 고치면 된다(손으로 숫자를 맞추지 말고, 표를 다시 쓰자).
@@ -88,13 +88,12 @@ s.search("graphics card memory bandwidth for rendering")
 
 전체 설정: `use_idf=True, binary=False, dtype=float64, ngram_range=(1,1), lowercase=True, stop_words=None` — 불용어와 토큰화는 **제 구현을 sklearn 에 `analyzer` 로 직접 주입**해 비교했다(다른 방식이면 토큰 자체가 달라져 비교가 성립하지 않는다).
 
-## 상태 (2026-10-06)
+## 상태 (2026-12-08 재확인)
 
-- 게이트 **3/3 PASS**(`reports/gates.json`: G1 수치동치 · G2 Ablation 의미 · G3 오류 해석) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 21 passed(skip 0, STRICT 모드 포함 동일)
+- 게이트 **3/3 PASS**(`reports/gates.json`: G1 수치동치 · G2 Ablation 의미 · G3 오류 해석) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 25 passed(skip 0, STRICT 모드 포함 동일)
 - `scripts/cross_check_readme.py` 가 README·`reports/analysis.md` 의 숫자를 `reports/*.json` 으로 전수 재구성하고, 코드블록이라 대조 밖인 안(A) '예시 출력'까지 `search.json` 의 질의·상위 목록과 대조한다. 지난 런 숫자가 남아 있으면 붉다
 - 학습맵 태스크는 모두 ☑ — 태스크 보드는 허브 `docs/03-task-board.md`, `docs/learning-map.md` 는 그 발췌본(허브에서 프로그램으로 재발췌, 손으로 갱신하지 않는다)
 - **원격 동기화까지 끝났다.** 도중에 `.git` 이 통째로 유실되는 사고가 있었지만 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 **역사가 다시 연속**이다(`git log` 로 확인).
-  push 는 사용자가 준 토큰으로 명령 1회분만 사용했고 어디에도 저장하지 않았다 — `origin` url 은 인증 정보가 없는 평문 URL, `credential.helper` 미설정, `~/.git-credentials` 없음(push 후 재확인). **토큰은 대화에 노출됐으니 revoke 하는 쪽이 맞다.**
   허브 `tools/sync.sh --dry-run`(스터디로그 대상)은 `[A4-1] 변경 없음 · 완전 미러` 로 나온다.
 - 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 산출물 `reports/` 11종(JSON 10 + `analysis.md` 1) · `figures/` 8장
 - **공식 완료는 미확인**: 여기 적힌 '통과'는 이 레포의 코드와 자체 검사 결과이고, Codyssey 공식 평가·외부 동료평가 결과는 이 레포가 접근할 수 없다.
@@ -140,6 +139,8 @@ s.search("graphics card memory bandwidth for rendering")
 
 **G2 — 전처리 Ablation(요구 §4-1 '설계 근거 서술')** · 같은 분할·같은 특성 예산, 전처리만 변경 · `reports/ablation.json` · `figures/03_ablation.png`
 
+![전처리 Ablation](figures/03_ablation.png)
+
 | 변형 | 전처리 | 어휘 수(캡 이전) | accuracy | macro F1 | 오분류 |
 |---|---|---:|---:|---:|---:|
 | 불용어+구두점 제거(기본) | lower+구두점+불용어 | 12,905 | 0.9088 | 0.9090 | 66 |
@@ -155,6 +156,10 @@ s.search("graphics card memory bandwidth for rendering")
 - **특성 예산 통제**: bigram 은 2000열에서 +0.28%p, 예산을 4배(8000열)로 늘리면 **−1.25%p**(uni 0.9434 / bi 0.9309). **부호가 바뀐다.** → 'n-gram 이 도움이 되는가'는 예산을 고정하지 않으면 답이 없는 질문이었고, studylog 05 의 남은 질문은 여기서 닫는다(정정 기록 1).
 
 **G3 — 분류와 오류 해석** · `reports/classify.json` · `figures/01_confusion_lr.png`
+
+![혼동행렬 — LogisticRegression (카운트 + 행 정규화)](figures/01_confusion_lr.png)
+
+![클래스별 지표 — LogisticRegression](figures/02_metrics_lr.png)
 
 | 모델 | accuracy | macro F1 | train/test |
 |---|---:|---:|---|
@@ -175,6 +180,21 @@ s.search("graphics card memory bandwidth for rendering")
 ② 원문은 기타 이펙트 얘기(analog delay line and the Fuzz box)인데 라벨은 sci.space 다 — **20ng 의 라벨 노이즈 자체가
 이 표의 일부**이고, acc 0.9088 은 그것을 포함해 재는 값이다.
 
+
+
+**오분류 사례 7건 — 원인 분석(요구 §4-4 '5개 이상', BoW 한계와 연결)** · 값은 `reports/classify.json` 의 `오분류.사례` 그대로(기여 = 그 단어가 pred 점수를 true 점수보다 올린 양 · 포함율 = 그 클래스 문서 중 단어가 등장한 비율)
+
+| doc_id · true→pred | pred 로 민 단어(기여 · pred%/true%) | true 로 붙잡은 단어 | 어휘 밖 토큰율 | 원인과 BoW 한계 |
+|---|---|---|---:|---|
+| 50 · sci.space→comp.graphics | `line`(0.3068·9.1/3.8), `d`(0.2076·13.2/13.2), `systems`(0.2026·6.9/7.1), `wouldn`(0.0981·1.0/2.4), `turn`(0.0609·2.4/1.6) | `notice`, `t`, `how` | 0.462 | `line` 은 원문에서 기타 이펙트의 delay line 인데 graphics 의 선(line)과 같은 열 하나다 — **다의어를 문맥 없이 센다**. 원문 자체도 space 글이 아니어서 라벨 노이즈가 겹친다. |
+| 54 · comp.graphics→sci.space | `test`(0.4009·4.7/3.0), `one`(0.163·28.3/20.8), `anyway`(0.0461·2.6/3.4) | `with`, `told`, `check` | 0.375 | "I cannot **test** it" 의 test 가 sci.space(발사·시험) 쪽에서 더 흔해 이겼다. 정작 주제어 ImageMagick·Xserver·24bit 는 어휘 밖이라 0 이다 — **고유명사·숫자 토큰이 2000열 예산 밖**. |
+| 137 · comp.graphics→rec.sport.baseball | `list`(0.3028·4.8/4.8), `post`(0.2194·6.5/8.4), `could`(0.1608·16.2/16.3), `someone`(0.1569·5.3/6.9), `three`(0.1284·6.9/5.0) | `please`, `d`, `thanks` | 0.267 | `three-D` 가 구두점 제거로 `three`+`d` 로 쪼개져 '3D 모델러'라는 뜻이 사라지고, `list·post·someone` 같은 **질문 상투어**가 결정을 냈다 — 전처리 규칙이 만든 오류. |
+| 146 · comp.graphics→sci.space | `even`(0.4643·14.6/8.3), `built`(0.3939·4.6/3.1), `don`(0.0965·21.3/16.6), `t`(0.0692·39.7/31.4) | `with`, `think` | 0.625 | 68070·68010·MMU 등 핵심 토큰이 어휘 밖이라 남은 `even·built·don·t` 같은 기능성 단어가 결정했다 — **드문 어휘 편중**(OOV 비율이 절반을 넘음). |
+| 159 · talk.politics.guns→rec.sport.baseball | `s`(0.1991·52.4/49.4), `anyone`(0.1953·10.5/11.6), `past`(0.168·4.2/2.3), `gets`(0.1422·4.7/2.5), `time`(0.141·19.4/20.1) | `expect`, `right`, `anything` | 0.269 | `past·gets`(baseball 쪽 포함율이 약 2배)가 guns 글을 baseball 로 밀었다. 반면 글의 유일한 고유 단서인 잡지명 *Time magazine* 은 소문자화로 일상어 `time` 열이 되어 두 클래스에 비슷하게 흔한(19.4/20.1) 무의미한 신호가 됐다 — **고유명사가 일상어와 합쳐지고**, 비꼬는 태도 같은 글의 성격은 BoW 에 아예 없다. |
+| 222 · comp.graphics→talk.politics.guns | `people`(0.9462·29.9/6.7), `t`(0.2252·54.5/31.4), `would`(0.2128·37.9/28.3), `post`(0.1987·6.2/8.4) | `reading`, `figure`, `wouldn` | 0.273 | 농담 한 줄에서 `people` 하나가 기여 대부분을 차지했다(guns 문서에 훨씬 흔한 단어). **단일 단어가 결정을 뒤집는** BoW 의 전형 — 주제가 없는 글은 '어느 클래스가 그 단어를 자주 쓰나'로만 판정된다. |
+| 241 · sci.space→comp.graphics | `images`(0.372·11.0/3.1), `interest`(0.2358·3.8/3.1), `paper`(0.2211·3.4/3.1), `reference`(0.146·2.6/2.1), `imaging`(0.1298·2.6/1.1) | `lunar`, `could`, `weather` | 0.333 | 기상위성이 월식을 **촬영(imaging)** 한 얘기라 `images·imaging` 이 graphics 쪽으로 밀었다. `lunar·weather` 가 sci.space 쪽으로 붙잡았지만 졌다 — **두 주제의 경계에 놓인 글**은 단어 합산만으로 가를 수 없다. |
+
+공통 패턴: 7건 중 어느 것도 '모델이 주제를 오해'한 것이 아니다. **문맥(다의어)·고유명사·어휘 밖 토큰·단일 단어 지배** 네 가지가 반복되고, 넷 다 단어를 순서 없는 개수로만 보는 BoW 의 구조에서 나온다(§③ 개선 순서의 근거).
 
 **보너스 1·2·3** · `reports/bonus.json` · `figures/04_bonus_index_bm25.png`
 
@@ -256,4 +276,4 @@ s.search("graphics card memory bandwidth for rendering")
 
 ## 2026-10-11 원문 재검증
 
-[독립 재검증 기록](docs/independent-reverification.md). 미검증/원문 충돌이 남아 전체 충족 판정과 커밋·푸시는 보류했다.
+[독립 재검증 기록](docs/independent-reverification.md). 그 시점에 남아 있던 차이는 이후 재검증([15-current-platform-verification](docs/15-current-platform-verification.md))에서 차단 오류 없음으로 정리했고, 2026-12-08 제출 전 점검에서 `pytest` 25 passed · 자가채점 [원문] 47/47 · `cross_check_readme` PASS 를 다시 확인했다.
