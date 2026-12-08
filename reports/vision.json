@@ -1,0 +1,4165 @@
+{
+  "코퍼스": {
+    "출처": "arXiv 초록(제목+초록) — reports/vision-sources.json",
+    "문서수": 3097,
+    "분류별": {
+      "cs.CV": 1202,
+      "eess.IV": 602,
+      "cs.OS": 417,
+      "cs.SE": 502,
+      "stat.ML": 374
+    },
+    "평균토큰": 149.1
+  },
+  "TF-IDF설정": {
+    "min_df": 2,
+    "max_df": 0.85,
+    "max_features": 5000,
+    "sublinear_tf": false,
+    "smooth_idf": true,
+    "norm": "l2",
+    "차원_unigram": [
+      3097,
+      5000
+    ],
+    "차원_bigram": [
+      3097,
+      5000
+    ]
+  },
+  "개념사전_어휘밖단어": [],
+  "V1_동의어": {
+    "설정": {
+      "PRF": "Rocchio α=1 β=0.75 상위 10건",
+      "LSA": "TruncatedSVD k=200",
+      "검색 범위": "전체 코퍼스(비전 외 분류 포함)",
+      "정답": "비전 분류 논문 중 개념 사전 표현을 하나라도 포함"
+    },
+    "평균": {
+      "tfidf": {
+        "R_precision": 0.483,
+        "P_at_10": 0.9731,
+        "교차재현율_at_R": 0.3042,
+        "표현간_top20_Jaccard": 0.0365
+      },
+      "prf": {
+        "R_precision": 0.6183,
+        "P_at_10": 0.9731,
+        "교차재현율_at_R": 0.4835,
+        "표현간_top20_Jaccard": 0.0632
+      },
+      "lsa": {
+        "R_precision": 0.5175,
+        "P_at_10": 0.9538,
+        "교차재현율_at_R": 0.3555,
+        "표현간_top20_Jaccard": 0.0329
+      }
+    },
+    "개념별": {
+      "edge": {
+        "정답수": 202,
+        "표현수": 6,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.0528,
+          "prf": 0.0793,
+          "lsa": 0.0483
+        }
+      },
+      "denoise": {
+        "정답수": 160,
+        "표현수": 4,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.027,
+          "prf": 0.0429,
+          "lsa": 0.0441
+        }
+      },
+      "segmentation": {
+        "정답수": 227,
+        "표현수": 4,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.0238,
+          "prf": 0.0185,
+          "lsa": 0.0088
+        }
+      },
+      "matching": {
+        "정답수": 179,
+        "표현수": 5,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.0134,
+          "prf": 0.0081,
+          "lsa": 0.0
+        }
+      },
+      "superres": {
+        "정답수": 126,
+        "표현수": 3,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.0562,
+          "prf": 0.1395,
+          "lsa": 0.0476
+        }
+      },
+      "calibration": {
+        "정답수": 137,
+        "표현수": 4,
+        "표현간_top20_Jaccard": {
+          "tfidf": 0.0459,
+          "prf": 0.0911,
+          "lsa": 0.0484
+        }
+      }
+    },
+    "질의별": [
+      {
+        "개념": "edge",
+        "질의": "edge detection",
+        "정답수": 202,
+        "질의표현_포함_정답": 79,
+        "교차정답수": 123,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.6832,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4959
+        },
+        "prf": {
+          "R_precision": 0.6931,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5041
+        },
+        "lsa": {
+          "R_precision": 0.6782,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4878
+        }
+      },
+      {
+        "개념": "edge",
+        "질의": "edge detector",
+        "정답수": 202,
+        "질의표현_포함_정답": 31,
+        "교차정답수": 171,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.5743,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4971
+        },
+        "prf": {
+          "R_precision": 0.599,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5263
+        },
+        "lsa": {
+          "R_precision": 0.5842,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5088
+        }
+      },
+      {
+        "개념": "edge",
+        "질의": "canny",
+        "정답수": 202,
+        "질의표현_포함_정답": 40,
+        "교차정답수": 162,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.198,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0
+        },
+        "prf": {
+          "R_precision": 0.698,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6235
+        },
+        "lsa": {
+          "R_precision": 0.5248,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4198
+        }
+      },
+      {
+        "개념": "edge",
+        "질의": "sobel",
+        "정답수": 202,
+        "질의표현_포함_정답": 44,
+        "교차정답수": 158,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.2178,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0
+        },
+        "prf": {
+          "R_precision": 0.6733,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5823
+        },
+        "lsa": {
+          "R_precision": 0.4901,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.3544
+        }
+      },
+      {
+        "개념": "edge",
+        "질의": "boundary detection",
+        "정답수": 202,
+        "질의표현_포함_정답": 44,
+        "교차정답수": 158,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.5941,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.481
+        },
+        "prf": {
+          "R_precision": 0.6139,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5063
+        },
+        "lsa": {
+          "R_precision": 0.5891,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4747
+        }
+      },
+      {
+        "개념": "edge",
+        "질의": "contour detection",
+        "정답수": 202,
+        "질의표현_포함_정답": 38,
+        "교차정답수": 164,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.6485,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.5671
+        },
+        "prf": {
+          "R_precision": 0.6683,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.5915
+        },
+        "lsa": {
+          "R_precision": 0.6139,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5244
+        }
+      },
+      {
+        "개념": "denoise",
+        "질의": "image denoising",
+        "정답수": 160,
+        "질의표현_포함_정답": 67,
+        "교차정답수": 93,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.5062,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1828
+        },
+        "prf": {
+          "R_precision": 0.5437,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.2473
+        },
+        "lsa": {
+          "R_precision": 0.5062,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1935
+        }
+      },
+      {
+        "개념": "denoise",
+        "질의": "noise removal",
+        "정답수": 160,
+        "질의표현_포함_정답": 42,
+        "교차정답수": 118,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.5813,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4322
+        },
+        "prf": {
+          "R_precision": 0.6438,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5169
+        },
+        "lsa": {
+          "R_precision": 0.5875,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4407
+        }
+      },
+      {
+        "개념": "denoise",
+        "질의": "noise reduction",
+        "정답수": 160,
+        "질의표현_포함_정답": 41,
+        "교차정답수": 119,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.6125,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.479
+        },
+        "prf": {
+          "R_precision": 0.6813,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5798
+        },
+        "lsa": {
+          "R_precision": 0.625,
+          "P_at_10": 0.8,
+          "교차재현율_at_R": 0.5126
+        }
+      },
+      {
+        "개념": "denoise",
+        "질의": "speckle",
+        "정답수": 160,
+        "질의표현_포함_정답": 44,
+        "교차정답수": 116,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.275,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0
+        },
+        "prf": {
+          "R_precision": 0.775,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6897
+        },
+        "lsa": {
+          "R_precision": 0.3438,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0948
+        }
+      },
+      {
+        "개념": "segmentation",
+        "질의": "semantic segmentation",
+        "정답수": 227,
+        "질의표현_포함_정답": 92,
+        "교차정답수": 135,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.6696,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.5111
+        },
+        "prf": {
+          "R_precision": 0.6696,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.5111
+        },
+        "lsa": {
+          "R_precision": 0.6476,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.4815
+        }
+      },
+      {
+        "개념": "segmentation",
+        "질의": "image segmentation",
+        "정답수": 227,
+        "질의표현_포함_정답": 89,
+        "교차정답수": 138,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.6123,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.471
+        },
+        "prf": {
+          "R_precision": 0.6211,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.471
+        },
+        "lsa": {
+          "R_precision": 0.6211,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4855
+        }
+      },
+      {
+        "개념": "segmentation",
+        "질의": "scene parsing",
+        "정답수": 227,
+        "질의표현_포함_정답": 39,
+        "교차정답수": 188,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.2335,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0745
+        },
+        "prf": {
+          "R_precision": 0.2819,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.133
+        },
+        "lsa": {
+          "R_precision": 0.2379,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0798
+        }
+      },
+      {
+        "개념": "segmentation",
+        "질의": "pixel-wise classification",
+        "정답수": 227,
+        "질의표현_포함_정답": 39,
+        "교차정답수": 188,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.304,
+          "P_at_10": 0.7,
+          "교차재현율_at_R": 0.1596
+        },
+        "prf": {
+          "R_precision": 0.3304,
+          "P_at_10": 0.7,
+          "교차재현율_at_R": 0.1915
+        },
+        "lsa": {
+          "R_precision": 0.2731,
+          "P_at_10": 0.9,
+          "교차재현율_at_R": 0.1223
+        }
+      },
+      {
+        "개념": "matching",
+        "질의": "feature matching",
+        "정답수": 179,
+        "질의표현_포함_정답": 48,
+        "교차정답수": 131,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.3966,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1985
+        },
+        "prf": {
+          "R_precision": 0.4246,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.2366
+        },
+        "lsa": {
+          "R_precision": 0.3743,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1756
+        }
+      },
+      {
+        "개념": "matching",
+        "질의": "keypoint",
+        "정답수": 179,
+        "질의표현_포함_정답": 60,
+        "교차정답수": 119,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.3464,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0168
+        },
+        "prf": {
+          "R_precision": 0.5363,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.3025
+        },
+        "lsa": {
+          "R_precision": 0.4022,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1008
+        }
+      },
+      {
+        "개념": "matching",
+        "질의": "local descriptor",
+        "정답수": 179,
+        "질의표현_포함_정답": 21,
+        "교차정답수": 158,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.3855,
+          "P_at_10": 0.8,
+          "교차재현율_at_R": 0.3038
+        },
+        "prf": {
+          "R_precision": 0.4302,
+          "P_at_10": 0.8,
+          "교차재현율_at_R": 0.3544
+        },
+        "lsa": {
+          "R_precision": 0.4302,
+          "P_at_10": 0.6,
+          "교차재현율_at_R": 0.3544
+        }
+      },
+      {
+        "개념": "matching",
+        "질의": "interest point",
+        "정답수": 179,
+        "질의표현_포함_정답": 31,
+        "교차정답수": 148,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.2682,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1149
+        },
+        "prf": {
+          "R_precision": 0.3184,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1757
+        },
+        "lsa": {
+          "R_precision": 0.2849,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1351
+        }
+      },
+      {
+        "개념": "matching",
+        "질의": "sift",
+        "정답수": 179,
+        "질의표현_포함_정답": 47,
+        "교차정답수": 132,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.2793,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.0227
+        },
+        "prf": {
+          "R_precision": 0.6536,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5303
+        },
+        "lsa": {
+          "R_precision": 0.3408,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1061
+        }
+      },
+      {
+        "개념": "superres",
+        "질의": "super-resolution",
+        "정답수": 126,
+        "질의표현_포함_정답": 103,
+        "교차정답수": 23,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.8333,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4783
+        },
+        "prf": {
+          "R_precision": 0.8413,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4783
+        },
+        "lsa": {
+          "R_precision": 0.8254,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4783
+        }
+      },
+      {
+        "개념": "superres",
+        "질의": "image upscaling",
+        "정답수": 126,
+        "질의표현_포함_정답": 16,
+        "교차정답수": 110,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.3095,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.2091
+        },
+        "prf": {
+          "R_precision": 0.6111,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5545
+        },
+        "lsa": {
+          "R_precision": 0.246,
+          "P_at_10": 0.6,
+          "교차재현율_at_R": 0.1727
+        }
+      },
+      {
+        "개념": "superres",
+        "질의": "resolution enhancement",
+        "정답수": 126,
+        "질의표현_포함_정답": 32,
+        "교차정답수": 94,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.7222,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6277
+        },
+        "prf": {
+          "R_precision": 0.7619,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.7021
+        },
+        "lsa": {
+          "R_precision": 0.746,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6702
+        }
+      },
+      {
+        "개념": "calibration",
+        "질의": "camera calibration",
+        "정답수": 137,
+        "질의표현_포함_정답": 59,
+        "교차정답수": 78,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.7372,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5513
+        },
+        "prf": {
+          "R_precision": 0.7518,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5769
+        },
+        "lsa": {
+          "R_precision": 0.7372,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.5641
+        }
+      },
+      {
+        "개념": "calibration",
+        "질의": "intrinsic parameters",
+        "정답수": 137,
+        "질의표현_포함_정답": 41,
+        "교차정답수": 96,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.4672,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.2396
+        },
+        "prf": {
+          "R_precision": 0.781,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6875
+        },
+        "lsa": {
+          "R_precision": 0.5985,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.4479
+        }
+      },
+      {
+        "개념": "calibration",
+        "질의": "lens distortion",
+        "정답수": 137,
+        "질의표현_포함_정답": 36,
+        "교차정답수": 101,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.3723,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.1485
+        },
+        "prf": {
+          "R_precision": 0.708,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.604
+        },
+        "lsa": {
+          "R_precision": 0.4526,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.2574
+        }
+      },
+      {
+        "개념": "calibration",
+        "질의": "extrinsic calibration",
+        "정답수": 137,
+        "질의표현_포함_정답": 32,
+        "교차정답수": 105,
+        "어휘밖_질의토큰": [],
+        "tfidf": {
+          "R_precision": 0.7299,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6476
+        },
+        "prf": {
+          "R_precision": 0.7664,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6952
+        },
+        "lsa": {
+          "R_precision": 0.6934,
+          "P_at_10": 1.0,
+          "교차재현율_at_R": 0.6
+        }
+      }
+    ]
+  },
+  "V2_다의어": {
+    "kernel": {
+      "뜻": {
+        "cs.CV": "conv filter",
+        "eess.IV": "conv filter",
+        "cs.OS": "OS kernel",
+        "stat.ML": "kernel method"
+      },
+      "unigram_열": {
+        "문서수": 420,
+        "분류분포": {
+          "cs.OS": 162,
+          "cs.CV": 104,
+          "stat.ML": 103,
+          "eess.IV": 32,
+          "cs.SE": 19
+        },
+        "뜻순도": 0.3857,
+        "뜻분포": {
+          "OS kernel": 162,
+          "conv filter": 136,
+          "kernel method": 103,
+          "other": 19
+        },
+        "idf": 2.9959
+      },
+      "bigram_열": [
+        {
+          "열": "linux_kernel",
+          "문서수": 49,
+          "뜻순도": 0.7959,
+          "뜻분포": {
+            "OS kernel": 39,
+            "other": 9,
+            "kernel method": 1
+          }
+        },
+        {
+          "열": "kernel_methods",
+          "문서수": 33,
+          "뜻순도": 0.697,
+          "뜻분포": {
+            "kernel method": 23,
+            "conv filter": 10
+          }
+        },
+        {
+          "열": "kernel_based",
+          "문서수": 27,
+          "뜻순도": 0.5926,
+          "뜻분포": {
+            "kernel method": 16,
+            "conv filter": 9,
+            "OS kernel": 2
+          }
+        },
+        {
+          "열": "reproducing_kernel",
+          "문서수": 25,
+          "뜻순도": 0.96,
+          "뜻분포": {
+            "kernel method": 24,
+            "conv filter": 1
+          }
+        },
+        {
+          "열": "kernel_hilbert",
+          "문서수": 25,
+          "뜻순도": 0.96,
+          "뜻분포": {
+            "kernel method": 24,
+            "conv filter": 1
+          }
+        },
+        {
+          "열": "blur_kernel",
+          "문서수": 21,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "conv filter": 21
+          }
+        },
+        {
+          "열": "kernel_with",
+          "문서수": 21,
+          "뜻순도": 0.4286,
+          "뜻분포": {
+            "conv filter": 9,
+            "kernel method": 6,
+            "OS kernel": 5,
+            "other": 1
+          }
+        },
+        {
+          "열": "kernel_learning",
+          "문서수": 21,
+          "뜻순도": 0.6667,
+          "뜻분포": {
+            "kernel method": 14,
+            "conv filter": 7
+          }
+        },
+        {
+          "열": "os_kernel",
+          "문서수": 19,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "OS kernel": 19
+          }
+        },
+        {
+          "열": "kernel_estimation",
+          "문서수": 17,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "conv filter": 17
+          }
+        },
+        {
+          "열": "with_kernel",
+          "문서수": 17,
+          "뜻순도": 0.4706,
+          "뜻분포": {
+            "OS kernel": 8,
+            "conv filter": 7,
+            "other": 1,
+            "kernel method": 1
+          }
+        },
+        {
+          "열": "gaussian_kernel",
+          "문서수": 16,
+          "뜻순도": 0.625,
+          "뜻분포": {
+            "conv filter": 10,
+            "kernel method": 6
+          }
+        },
+        {
+          "열": "based_kernel",
+          "문서수": 15,
+          "뜻순도": 0.6,
+          "뜻분포": {
+            "conv filter": 9,
+            "kernel method": 4,
+            "OS kernel": 2
+          }
+        },
+        {
+          "열": "kernel_space",
+          "문서수": 14,
+          "뜻순도": 0.6429,
+          "뜻분포": {
+            "OS kernel": 9,
+            "conv filter": 4,
+            "kernel method": 1
+          }
+        },
+        {
+          "열": "kernel_s",
+          "문서수": 13,
+          "뜻순도": 0.6923,
+          "뜻분포": {
+            "OS kernel": 9,
+            "kernel method": 2,
+            "conv filter": 2
+          }
+        }
+      ],
+      "bigram_가중평균_뜻순도": 0.7538,
+      "질의": [
+        {
+          "질의": "kernel",
+          "의도한_분류": null,
+          "unigram": {
+            "top20_분류분포": {
+              "stat.ML": 14,
+              "cs.CV": 5,
+              "cs.OS": 1
+            }
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "stat.ML": 14,
+              "cs.CV": 4,
+              "cs.OS": 2
+            }
+          }
+        },
+        {
+          "질의": "convolution kernel size",
+          "의도한_분류": [
+            "cs.CV",
+            "eess.IV"
+          ],
+          "unigram": {
+            "top20_분류분포": {
+              "cs.CV": 10,
+              "stat.ML": 8,
+              "eess.IV": 1,
+              "cs.OS": 1
+            },
+            "뜻정밀도": 0.55
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "cs.CV": 10,
+              "stat.ML": 7,
+              "cs.OS": 2,
+              "eess.IV": 1
+            },
+            "뜻정밀도": 0.55
+          }
+        },
+        {
+          "질의": "linux kernel scheduler",
+          "의도한_분류": [
+            "cs.OS"
+          ],
+          "unigram": {
+            "top20_분류분포": {
+              "cs.OS": 16,
+              "stat.ML": 4
+            },
+            "뜻정밀도": 0.8
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "cs.OS": 16,
+              "cs.SE": 4
+            },
+            "뜻정밀도": 0.8
+          }
+        },
+        {
+          "질의": "kernel methods gaussian process",
+          "의도한_분류": [
+            "stat.ML"
+          ],
+          "unigram": {
+            "top20_분류분포": {
+              "stat.ML": 15,
+              "cs.CV": 5
+            },
+            "뜻정밀도": 0.75
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "stat.ML": 15,
+              "cs.CV": 4,
+              "eess.IV": 1
+            },
+            "뜻정밀도": 0.75
+          }
+        }
+      ]
+    },
+    "feature": {
+      "뜻": {
+        "cs.CV": "image feature",
+        "eess.IV": "image feature",
+        "cs.SE": "software feature",
+        "stat.ML": "input variable"
+      },
+      "unigram_열": {
+        "문서수": 506,
+        "분류분포": {
+          "cs.CV": 266,
+          "cs.SE": 115,
+          "eess.IV": 91,
+          "stat.ML": 24,
+          "cs.OS": 10
+        },
+        "뜻순도": 0.7055,
+        "뜻분포": {
+          "image feature": 357,
+          "software feature": 115,
+          "input variable": 24,
+          "other": 10
+        },
+        "idf": 2.81
+      },
+      "bigram_열": [
+        {
+          "열": "feature_extraction",
+          "문서수": 54,
+          "뜻순도": 0.8889,
+          "뜻분포": {
+            "image feature": 48,
+            "software feature": 6
+          }
+        },
+        {
+          "열": "feature_matching",
+          "문서수": 48,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 48
+          }
+        },
+        {
+          "열": "feature_space",
+          "문서수": 26,
+          "뜻순도": 0.8077,
+          "뜻분포": {
+            "image feature": 21,
+            "input variable": 4,
+            "software feature": 1
+          }
+        },
+        {
+          "열": "feature_fusion",
+          "문서수": 24,
+          "뜻순도": 0.9167,
+          "뜻분포": {
+            "image feature": 22,
+            "software feature": 2
+          }
+        },
+        {
+          "열": "invariant_feature",
+          "문서수": 22,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 22
+          }
+        },
+        {
+          "열": "based_feature",
+          "문서수": 21,
+          "뜻순도": 0.4762,
+          "뜻분포": {
+            "image feature": 10,
+            "software feature": 10,
+            "input variable": 1
+          }
+        },
+        {
+          "열": "feature_maps",
+          "문서수": 21,
+          "뜻순도": 0.8095,
+          "뜻분포": {
+            "image feature": 17,
+            "input variable": 2,
+            "software feature": 2
+          }
+        },
+        {
+          "열": "feature_selection",
+          "문서수": 18,
+          "뜻순도": 0.5,
+          "뜻분포": {
+            "software feature": 9,
+            "image feature": 7,
+            "input variable": 2
+          }
+        },
+        {
+          "열": "local_feature",
+          "문서수": 18,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 18
+          }
+        },
+        {
+          "열": "feature_representations",
+          "문서수": 17,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 17
+          }
+        },
+        {
+          "열": "image_feature",
+          "문서수": 17,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 17
+          }
+        },
+        {
+          "열": "feature_learning",
+          "문서수": 16,
+          "뜻순도": 0.6875,
+          "뜻분포": {
+            "image feature": 11,
+            "input variable": 5
+          }
+        },
+        {
+          "열": "feature_model",
+          "문서수": 16,
+          "뜻순도": 0.9375,
+          "뜻분포": {
+            "software feature": 15,
+            "image feature": 1
+          }
+        },
+        {
+          "열": "feature_transform",
+          "문서수": 15,
+          "뜻순도": 1.0,
+          "뜻분포": {
+            "image feature": 15
+          }
+        },
+        {
+          "열": "with_feature",
+          "문서수": 14,
+          "뜻순도": 0.6429,
+          "뜻분포": {
+            "software feature": 9,
+            "image feature": 5
+          }
+        }
+      ],
+      "bigram_가중평균_뜻순도": 0.8617,
+      "질의": [
+        {
+          "질의": "feature",
+          "의도한_분류": null,
+          "unigram": {
+            "top20_분류분포": {
+              "cs.SE": 13,
+              "cs.CV": 6,
+              "eess.IV": 1
+            }
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "cs.SE": 14,
+              "cs.CV": 5,
+              "eess.IV": 1
+            }
+          }
+        },
+        {
+          "질의": "image feature extraction",
+          "의도한_분류": [
+            "cs.CV",
+            "eess.IV"
+          ],
+          "unigram": {
+            "top20_분류분포": {
+              "cs.CV": 14,
+              "cs.SE": 4,
+              "eess.IV": 2
+            },
+            "뜻정밀도": 0.8
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "cs.CV": 14,
+              "cs.SE": 4,
+              "eess.IV": 2
+            },
+            "뜻정밀도": 0.8
+          }
+        },
+        {
+          "질의": "feature requests from users",
+          "의도한_분류": [
+            "cs.SE"
+          ],
+          "unigram": {
+            "top20_분류분포": {
+              "cs.SE": 13,
+              "cs.OS": 4,
+              "cs.CV": 3
+            },
+            "뜻정밀도": 0.65
+          },
+          "bigram": {
+            "top20_분류분포": {
+              "cs.SE": 14,
+              "cs.OS": 4,
+              "cs.CV": 2
+            },
+            "뜻정밀도": 0.7
+          }
+        }
+      ]
+    }
+  },
+  "V3_분류": {
+    "unigram_LR": {
+      "accuracy": 0.8742,
+      "macro_f1": 0.8855,
+      "n_train": 2477,
+      "n_test": 620,
+      "상위_혼선3": [
+        {
+          "from": "eess.IV",
+          "to": "cs.CV",
+          "count": 34
+        },
+        {
+          "from": "cs.CV",
+          "to": "eess.IV",
+          "count": 23
+        },
+        {
+          "from": "stat.ML",
+          "to": "cs.CV",
+          "count": 5
+        }
+      ],
+      "클래스별": [
+        {
+          "클래스": 0,
+          "support": 241,
+          "precision": 0.8431,
+          "recall": 0.8921,
+          "f1": 0.8669,
+          "FP": 40,
+          "FN": 26
+        },
+        {
+          "클래스": 1,
+          "support": 121,
+          "precision": 0.783,
+          "recall": 0.686,
+          "f1": 0.7313,
+          "FP": 23,
+          "FN": 38
+        },
+        {
+          "클래스": 2,
+          "support": 83,
+          "precision": 0.9873,
+          "recall": 0.9398,
+          "f1": 0.963,
+          "FP": 1,
+          "FN": 5
+        },
+        {
+          "클래스": 3,
+          "support": 100,
+          "precision": 0.9238,
+          "recall": 0.97,
+          "f1": 0.9463,
+          "FP": 8,
+          "FN": 3
+        },
+        {
+          "클래스": 4,
+          "support": 75,
+          "precision": 0.92,
+          "recall": 0.92,
+          "f1": 0.92,
+          "FP": 6,
+          "FN": 6
+        }
+      ],
+      "혼동행렬": [
+        [
+          215,
+          23,
+          0,
+          1,
+          2
+        ],
+        [
+          34,
+          83,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          78,
+          4,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          97,
+          1
+        ],
+        [
+          5,
+          0,
+          0,
+          1,
+          69
+        ]
+      ]
+    },
+    "bigram_LR": {
+      "accuracy": 0.8629,
+      "macro_f1": 0.8741
+    },
+    "오분류": {
+      "오분류건수": 78,
+      "테스트건수": 620,
+      "요구_≥5건": true,
+      "유형집계": {
+        "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 78,
+        "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)": 78,
+        "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 44,
+        "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)": 10
+      },
+      "사례": [
+        {
+          "doc_id": 13,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 4,
+          "어휘밖토큰율": 0.174,
+          "pred대표어휘수": 21,
+          "true대표어휘수": 14,
+          "pred로_민_단어": [
+            {
+              "term": "mri",
+              "기여": 0.4158,
+              "tfidf": 0.1755,
+              "pred클래스_포함율%": 13.7,
+              "true클래스_포함율%": 1.1
+            },
+            {
+              "term": "brain",
+              "기여": 0.3013,
+              "tfidf": 0.1922,
+              "pred클래스_포함율%": 8.9,
+              "true클래스_포함율%": 0.9
+            },
+            {
+              "term": "dmri",
+              "기여": 0.2123,
+              "tfidf": 0.3043,
+              "pred클래스_포함율%": 0.4,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "clinical",
+              "기여": 0.1404,
+              "tfidf": 0.1125,
+              "pred클래스_포함율%": 13.3,
+              "true클래스_포함율%": 2.0
+            },
+            {
+              "term": "connectome",
+              "기여": 0.1048,
+              "tfidf": 0.3689,
+              "pred클래스_포함율%": 1.0,
+              "true클래스_포함율%": 0.1
+            }
+          ],
+          "true로_민_단어": [
+            "edge",
+            "motion",
+            "query"
+          ],
+          "문서_앞160자": "BrainGraphFormer: Anatomy-Aware Image-to-Graph Prediction of Brain Connectivity from T1-weighted MRI. The structural connectome (SC) is a graph of white-matter "
+        },
+        {
+          "doc_id": 14,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 10,
+          "어휘밖토큰율": 0.258,
+          "pred대표어휘수": 15,
+          "true대표어휘수": 4,
+          "pred로_민_단어": [
+            {
+              "term": "cancer",
+              "기여": 0.3311,
+              "tfidf": 0.2743,
+              "pred클래스_포함율%": 3.1,
+              "true클래스_포함율%": 0.5
+            },
+            {
+              "term": "clinical",
+              "기여": 0.1607,
+              "tfidf": 0.1287,
+              "pred클래스_포함율%": 13.3,
+              "true클래스_포함율%": 2.0
+            },
+            {
+              "term": "tissue",
+              "기여": 0.1325,
+              "tfidf": 0.1003,
+              "pred클래스_포함율%": 7.7,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "ai",
+              "기여": 0.1007,
+              "tfidf": 0.1535,
+              "pred클래스_포함율%": 3.7,
+              "true클래스_포함율%": 1.8
+            },
+            {
+              "term": "derived",
+              "기여": 0.0869,
+              "tfidf": 0.1267,
+              "pred클래스_포함율%": 7.5,
+              "true클래스_포함율%": 2.7
+            }
+          ],
+          "true로_민_단어": [
+            "biomarkers",
+            "e",
+            "types"
+          ],
+          "문서_앞160자": "Towards Standardizing H&E Biomarkers with AI: A Pan-Cancer Validation of Prognostic Value in TCGA with HETA. H&E-stained slides are the basis of histopathologic"
+        },
+        {
+          "doc_id": 34,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.019,
+          "pred대표어휘수": 28,
+          "true대표어휘수": 19,
+          "pred로_민_단어": [
+            {
+              "term": "mri",
+              "기여": 0.7945,
+              "tfidf": 0.3353,
+              "pred클래스_포함율%": 13.7,
+              "true클래스_포함율%": 1.1
+            },
+            {
+              "term": "resolution",
+              "기여": 0.4939,
+              "tfidf": 0.309,
+              "pred클래스_포함율%": 20.0,
+              "true클래스_포함율%": 10.5
+            },
+            {
+              "term": "medical",
+              "기여": 0.4098,
+              "tfidf": 0.123,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.5
+            },
+            {
+              "term": "reconstruction",
+              "기여": 0.2821,
+              "tfidf": 0.1052,
+              "pred클래스_포함율%": 19.8,
+              "true클래스_포함율%": 10.0
+            },
+            {
+              "term": "imaging",
+              "기여": 0.1903,
+              "tfidf": 0.0561,
+              "pred클래스_포함율%": 25.4,
+              "true클래스_포함율%": 4.3
+            }
+          ],
+          "true로_민_단어": [
+            "scale",
+            "detection",
+            "representations"
+          ],
+          "문서_앞160자": "PhysConSR: Learning Fast Differentiable Physically-Informed Continuous Medical Super-Resolution via 2D Gaussians. Magnetic resonance imaging (MRI) is crucial fo"
+        },
+        {
+          "doc_id": 64,
+          "true": "cs.CV",
+          "pred": "stat.ML",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.121,
+          "pred대표어휘수": 17,
+          "true대표어휘수": 7,
+          "pred로_민_단어": [
+            {
+              "term": "error",
+              "기여": 0.259,
+              "tfidf": 0.1706,
+              "pred클래스_포함율%": 26.4,
+              "true클래스_포함율%": 7.2
+            },
+            {
+              "term": "covariance",
+              "기여": 0.2503,
+              "tfidf": 0.1965,
+              "pred클래스_포함율%": 10.4,
+              "true클래스_포함율%": 0.5
+            },
+            {
+              "term": "bound",
+              "기여": 0.1959,
+              "tfidf": 0.108,
+              "pred클래스_포함율%": 19.7,
+              "true클래스_포함율%": 0.6
+            },
+            {
+              "term": "selection",
+              "기여": 0.1444,
+              "tfidf": 0.0966,
+              "pred클래스_포함율%": 12.0,
+              "true클래스_포함율%": 4.7
+            },
+            {
+              "term": "dimension",
+              "기여": 0.0933,
+              "tfidf": 0.0602,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 0.8
+            }
+          ],
+          "true로_민_단어": [
+            "feature",
+            "features",
+            "filters"
+          ],
+          "문서_앞160자": "DUEL: multiclass feature selection for nearest-neighbour classifiers with one error account per class pair. Feature selection criteria usually judge a feature b"
+        },
+        {
+          "doc_id": 103,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 9,
+          "어휘밖토큰율": 0.05,
+          "pred대표어휘수": 22,
+          "true대표어휘수": 20,
+          "pred로_민_단어": [
+            {
+              "term": "joint",
+              "기여": 0.204,
+              "tfidf": 0.2547,
+              "pred클래스_포함율%": 7.5,
+              "true클래스_포함율%": 5.5
+            },
+            {
+              "term": "brain",
+              "기여": 0.1907,
+              "tfidf": 0.1216,
+              "pred클래스_포함율%": 8.9,
+              "true클래스_포함율%": 0.9
+            },
+            {
+              "term": "rate",
+              "기여": 0.1717,
+              "tfidf": 0.0908,
+              "pred클래스_포함율%": 7.9,
+              "true클래스_포함율%": 2.8
+            },
+            {
+              "term": "medical",
+              "기여": 0.1697,
+              "tfidf": 0.0509,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.5
+            },
+            {
+              "term": "imaging",
+              "기여": 0.1576,
+              "tfidf": 0.0464,
+              "pred클래스_포함율%": 25.4,
+              "true클래스_포함율%": 4.3
+            }
+          ],
+          "true로_민_단어": [
+            "different",
+            "generation",
+            "multimodal"
+          ],
+          "문서_앞160자": "AnySyn: Making Unimodal Generators Any-to-Any Multimodal from Partially Observed Modalities. Clinical data are rarely complete across modalities. Sites follow d"
+        },
+        {
+          "doc_id": 119,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.118,
+          "pred대표어휘수": 25,
+          "true대표어휘수": 15,
+          "pred로_민_단어": [
+            {
+              "term": "cancer",
+              "기여": 0.3293,
+              "tfidf": 0.2729,
+              "pred클래스_포함율%": 3.1,
+              "true클래스_포함율%": 0.5
+            },
+            {
+              "term": "0",
+              "기여": 0.2484,
+              "tfidf": 0.1034,
+              "pred클래스_포함율%": 29.3,
+              "true클래스_포함율%": 13.4
+            },
+            {
+              "term": "ultrasound",
+              "기여": 0.2256,
+              "tfidf": 0.1364,
+              "pred클래스_포함율%": 4.6,
+              "true클래스_포함율%": 0.7
+            },
+            {
+              "term": "risk",
+              "기여": 0.1987,
+              "tfidf": 0.3336,
+              "pred클래스_포함율%": 3.5,
+              "true클래스_포함율%": 1.0
+            },
+            {
+              "term": "medical",
+              "기여": 0.1695,
+              "tfidf": 0.0509,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.5
+            }
+          ],
+          "true로_민_단어": [
+            "detection",
+            "visual",
+            "concept"
+          ],
+          "문서_앞160자": "ProstCam: Interpretable Prostate Cancer Detection in Micro-Ultrasound under Weak Concept Supervision. Purpose: Micro-ultrasound (muUS) is a high-resolution, acc"
+        },
+        {
+          "doc_id": 202,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.089,
+          "pred대표어휘수": 31,
+          "true대표어휘수": 14,
+          "pred로_민_단어": [
+            {
+              "term": "0",
+              "기여": 0.4493,
+              "tfidf": 0.1871,
+              "pred클래스_포함율%": 29.3,
+              "true클래스_포함율%": 13.4
+            },
+            {
+              "term": "volumes",
+              "기여": 0.3561,
+              "tfidf": 0.3583,
+              "pred클래스_포함율%": 4.6,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "acquired",
+              "기여": 0.2065,
+              "tfidf": 0.1658,
+              "pred클래스_포함율%": 7.5,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "reconstruction",
+              "기여": 0.1055,
+              "tfidf": 0.0394,
+              "pred클래스_포함율%": 19.8,
+              "true클래스_포함율%": 10.0
+            },
+            {
+              "term": "volume",
+              "기여": 0.1035,
+              "tfidf": 0.392,
+              "pred클래스_포함율%": 4.6,
+              "true클래스_포함율%": 1.4
+            }
+          ],
+          "true로_민_단어": [
+            "face",
+            "generation",
+            "3d"
+          ],
+          "문서_앞160자": "SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions. An ophthalmic examination records several 2D modalities, an OCT volu"
+        },
+        {
+          "doc_id": 206,
+          "true": "cs.CV",
+          "pred": "stat.ML",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 7,
+          "어휘밖토큰율": 0.211,
+          "pred대표어휘수": 13,
+          "true대표어휘수": 7,
+          "pred로_민_단어": [
+            {
+              "term": "exact",
+              "기여": 0.6848,
+              "tfidf": 0.4011,
+              "pred클래스_포함율%": 12.7,
+              "true클래스_포함율%": 1.0
+            },
+            {
+              "term": "bound",
+              "기여": 0.4057,
+              "tfidf": 0.2238,
+              "pred클래스_포함율%": 19.7,
+              "true클래스_포함율%": 0.6
+            },
+            {
+              "term": "error",
+              "기여": 0.2012,
+              "tfidf": 0.1325,
+              "pred클래스_포함율%": 26.4,
+              "true클래스_포함율%": 7.2
+            },
+            {
+              "term": "linear",
+              "기여": 0.1211,
+              "tfidf": 0.1011,
+              "pred클래스_포함율%": 18.7,
+              "true클래스_포함율%": 4.7
+            },
+            {
+              "term": "prove",
+              "기여": 0.075,
+              "tfidf": 0.0613,
+              "pred클래스_포함율%": 14.7,
+              "true클래스_포함율%": 0.9
+            }
+          ],
+          "true로_민_단어": [
+            "homography",
+            "images",
+            "motion"
+          ],
+          "문서_앞160자": "Certify or Abstain: Exact Homography Certificates via Constrained Matrix Zonotopes. A homography estimator returns a matrix but no bound on its error for the pa"
+        },
+        {
+          "doc_id": 226,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.157,
+          "pred대표어휘수": 18,
+          "true대표어휘수": 10,
+          "pred로_민_단어": [
+            {
+              "term": "transmission",
+              "기여": 0.278,
+              "tfidf": 0.1815,
+              "pred클래스_포함율%": 3.5,
+              "true클래스_포함율%": 0.3
+            },
+            {
+              "term": "codec",
+              "기여": 0.2499,
+              "tfidf": 0.2522,
+              "pred클래스_포함율%": 2.7,
+              "true클래스_포함율%": 0.1
+            },
+            {
+              "term": "codecs",
+              "기여": 0.1908,
+              "tfidf": 0.1973,
+              "pred클래스_포함율%": 2.5,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "packet",
+              "기여": 0.1632,
+              "tfidf": 0.391,
+              "pred클래스_포함율%": 0.8,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "roi",
+              "기여": 0.1504,
+              "tfidf": 0.3626,
+              "pred클래스_포함율%": 1.0,
+              "true클래스_포함율%": 0.0
+            }
+          ],
+          "true로_민_단어": [
+            "frozen",
+            "semantic",
+            "autoregressive"
+          ],
+          "문서_앞160자": "ROI-First Progressive Packetization and Transmission for Learned Image Codecs over Erasure Channels. Bitstreams produced by learned image codecs are fragile whe"
+        },
+        {
+          "doc_id": 230,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 4,
+          "어휘밖토큰율": 0.173,
+          "pred대표어휘수": 13,
+          "true대표어휘수": 9,
+          "pred로_민_단어": [
+            {
+              "term": "reconstruction",
+              "기여": 0.3856,
+              "tfidf": 0.1438,
+              "pred클래스_포함율%": 19.8,
+              "true클래스_포함율%": 10.0
+            },
+            {
+              "term": "cryo",
+              "기여": 0.2987,
+              "tfidf": 0.2946,
+              "pred클래스_포함율%": 1.0,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "residual",
+              "기여": 0.2127,
+              "tfidf": 0.1798,
+              "pred클래스_포함율%": 8.3,
+              "true클래스_포함율%": 3.5
+            },
+            {
+              "term": "particle",
+              "기여": 0.1585,
+              "tfidf": 0.1209,
+              "pred클래스_포함율%": 2.1,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "framework",
+              "기여": 0.0789,
+              "tfidf": 0.1002,
+              "pred클래스_포함율%": 33.1,
+              "true클래스_포함율%": 24.6
+            }
+          ],
+          "true로_민_단어": [
+            "3d",
+            "splatting",
+            "evidence"
+          ],
+          "문서_앞160자": "CryoSHARP: A Unified Gaussian Splatting Framework for Homogeneous and Heterogeneous Cryo-EM Reconstruction. Single-particle cryo-EM reconstructs 3D macromolecul"
+        },
+        {
+          "doc_id": 252,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 4,
+          "어휘밖토큰율": 0.138,
+          "pred대표어휘수": 15,
+          "true대표어휘수": 13,
+          "pred로_민_단어": [
+            {
+              "term": "lesion",
+              "기여": 0.4016,
+              "tfidf": 0.3008,
+              "pred클래스_포함율%": 4.0,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "retinal",
+              "기여": 0.2531,
+              "tfidf": 0.2252,
+              "pred클래스_포함율%": 2.7,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "0",
+              "기여": 0.2435,
+              "tfidf": 0.1014,
+              "pred클래스_포함율%": 29.3,
+              "true클래스_포함율%": 13.4
+            },
+            {
+              "term": "diabetic",
+              "기여": 0.1619,
+              "tfidf": 0.2454,
+              "pred클래스_포함율%": 1.2,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "retinopathy",
+              "기여": 0.1289,
+              "tfidf": 0.2489,
+              "pred클래스_포함율%": 1.0,
+              "true클래스_포함율%": 0.0
+            }
+          ],
+          "true로_민_단어": [
+            "vision",
+            "supervision",
+            "training"
+          ],
+          "문서_앞160자": "Visara: Lesion-Aware Ordinal Learning for Diabetic Retinopathy under Heterogeneous Supervision. Visara is a model for grading diabetic retinopathy and segmentin"
+        },
+        {
+          "doc_id": 269,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.079,
+          "pred대표어휘수": 29,
+          "true대표어휘수": 17,
+          "pred로_민_단어": [
+            {
+              "term": "lesion",
+              "기여": 0.397,
+              "tfidf": 0.2974,
+              "pred클래스_포함율%": 4.0,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "medical",
+              "기여": 0.3695,
+              "tfidf": 0.1109,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.5
+            },
+            {
+              "term": "segmentation",
+              "기여": 0.2584,
+              "tfidf": 0.3547,
+              "pred클래스_포함율%": 23.5,
+              "true클래스_포함율%": 15.7
+            },
+            {
+              "term": "0",
+              "기여": 0.1805,
+              "tfidf": 0.0752,
+              "pred클래스_포함율%": 29.3,
+              "true클래스_포함율%": 13.4
+            },
+            {
+              "term": "ct",
+              "기여": 0.1663,
+              "tfidf": 0.063,
+              "pred클래스_포함율%": 10.6,
+              "true클래스_포함율%": 1.0
+            }
+          ],
+          "true로_민_단어": [
+            "depth",
+            "skin",
+            "shape"
+          ],
+          "문서_앞160자": "Pseudo-depth-assisted medical image segmentation via branch-specific and shared expert adaptation. Variations in lesion size and shape, together with poorly def"
+        },
+        {
+          "doc_id": 279,
+          "true": "cs.CV",
+          "pred": "eess.IV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.143,
+          "pred대표어휘수": 12,
+          "true대표어휘수": 6,
+          "pred로_민_단어": [
+            {
+              "term": "ray",
+              "기여": 0.287,
+              "tfidf": 0.2297,
+              "pred클래스_포함율%": 5.4,
+              "true클래스_포함율%": 1.1
+            },
+            {
+              "term": "reconstruction",
+              "기여": 0.2784,
+              "tfidf": 0.1038,
+              "pred클래스_포함율%": 19.8,
+              "true클래스_포함율%": 10.0
+            },
+            {
+              "term": "inverse",
+              "기여": 0.2265,
+              "tfidf": 0.3018,
+              "pred클래스_포함율%": 3.7,
+              "true클래스_포함율%": 1.4
+            },
+            {
+              "term": "water",
+              "기여": 0.1186,
+              "tfidf": 0.2848,
+              "pred클래스_포함율%": 1.2,
+              "true클래스_포함율%": 0.3
+            },
+            {
+              "term": "tomography",
+              "기여": 0.0838,
+              "tfidf": 0.0716,
+              "pred클래스_포함율%": 9.4,
+              "true클래스_포함율%": 0.8
+            }
+          ],
+          "true로_민_단어": [
+            "objects",
+            "view",
+            "rendering"
+          ],
+          "문서_앞160자": "Eikonal Splines: Efficient Inverse Rendering of Time-Varying Refractive Media. Inverse rendering in time-varying refractive media requires repeatedly tracing an"
+        },
+        {
+          "doc_id": 303,
+          "true": "cs.CV",
+          "pred": "cs.SE",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 9,
+          "어휘밖토큰율": 0.041,
+          "pred대표어휘수": 15,
+          "true대표어휘수": 11,
+          "pred로_민_단어": [
+            {
+              "term": "agent",
+              "기여": 0.2123,
+              "tfidf": 0.1083,
+              "pred클래스_포함율%": 32.6,
+              "true클래스_포함율%": 3.6
+            },
+            {
+              "term": "repair",
+              "기여": 0.1749,
+              "tfidf": 0.0983,
+              "pred클래스_포함율%": 10.2,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "mode",
+              "기여": 0.1394,
+              "tfidf": 0.3033,
+              "pred클래스_포함율%": 3.0,
+              "true클래스_포함율%": 0.7
+            },
+            {
+              "term": "code",
+              "기여": 0.1141,
+              "tfidf": 0.0276,
+              "pred클래스_포함율%": 48.5,
+              "true클래스_포함율%": 16.0
+            },
+            {
+              "term": "precedence",
+              "기여": 0.0876,
+              "tfidf": 0.6445,
+              "pred클래스_포함율%": 0.2,
+              "true클래스_포함율%": 0.0
+            }
+          ],
+          "true로_민_단어": [
+            "multimodal",
+            "geometric",
+            "uncertainty"
+          ],
+          "문서_앞160자": "PAMR: Precedence-Aware Mode Repair for Multimodal Trajectory Forecasting. Multimodal trajectory forecasting models generate multiple future hypotheses and are t"
+        },
+        {
+          "doc_id": 433,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.046,
+          "pred대표어휘수": 20,
+          "true대표어휘수": 11,
+          "pred로_민_단어": [
+            {
+              "term": "visual",
+              "기여": 0.344,
+              "tfidf": 0.1131,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "tokens",
+              "기여": 0.1753,
+              "tfidf": 0.1517,
+              "pred클래스_포함율%": 5.3,
+              "true클래스_포함율%": 2.7
+            },
+            {
+              "term": "token",
+              "기여": 0.1672,
+              "tfidf": 0.198,
+              "pred클래스_포함율%": 4.2,
+              "true클래스_포함율%": 2.1
+            },
+            {
+              "term": "understanding",
+              "기여": 0.1511,
+              "tfidf": 0.1379,
+              "pred클래스_포함율%": 8.7,
+              "true클래스_포함율%": 2.5
+            },
+            {
+              "term": "free",
+              "기여": 0.1226,
+              "tfidf": 0.081,
+              "pred클래스_포함율%": 12.9,
+              "true클래스_포함율%": 9.4
+            }
+          ],
+          "true로_민_단어": [
+            "compression",
+            "codec",
+            "0"
+          ],
+          "문서_앞160자": "CoTAC: Codec-Prior-Guided Token Triage and Compression for Streaming Video Understanding. Multimodal large language models (MLLMs) have made substantial progres"
+        },
+        {
+          "doc_id": 450,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 7,
+          "어휘밖토큰율": 0.124,
+          "pred대표어휘수": 13,
+          "true대표어휘수": 15,
+          "pred로_민_단어": [
+            {
+              "term": "blur",
+              "기여": 0.3384,
+              "tfidf": 0.2388,
+              "pred클래스_포함율%": 2.5,
+              "true클래스_포함율%": 1.7
+            },
+            {
+              "term": "points",
+              "기여": 0.093,
+              "tfidf": 0.08,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 5.8
+            },
+            {
+              "term": "reward",
+              "기여": 0.0885,
+              "tfidf": 0.1204,
+              "pred클래스_포함율%": 1.7,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "what",
+              "기여": 0.0703,
+              "tfidf": 0.087,
+              "pred클래스_포함율%": 5.0,
+              "true클래스_포함율%": 2.9
+            },
+            {
+              "term": "videos",
+              "기여": 0.0581,
+              "tfidf": 0.0505,
+              "pred클래스_포함율%": 7.0,
+              "true클래스_포함율%": 2.9
+            }
+          ],
+          "true로_민_단어": [
+            "0",
+            "tissue",
+            "compression"
+          ],
+          "문서_앞160자": "Beyond perceptual quality: estimating the fidelity of surgical video restoration from imperfect re-observations. Restored surgical video is usually evaluated wi"
+        },
+        {
+          "doc_id": 454,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 9,
+          "어휘밖토큰율": 0.134,
+          "pred대표어휘수": 8,
+          "true대표어휘수": 10,
+          "pred로_민_단어": [
+            {
+              "term": "edge",
+              "기여": 0.5265,
+              "tfidf": 0.3281,
+              "pred클래스_포함율%": 10.2,
+              "true클래스_포함율%": 7.3
+            },
+            {
+              "term": "cloud",
+              "기여": 0.1905,
+              "tfidf": 0.4519,
+              "pred클래스_포함율%": 2.4,
+              "true클래스_포함율%": 1.0
+            },
+            {
+              "term": "chunk",
+              "기여": 0.1878,
+              "tfidf": 0.477,
+              "pred클래스_포함율%": 0.8,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "generation",
+              "기여": 0.1625,
+              "tfidf": 0.0724,
+              "pred클래스_포함율%": 14.0,
+              "true클래스_포함율%": 6.4
+            },
+            {
+              "term": "video",
+              "기여": 0.071,
+              "tfidf": 0.196,
+              "pred클래스_포함율%": 15.0,
+              "true클래스_포함율%": 8.9
+            }
+          ],
+          "true로_민_단어": [
+            "model",
+            "codec",
+            "network"
+          ],
+          "문서_앞160자": "LatentDuet: Streaming Autoregressive Video with Edge Generation and Cloud Corrections. Autoregressive video diffusion models now generate video chunk by chunk i"
+        },
+        {
+          "doc_id": 463,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 7,
+          "어휘밖토큰율": 0.121,
+          "pred대표어휘수": 13,
+          "true대표어휘수": 12,
+          "pred로_민_단어": [
+            {
+              "term": "f",
+              "기여": 0.2008,
+              "tfidf": 0.4343,
+              "pred클래스_포함율%": 1.5,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "depth",
+              "기여": 0.1686,
+              "tfidf": 0.1914,
+              "pred클래스_포함율%": 8.3,
+              "true클래스_포함율%": 4.0
+            },
+            {
+              "term": "blur",
+              "기여": 0.0856,
+              "tfidf": 0.0604,
+              "pred클래스_포함율%": 2.5,
+              "true클래스_포함율%": 1.7
+            },
+            {
+              "term": "circular",
+              "기여": 0.0791,
+              "tfidf": 0.152,
+              "pred클래스_포함율%": 0.5,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "iris",
+              "기여": 0.0487,
+              "tfidf": 0.084,
+              "pred클래스_포함율%": 0.4,
+              "true클래스_포함율%": 0.0
+            }
+          ],
+          "true로_민_단어": [
+            "mm",
+            "diffraction",
+            "coefficient"
+          ],
+          "문서_앞160자": "Depth from Differential Defocus beyond Geometric Optics. Depth from differential defocus (DfDD) computes depth from two images with slightly different focus by "
+        },
+        {
+          "doc_id": 474,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.102,
+          "pred대표어휘수": 14,
+          "true대표어휘수": 16,
+          "pred로_민_단어": [
+            {
+              "term": "generation",
+              "기여": 0.3234,
+              "tfidf": 0.1442,
+              "pred클래스_포함율%": 14.0,
+              "true클래스_포함율%": 6.4
+            },
+            {
+              "term": "human",
+              "기여": 0.1672,
+              "tfidf": 0.2041,
+              "pred클래스_포함율%": 10.5,
+              "true클래스_포함율%": 6.4
+            },
+            {
+              "term": "multimodal",
+              "기여": 0.1373,
+              "tfidf": 0.1929,
+              "pred클래스_포함율%": 5.2,
+              "true클래스_포함율%": 4.2
+            },
+            {
+              "term": "pose",
+              "기여": 0.0968,
+              "tfidf": 0.0633,
+              "pred클래스_포함율%": 7.3,
+              "true클래스_포함율%": 1.0
+            },
+            {
+              "term": "editing",
+              "기여": 0.083,
+              "tfidf": 0.0725,
+              "pred클래스_포함율%": 3.4,
+              "true클래스_포함율%": 1.0
+            }
+          ],
+          "true로_민_단어": [
+            "medical",
+            "x",
+            "automated"
+          ],
+          "문서_앞160자": "Fake-X-RayVerse: Detecting Subtle Anomalies and Fine-Grained Deepfakes in Medical Radiographs. Multimodal medical deepfakes that jointly generate or manipulate "
+        },
+        {
+          "doc_id": 497,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.128,
+          "pred대표어휘수": 18,
+          "true대표어휘수": 15,
+          "pred로_민_단어": [
+            {
+              "term": "visual",
+              "기여": 0.4427,
+              "tfidf": 0.1456,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "semantic",
+              "기여": 0.3059,
+              "tfidf": 0.1561,
+              "pred클래스_포함율%": 13.8,
+              "true클래스_포함율%": 5.6
+            },
+            {
+              "term": "level",
+              "기여": 0.1786,
+              "tfidf": 0.2418,
+              "pred클래스_포함율%": 19.0,
+              "true클래스_포함율%": 15.8
+            },
+            {
+              "term": "object",
+              "기여": 0.1514,
+              "tfidf": 0.0536,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.3
+            },
+            {
+              "term": "editing",
+              "기여": 0.0863,
+              "tfidf": 0.0755,
+              "pred클래스_포함율%": 3.4,
+              "true클래스_포함율%": 1.0
+            }
+          ],
+          "true로_민_단어": [
+            "reconstruction",
+            "fmri",
+            "low"
+          ],
+          "문서_앞160자": "NeuroRefine: Attribute-guided Reconstruction Of Viewed Images From fMRI. Diffusion models have advanced fMRI-based image reconstruction, yet the strongest exist"
+        },
+        {
+          "doc_id": 508,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.075,
+          "pred대표어휘수": 12,
+          "true대표어휘수": 17,
+          "pred로_민_단어": [
+            {
+              "term": "camera",
+              "기여": 0.3785,
+              "tfidf": 0.1645,
+              "pred클래스_포함율%": 14.7,
+              "true클래스_포함율%": 4.4
+            },
+            {
+              "term": "lens",
+              "기여": 0.2794,
+              "tfidf": 0.2943,
+              "pred클래스_포함율%": 3.9,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "radial",
+              "기여": 0.1354,
+              "tfidf": 0.4184,
+              "pred클래스_포함율%": 1.5,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "calibration",
+              "기여": 0.1,
+              "tfidf": 0.0579,
+              "pred클래스_포함율%": 9.8,
+              "true클래스_포함율%": 4.8
+            },
+            {
+              "term": "pose",
+              "기여": 0.0992,
+              "tfidf": 0.0649,
+              "pred클래스_포함율%": 7.3,
+              "true클래스_포함율%": 1.0
+            }
+          ],
+          "true로_민_단어": [
+            "db",
+            "ray",
+            "attenuation"
+          ],
+          "문서_앞160자": "Neural Grey: Practical Vignetting Calibration from Casual Camera Rolls. Neural Grey estimates a reusable camera-lens shading map from four approximate roll capt"
+        },
+        {
+          "doc_id": 512,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.101,
+          "pred대표어휘수": 16,
+          "true대표어휘수": 14,
+          "pred로_민_단어": [
+            {
+              "term": "local",
+              "기여": 0.1215,
+              "tfidf": 0.0782,
+              "pred클래스_포함율%": 16.6,
+              "true클래스_포함율%": 11.6
+            },
+            {
+              "term": "correction",
+              "기여": 0.0894,
+              "tfidf": 0.2236,
+              "pred클래스_포함율%": 2.9,
+              "true클래스_포함율%": 4.2
+            },
+            {
+              "term": "preserving",
+              "기여": 0.059,
+              "tfidf": 0.095,
+              "pred클래스_포함율%": 7.8,
+              "true클래스_포함율%": 7.9
+            },
+            {
+              "term": "extensive",
+              "기여": 0.0452,
+              "tfidf": 0.0424,
+              "pred클래스_포함율%": 16.6,
+              "true클래스_포함율%": 7.5
+            },
+            {
+              "term": "global",
+              "기여": 0.0432,
+              "tfidf": 0.0469,
+              "pred클래스_포함율%": 8.8,
+              "true클래스_포함율%": 6.0
+            }
+          ],
+          "true로_민_단어": [
+            "net",
+            "illumination",
+            "exposure"
+          ],
+          "문서_앞160자": "EID-Net: Endoscopic Illumination-aware Degradation Correction Network. Endoscopic images captured under complex illumination conditions often suffer from spatia"
+        },
+        {
+          "doc_id": 529,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.2,
+          "pred대표어휘수": 17,
+          "true대표어휘수": 7,
+          "pred로_민_단어": [
+            {
+              "term": "visual",
+              "기여": 0.4297,
+              "tfidf": 0.1413,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "inertial",
+              "기여": 0.1454,
+              "tfidf": 0.5331,
+              "pred클래스_포함율%": 0.4,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "scene",
+              "기여": 0.1346,
+              "tfidf": 0.054,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 5.2
+            },
+            {
+              "term": "metric",
+              "기여": 0.132,
+              "tfidf": 0.258,
+              "pred클래스_포함율%": 4.5,
+              "true클래스_포함율%": 2.1
+            },
+            {
+              "term": "scale",
+              "기여": 0.1315,
+              "tfidf": 0.1348,
+              "pred클래스_포함율%": 17.9,
+              "true클래스_포함율%": 10.0
+            }
+          ],
+          "true로_민_단어": [
+            "fusion",
+            "learned",
+            "head"
+          ],
+          "문서_앞160자": "AnyVIO: Feed-Forward Streaming Visual-Inertial Odometry Across Platforms. Geometric foundation models (GFMs) estimate camera mo- tion and scene structure from i"
+        },
+        {
+          "doc_id": 545,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 9,
+          "어휘밖토큰율": 0.044,
+          "pred대표어휘수": 20,
+          "true대표어휘수": 17,
+          "pred로_민_단어": [
+            {
+              "term": "dit",
+              "기여": 0.1491,
+              "tfidf": 0.3569,
+              "pred클래스_포함율%": 0.9,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "video",
+              "기여": 0.1312,
+              "tfidf": 0.3623,
+              "pred클래스_포함율%": 15.0,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "wise",
+              "기여": 0.103,
+              "tfidf": 0.0888,
+              "pred클래스_포함율%": 7.9,
+              "true클래스_포함율%": 5.4
+            },
+            {
+              "term": "embedding",
+              "기여": 0.0846,
+              "tfidf": 0.1672,
+              "pred클래스_포함율%": 1.9,
+              "true클래스_포함율%": 1.5
+            },
+            {
+              "term": "pixel",
+              "기여": 0.084,
+              "tfidf": 0.1215,
+              "pred클래스_포함율%": 13.8,
+              "true클래스_포함율%": 11.0
+            }
+          ],
+          "true로_민_단어": [
+            "compression",
+            "rate",
+            "codec"
+          ],
+          "문서_앞160자": "Streaming Generative Video Compression with Embedding Alignment and In-Context Propagation. Video compression at ultra-low bitrates presents substantial challen"
+        },
+        {
+          "doc_id": 557,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.069,
+          "pred대표어휘수": 24,
+          "true대표어휘수": 6,
+          "pred로_민_단어": [
+            {
+              "term": "visual",
+              "기여": 0.2551,
+              "tfidf": 0.0839,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "understanding",
+              "기여": 0.1681,
+              "tfidf": 0.1534,
+              "pred클래스_포함율%": 8.7,
+              "true클래스_포함율%": 2.5
+            },
+            {
+              "term": "mllms",
+              "기여": 0.1654,
+              "tfidf": 0.4879,
+              "pred클래스_포함율%": 1.0,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "scenes",
+              "기여": 0.15,
+              "tfidf": 0.1702,
+              "pred클래스_포함율%": 8.0,
+              "true클래스_포함율%": 2.9
+            },
+            {
+              "term": "scene",
+              "기여": 0.1198,
+              "tfidf": 0.0481,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 5.2
+            }
+          ],
+          "true로_민_단어": [
+            "sar",
+            "complete",
+            "domain"
+          ],
+          "문서_앞160자": "XLSAR-Bench: Towards Extremely Large SAR Imagery Understanding of MLLMs. The rapid development of multimodal large language models (MLLMs) has highlighted the n"
+        },
+        {
+          "doc_id": 577,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 12,
+          "어휘밖토큰율": 0.163,
+          "pred대표어휘수": 12,
+          "true대표어휘수": 10,
+          "pred로_민_단어": [
+            {
+              "term": "vision",
+              "기여": 0.1979,
+              "tfidf": 0.0727,
+              "pred클래스_포함율%": 24.0,
+              "true클래스_포함율%": 9.8
+            },
+            {
+              "term": "answers",
+              "기여": 0.1662,
+              "tfidf": 0.2535,
+              "pred클래스_포함율%": 1.9,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "answer",
+              "기여": 0.1628,
+              "tfidf": 0.4034,
+              "pred클래스_포함율%": 2.2,
+              "true클래스_포함율%": 0.6
+            },
+            {
+              "term": "visual",
+              "기여": 0.1131,
+              "tfidf": 0.0372,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "vlms",
+              "기여": 0.1037,
+              "tfidf": 0.1221,
+              "pred클래스_포함율%": 2.7,
+              "true클래스_포함율%": 0.4
+            }
+          ],
+          "true로_민_단어": [
+            "0",
+            "medical",
+            "radiographs"
+          ],
+          "문서_앞160자": "Mutual Colormap Dependence: How Recoloring Biomedical Images Changes Vision-Language Model Answers. Vision-language models (VLMs) are being built to answer ques"
+        },
+        {
+          "doc_id": 600,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 12,
+          "어휘밖토큰율": 0.127,
+          "pred대표어휘수": 15,
+          "true대표어휘수": 9,
+          "pred로_민_단어": [
+            {
+              "term": "point",
+              "기여": 0.2344,
+              "tfidf": 0.2061,
+              "pred클래스_포함율%": 12.1,
+              "true클래스_포함율%": 5.8
+            },
+            {
+              "term": "matching",
+              "기여": 0.16,
+              "tfidf": 0.0546,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 3.7
+            },
+            {
+              "term": "lidar",
+              "기여": 0.0918,
+              "tfidf": 0.1995,
+              "pred클래스_포함율%": 2.7,
+              "true클래스_포함율%": 1.5
+            },
+            {
+              "term": "correction",
+              "기여": 0.0679,
+              "tfidf": 0.1699,
+              "pred클래스_포함율%": 2.9,
+              "true클래스_포함율%": 4.2
+            },
+            {
+              "term": "global",
+              "기여": 0.0525,
+              "tfidf": 0.057,
+              "pred클래스_포함율%": 8.8,
+              "true클래스_포함율%": 6.0
+            }
+          ],
+          "true로_민_단어": [
+            "resolution",
+            "super",
+            "m"
+          ],
+          "문서_앞160자": "Super-resolved digital terrain models for GEDI geolocation correction: agreement with airborne LiDAR DTM-based corrections at the beam level, not the footprint "
+        },
+        {
+          "doc_id": 608,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.122,
+          "pred대표어휘수": 7,
+          "true대표어휘수": 8,
+          "pred로_민_단어": [
+            {
+              "term": "detection",
+              "기여": 0.6519,
+              "tfidf": 0.2517,
+              "pred클래스_포함율%": 24.6,
+              "true클래스_포함율%": 13.7
+            },
+            {
+              "term": "scene",
+              "기여": 0.4729,
+              "tfidf": 0.1899,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 5.2
+            },
+            {
+              "term": "target",
+              "기여": 0.1587,
+              "tfidf": 0.2292,
+              "pred클래스_포함율%": 10.4,
+              "true클래스_포함율%": 11.2
+            },
+            {
+              "term": "scenarios",
+              "기여": 0.0705,
+              "tfidf": 0.2037,
+              "pred클래스_포함율%": 5.9,
+              "true클래스_포함율%": 3.1
+            },
+            {
+              "term": "range",
+              "기여": 0.0387,
+              "tfidf": 0.0654,
+              "pred클래스_포함율%": 7.9,
+              "true클래스_포함율%": 7.1
+            }
+          ],
+          "true로_민_단어": [
+            "hyperspectral",
+            "imaging",
+            "system"
+          ],
+          "문서_앞160자": "Quantifying System-Level Performance Bottlenecks in Hyperspectral Target Detection. Discerning core performance bottlenecks in hyperspectral target detection is"
+        },
+        {
+          "doc_id": 636,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.111,
+          "pred대표어휘수": 22,
+          "true대표어휘수": 23,
+          "pred로_민_단어": [
+            {
+              "term": "vision",
+              "기여": 0.3247,
+              "tfidf": 0.1192,
+              "pred클래스_포함율%": 24.0,
+              "true클래스_포함율%": 9.8
+            },
+            {
+              "term": "camera",
+              "기여": 0.322,
+              "tfidf": 0.14,
+              "pred클래스_포함율%": 14.7,
+              "true클래스_포함율%": 4.4
+            },
+            {
+              "term": "3d",
+              "기여": 0.2922,
+              "tfidf": 0.1875,
+              "pred클래스_포함율%": 19.4,
+              "true클래스_포함율%": 13.9
+            },
+            {
+              "term": "depth",
+              "기여": 0.2079,
+              "tfidf": 0.2359,
+              "pred클래스_포함율%": 8.3,
+              "true클래스_포함율%": 4.0
+            },
+            {
+              "term": "motion",
+              "기여": 0.1939,
+              "tfidf": 0.1443,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 6.9
+            }
+          ],
+          "true로_민_단어": [
+            "ct",
+            "supervised",
+            "cancer"
+          ],
+          "문서_앞160자": "DUNEDepth: Bronchoscopic Depth and Pose Estimation via Hybrid Adaptation of a 3D-Vision Foundation Model. State-of-the-art bronchoscopy guidance systems and com"
+        },
+        {
+          "doc_id": 638,
+          "true": "eess.IV",
+          "pred": "cs.SE",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.095,
+          "pred대표어휘수": 29,
+          "true대표어휘수": 18,
+          "pred로_민_단어": [
+            {
+              "term": "agent",
+              "기여": 0.3345,
+              "tfidf": 0.1321,
+              "pred클래스_포함율%": 32.6,
+              "true클래스_포함율%": 0.6
+            },
+            {
+              "term": "repair",
+              "기여": 0.3022,
+              "tfidf": 0.1798,
+              "pred클래스_포함율%": 10.2,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "agents",
+              "기여": 0.2313,
+              "tfidf": 0.0895,
+              "pred클래스_포함율%": 32.6,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "tools",
+              "기여": 0.2137,
+              "tfidf": 0.2042,
+              "pred클래스_포함율%": 16.2,
+              "true클래스_포함율%": 2.1
+            },
+            {
+              "term": "code",
+              "기여": 0.138,
+              "tfidf": 0.0337,
+              "pred클래스_포함율%": 48.5,
+              "true클래스_포함율%": 12.3
+            }
+          ],
+          "true로_민_단어": [
+            "mri",
+            "image",
+            "volumes"
+          ],
+          "문서_앞160자": "Measure Before You Repair: An Explainable Agent for Blind Restoration of Multi-Artifact 3-D MRI. A brain MRI scan can carry an unknown mix of artifacts, so rest"
+        },
+        {
+          "doc_id": 667,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.195,
+          "pred대표어휘수": 17,
+          "true대표어휘수": 12,
+          "pred로_민_단어": [
+            {
+              "term": "calibration",
+              "기여": 0.1765,
+              "tfidf": 0.1022,
+              "pred클래스_포함율%": 9.8,
+              "true클래스_포함율%": 4.8
+            },
+            {
+              "term": "pooling",
+              "기여": 0.1007,
+              "tfidf": 0.1477,
+              "pred클래스_포함율%": 1.7,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "alignment",
+              "기여": 0.0729,
+              "tfidf": 0.1646,
+              "pred클래스_포함율%": 6.3,
+              "true클래스_포함율%": 4.2
+            },
+            {
+              "term": "free",
+              "기여": 0.0686,
+              "tfidf": 0.0453,
+              "pred클래스_포함율%": 12.9,
+              "true클래스_포함율%": 9.4
+            },
+            {
+              "term": "features",
+              "기여": 0.0474,
+              "tfidf": 0.1097,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 19.3
+            }
+          ],
+          "true로_민_단어": [
+            "0",
+            "fusion",
+            "auc"
+          ],
+          "문서_앞160자": "With foundation-model features, aggregator complexity does not improve cross-hospital discrimination in gastric whole-slide image classification. Whole-slide im"
+        },
+        {
+          "doc_id": 684,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 7,
+          "어휘밖토큰율": 0.159,
+          "pred대표어휘수": 18,
+          "true대표어휘수": 4,
+          "pred로_민_단어": [
+            {
+              "term": "edge",
+              "기여": 0.4697,
+              "tfidf": 0.2928,
+              "pred클래스_포함율%": 10.2,
+              "true클래스_포함율%": 7.3
+            },
+            {
+              "term": "kernels",
+              "기여": 0.1285,
+              "tfidf": 0.1026,
+              "pred클래스_포함율%": 6.2,
+              "true클래스_포함율%": 2.5
+            },
+            {
+              "term": "kernel",
+              "기여": 0.0818,
+              "tfidf": 0.0391,
+              "pred클래스_포함율%": 9.2,
+              "true클래스_포함율%": 5.0
+            },
+            {
+              "term": "ods",
+              "기여": 0.0771,
+              "tfidf": 0.1672,
+              "pred클래스_포함율%": 1.1,
+              "true클래스_포함율%": 0.0
+            },
+            {
+              "term": "sobel",
+              "기여": 0.0721,
+              "tfidf": 0.0683,
+              "pred클래스_포함율%": 3.0,
+              "true클래스_포함율%": 1.9
+            }
+          ],
+          "true로_민_단어": [
+            "gradient",
+            "derivative",
+            "multiplicative"
+          ],
+          "문서_앞160자": "From the Superderivative to a Relative-Gradient Edge Operator. First-derivative edge detectors such as Sobel, Prewitt, Roberts and Scharr measure absolute grey-"
+        },
+        {
+          "doc_id": 706,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 5,
+          "어휘밖토큰율": 0.146,
+          "pred대표어휘수": 9,
+          "true대표어휘수": 15,
+          "pred로_민_단어": [
+            {
+              "term": "tracking",
+              "기여": 0.1969,
+              "tfidf": 0.2728,
+              "pred클래스_포함율%": 2.9,
+              "true클래스_포함율%": 1.9
+            },
+            {
+              "term": "visual",
+              "기여": 0.1842,
+              "tfidf": 0.0606,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "motion",
+              "기여": 0.0963,
+              "tfidf": 0.0717,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 6.9
+            },
+            {
+              "term": "videos",
+              "기여": 0.096,
+              "tfidf": 0.0833,
+              "pred클래스_포함율%": 7.0,
+              "true클래스_포함율%": 2.9
+            },
+            {
+              "term": "computer",
+              "기여": 0.0741,
+              "tfidf": 0.0705,
+              "pred클래스_포함율%": 11.2,
+              "true클래스_포함율%": 6.2
+            }
+          ],
+          "true로_민_단어": [
+            "imaging",
+            "anatomical",
+            "patients"
+          ],
+          "문서_앞160자": "Investigating the trackability of landmarks in NBI and WLI. Reliable visual tracking of anatomical landmarks in endoscopic video is a key prerequisite for compu"
+        },
+        {
+          "doc_id": 748,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.061,
+          "pred대표어휘수": 18,
+          "true대표어휘수": 24,
+          "pred로_민_단어": [
+            {
+              "term": "motion",
+              "기여": 0.2694,
+              "tfidf": 0.2005,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 6.9
+            },
+            {
+              "term": "matching",
+              "기여": 0.2231,
+              "tfidf": 0.0761,
+              "pred클래스_포함율%": 11.4,
+              "true클래스_포함율%": 3.7
+            },
+            {
+              "term": "visual",
+              "기여": 0.2062,
+              "tfidf": 0.0678,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "estimation",
+              "기여": 0.1692,
+              "tfidf": 0.2498,
+              "pred클래스_포함율%": 11.1,
+              "true클래스_포함율%": 7.1
+            },
+            {
+              "term": "local",
+              "기여": 0.103,
+              "tfidf": 0.0663,
+              "pred클래스_포함율%": 16.6,
+              "true클래스_포함율%": 11.6
+            }
+          ],
+          "true로_민_단어": [
+            "ultrasound",
+            "lateral",
+            "tissue"
+          ],
+          "문서_앞160자": "DinoMUSE: A DINOv2-guided Framework for Unsupervised Lateral Motion Estimation in Ultrasound Elastography. Quasi-static ultrasound elastography (USE) is a non-i"
+        },
+        {
+          "doc_id": 755,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 7,
+          "어휘밖토큰율": 0.149,
+          "pred대표어휘수": 19,
+          "true대표어휘수": 9,
+          "pred로_민_단어": [
+            {
+              "term": "adversarial",
+              "기여": 0.1664,
+              "tfidf": 0.3698,
+              "pred클래스_포함율%": 2.5,
+              "true클래스_포함율%": 3.5
+            },
+            {
+              "term": "physical",
+              "기여": 0.1287,
+              "tfidf": 0.3362,
+              "pred클래스_포함율%": 4.3,
+              "true클래스_포함율%": 4.2
+            },
+            {
+              "term": "object",
+              "기여": 0.1091,
+              "tfidf": 0.0386,
+              "pred클래스_포함율%": 16.4,
+              "true클래스_포함율%": 3.3
+            },
+            {
+              "term": "visual",
+              "기여": 0.1064,
+              "tfidf": 0.035,
+              "pred클래스_포함율%": 22.8,
+              "true클래스_포함율%": 8.9
+            },
+            {
+              "term": "scene",
+              "기여": 0.1,
+              "tfidf": 0.0401,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 5.2
+            }
+          ],
+          "true로_민_단어": [
+            "adaptive",
+            "rate",
+            "spectral"
+          ],
+          "문서_앞160자": "AdvDyn: An Emissivity-based Physical Adversarial Patch for Dynamic Infrared Attack. With the widespread application of infrared object detection technologies in"
+        },
+        {
+          "doc_id": 777,
+          "true": "eess.IV",
+          "pred": "cs.SE",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.049,
+          "pred대표어휘수": 19,
+          "true대표어휘수": 10,
+          "pred로_민_단어": [
+            {
+              "term": "workflow",
+              "기여": 0.459,
+              "tfidf": 0.4213,
+              "pred클래스_포함율%": 8.5,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "agentic",
+              "기여": 0.1744,
+              "tfidf": 0.1909,
+              "pred클래스_포함율%": 10.9,
+              "true클래스_포함율%": 0.4
+            },
+            {
+              "term": "execution",
+              "기여": 0.1622,
+              "tfidf": 0.101,
+              "pred클래스_포함율%": 19.2,
+              "true클래스_포함율%": 0.8
+            },
+            {
+              "term": "agents",
+              "기여": 0.1305,
+              "tfidf": 0.0505,
+              "pred클래스_포함율%": 32.6,
+              "true클래스_포함율%": 0.2
+            },
+            {
+              "term": "agent",
+              "기여": 0.1258,
+              "tfidf": 0.0497,
+              "pred클래스_포함율%": 32.6,
+              "true클래스_포함율%": 0.6
+            }
+          ],
+          "true로_민_단어": [
+            "low",
+            "conditions",
+            "network"
+          ],
+          "문서_앞160자": "Low-Altitude Agentic Networks: From UAV Connectivity to Workflow-Driven Capability Orchestration. Low-altitude platforms are evolving from connected sensing nod"
+        },
+        {
+          "doc_id": 779,
+          "true": "eess.IV",
+          "pred": "stat.ML",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 4,
+          "어휘밖토큰율": 0.052,
+          "pred대표어휘수": 22,
+          "true대표어휘수": 6,
+          "pred로_민_단어": [
+            {
+              "term": "error",
+              "기여": 0.2109,
+              "tfidf": 0.1765,
+              "pred클래스_포함율%": 26.4,
+              "true클래스_포함율%": 10.8
+            },
+            {
+              "term": "probability",
+              "기여": 0.176,
+              "tfidf": 0.2372,
+              "pred클래스_포함율%": 12.4,
+              "true클래스_포함율%": 2.3
+            },
+            {
+              "term": "matching",
+              "기여": 0.1377,
+              "tfidf": 0.1266,
+              "pred클래스_포함율%": 10.0,
+              "true클래스_포함율%": 3.7
+            },
+            {
+              "term": "optimal",
+              "기여": 0.1183,
+              "tfidf": 0.071,
+              "pred클래스_포함율%": 19.4,
+              "true클래스_포함율%": 2.9
+            },
+            {
+              "term": "flows",
+              "기여": 0.1032,
+              "tfidf": 0.2066,
+              "pred클래스_포함율%": 2.0,
+              "true클래스_포함율%": 0.0
+            }
+          ],
+          "true로_민_단어": [
+            "image",
+            "0",
+            "regions"
+          ],
+          "문서_앞160자": "Calibrating Generative Flows through Regional Probability Matching. Generative models for scientific simulation must reproduce the frequencies of rare states as"
+        },
+        {
+          "doc_id": 790,
+          "true": "eess.IV",
+          "pred": "cs.CV",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 8,
+          "어휘밖토큰율": 0.049,
+          "pred대표어휘수": 11,
+          "true대표어휘수": 8,
+          "pred로_민_단어": [
+            {
+              "term": "frozen",
+              "기여": 0.1841,
+              "tfidf": 0.2394,
+              "pred클래스_포함율%": 5.7,
+              "true클래스_포함율%": 4.4
+            },
+            {
+              "term": "accuracy",
+              "기여": 0.1069,
+              "tfidf": 0.1553,
+              "pred클래스_포함율%": 24.0,
+              "true클래스_포함율%": 20.2
+            },
+            {
+              "term": "blur",
+              "기여": 0.0692,
+              "tfidf": 0.0488,
+              "pred클래스_포함율%": 2.5,
+              "true클래스_포함율%": 1.7
+            },
+            {
+              "term": "target",
+              "기여": 0.0647,
+              "tfidf": 0.0934,
+              "pred클래스_포함율%": 10.4,
+              "true클래스_포함율%": 11.2
+            },
+            {
+              "term": "trained",
+              "기여": 0.0605,
+              "tfidf": 0.1819,
+              "pred클래스_포함율%": 14.6,
+              "true클래스_포함율%": 18.3
+            }
+          ],
+          "true로_민_단어": [
+            "0",
+            "mri",
+            "probe"
+          ],
+          "문서_앞160자": "Frozen Site-Probe Accuracy Is Not a Standalone Harmonization Score: An Audit of Evaluation Practice for Multi-Site MRI. Image-level MRI harmonization is often e"
+        },
+        {
+          "doc_id": 823,
+          "true": "cs.OS",
+          "pred": "cs.SE",
+          "태그": [
+            "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)",
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.162,
+          "pred대표어휘수": 12,
+          "true대표어휘수": 3,
+          "pred로_민_단어": [
+            {
+              "term": "0",
+              "기여": 0.1593,
+              "tfidf": 0.1344,
+              "pred클래스_포함율%": 25.6,
+              "true클래스_포함율%": 10.8
+            },
+            {
+              "term": "wrong",
+              "기여": 0.0961,
+              "tfidf": 0.2574,
+              "pred클래스_포함율%": 4.2,
+              "true클래스_포함율%": 0.6
+            },
+            {
+              "term": "nine",
+              "기여": 0.0673,
+              "tfidf": 0.1589,
+              "pred클래스_포함율%": 7.0,
+              "true클래스_포함율%": 1.2
+            },
+            {
+              "term": "decision",
+              "기여": 0.0567,
+              "tfidf": 0.0697,
+              "pred클래스_포함율%": 8.0,
+              "true클래스_포함율%": 1.8
+            },
+            {
+              "term": "4",
+              "기여": 0.0486,
+              "tfidf": 0.1519,
+              "pred클래스_포함율%": 21.9,
+              "true클래스_포함율%": 18.0
+            }
+          ],
+          "true로_민_단어": [
+            "ssd",
+            "reads",
+            "fast"
+          ],
+          "문서_앞160자": "Predicting, Fast and Slow: SSD Already Knows Which Guess Is Wrong. Heimdall, a learned controller, calls slow on 52% of an SSD's reads when 30% are slow. Uncert"
+        },
+        {
+          "doc_id": 1012,
+          "true": "cs.OS",
+          "pred": "stat.ML",
+          "태그": [
+            "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)",
+            "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
+          ],
+          "max반복": 6,
+          "어휘밖토큰율": 0.2,
+          "pred대표어휘수": 13,
+          "true대표어휘수": 9,
+          "pred로_민_단어": [
+            {
+              "term": "selection",
+              "기여": 0.2867,
+              "tfidf": 0.215,
+              "pred클래스_포함율%": 12.0,
+              "true클래스_포함율%": 2.7
+            },
+            {
+              "term": "risk",
+              "기여": 0.1967,
+              "tfidf": 0.2515,
+              "pred클래스_포함율%": 11.7,
+              "true클래스_포함율%": 2.1
+            },
+            {
+              "term": "variance",
+              "기여": 0.1305,
+              "tfidf": 0.1346,
+              "pred클래스_포함율%": 9.7,
+              "true클래스_포함율%": 0.3
+            },
+            {
+              "term": "empirical",
+              "기여": 0.1194,
+              "tfidf": 0.1127,
+              "pred클래스_포함율%": 15.4,
+              "true클래스_포함율%": 1.5
+            },
+            {
+              "term": "mean",
+              "기여": 0.1075,
+              "tfidf": 0.0977,
+              "pred클래스_포함율%": 18.1,
+              "true클래스_포함율%": 3.6
+            }
+          ],
+          "true로_민_단어": [
+            "system",
+            "management",
+            "performance"
+          ],
+          "문서_앞160자": "Sharpe-Driven Stock Selection and Liquidiy-Constrained Portfolio Optimization: Evidence from the Chinese Equity Market. This paper develops and empirically eval"
+        }
+      ],
+      "사례전체": 78
+    },
+    "다의어_포함문서_정확도": {
+      "kernel": {
+        "테스트_포함문서": 86,
+        "포함문서_acc": 0.9186,
+        "미포함문서_acc": 0.867,
+        "LR_가중치_클래스별": {
+          "cs.CV": 0.4248,
+          "eess.IV": -1.6662,
+          "cs.OS": 0.8966,
+          "cs.SE": -1.5261,
+          "stat.ML": 1.8709
+        }
+      },
+      "feature": {
+        "테스트_포함문서": 103,
+        "포함문서_acc": 0.8738,
+        "미포함문서_acc": 0.8743,
+        "LR_가중치_클래스별": {
+          "cs.CV": -0.1118,
+          "eess.IV": -0.5509,
+          "cs.OS": -1.2889,
+          "cs.SE": 3.1962,
+          "stat.ML": -1.2446
+        }
+      }
+    },
+    "figure": {
+      "confusion": "figures/01_confusion_vision_lr.png",
+      "metrics": "figures/02_metrics_vision_lr.png"
+    }
+  },
+  "V4_교차언어": {
+    "문서수": {
+      "ko": 102,
+      "en": 96
+    },
+    "토크나이저": {
+      "공백+정규식(Plan B)": {
+        "어휘수": 28306,
+        "쌍": [
+          {
+            "한국어질의": "윤곽선 검출",
+            "영어질의": "edge detection",
+            "한국어정답": "윤곽선 검출",
+            "영어정답": "Edge detection",
+            "ko질의": {
+              "ko정답_순위": 2,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 10,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "캐니 윤곽선 검출",
+            "영어질의": "canny edge detector",
+            "한국어정답": "캐니 윤곽선 검출",
+            "영어정답": "Canny edge detector",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 4,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "영상 분할",
+            "영어질의": "image segmentation",
+            "한국어정답": "영상 분할",
+            "영어정답": "Image segmentation",
+            "ko질의": {
+              "ko정답_순위": 2,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": null,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "허프 변환",
+            "영어질의": "hough transform",
+            "한국어정답": "허프 변환",
+            "영어정답": "Hough transform",
+            "ko질의": {
+              "ko정답_순위": 4,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 3,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "히스토그램 평탄화",
+            "영어질의": "histogram equalization",
+            "한국어정답": "히스토그램 평탄화",
+            "영어정답": "Histogram equalization",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 9,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "광학 흐름",
+            "영어질의": "optical flow",
+            "한국어정답": "광학 흐름",
+            "영어정답": "Optical flow",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 2,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "수학적 형태학",
+            "영어질의": "mathematical morphology",
+            "한국어정답": "수학적 형태학",
+            "영어정답": "Mathematical morphology",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": 2,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "가우시안 블러",
+            "영어질의": "gaussian blur",
+            "한국어정답": "가우시안 블러",
+            "영어정답": "Gaussian blur",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 10,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "척도 불변 특징 변환",
+            "영어질의": "scale-invariant feature transform",
+            "한국어정답": "척도 불변 특징 변환",
+            "영어정답": "Scale-invariant feature transform",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 6,
+              "en정답_순위": 3,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "초해상도",
+            "영어질의": "super-resolution imaging",
+            "한국어정답": "초해상도",
+            "영어정답": "Super-resolution imaging",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 6,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "템플릿 매칭",
+            "영어질의": "template matching",
+            "한국어정답": "템플릿 매칭",
+            "영어정답": "Template matching",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 13,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "중간값 필터",
+            "영어질의": "median filter",
+            "한국어정답": "중간값 필터",
+            "영어정답": "Median filter",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 4,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          }
+        ],
+        "동의표기_질의→윤곽선 검출": [
+          {
+            "질의": "경계 검출",
+            "정답순위": 1,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "에지 검출",
+            "정답순위": 1,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "엣지 검출",
+            "정답순위": 1,
+            "어휘밖_질의토큰": [
+              "엣지"
+            ]
+          },
+          {
+            "질의": "가장자리 검출",
+            "정답순위": 2,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "윤곽선 검출",
+            "정답순위": 2,
+            "어휘밖_질의토큰": []
+          }
+        ],
+        "같은언어_top5": {
+          "ko→ko": {
+            "대상": 12,
+            "top5": 12,
+            "점수0": 0
+          },
+          "en→en": {
+            "대상": 12,
+            "top5": 12,
+            "점수0": 0
+          }
+        },
+        "교차언어_top5": {
+          "ko→en": {
+            "대상": 12,
+            "top5": 0,
+            "점수0": 12
+          },
+          "en→ko": {
+            "대상": 12,
+            "top5": 5,
+            "점수0": 1
+          }
+        }
+      },
+      "+ 어미 1글자 축약": {
+        "어휘수": 22842,
+        "쌍": [
+          {
+            "한국어질의": "윤곽선 검출",
+            "영어질의": "edge detection",
+            "한국어정답": "윤곽선 검출",
+            "영어정답": "Edge detection",
+            "ko질의": {
+              "ko정답_순위": 2,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 10,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "캐니 윤곽선 검출",
+            "영어질의": "canny edge detector",
+            "한국어정답": "캐니 윤곽선 검출",
+            "영어정답": "Canny edge detector",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 4,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "영상 분할",
+            "영어질의": "image segmentation",
+            "한국어정답": "영상 분할",
+            "영어정답": "Image segmentation",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": null,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "허프 변환",
+            "영어질의": "hough transform",
+            "한국어정답": "허프 변환",
+            "영어정답": "Hough transform",
+            "ko질의": {
+              "ko정답_순위": 6,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 3,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "히스토그램 평탄화",
+            "영어질의": "histogram equalization",
+            "한국어정답": "히스토그램 평탄화",
+            "영어정답": "Histogram equalization",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 8,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "광학 흐름",
+            "영어질의": "optical flow",
+            "한국어정답": "광학 흐름",
+            "영어정답": "Optical flow",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 2,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "수학적 형태학",
+            "영어질의": "mathematical morphology",
+            "한국어정답": "수학적 형태학",
+            "영어정답": "Mathematical morphology",
+            "ko질의": {
+              "ko정답_순위": 12,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": 2,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "가우시안 블러",
+            "영어질의": "gaussian blur",
+            "한국어정답": "가우시안 블러",
+            "영어정답": "Gaussian blur",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 11,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "척도 불변 특징 변환",
+            "영어질의": "scale-invariant feature transform",
+            "한국어정답": "척도 불변 특징 변환",
+            "영어정답": "Scale-invariant feature transform",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 6,
+              "en정답_순위": 3,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "초해상도",
+            "영어질의": "super-resolution imaging",
+            "한국어정답": "초해상도",
+            "영어정답": "Super-resolution imaging",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 6,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "템플릿 매칭",
+            "영어질의": "template matching",
+            "한국어정답": "템플릿 매칭",
+            "영어정답": "Template matching",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 13,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          },
+          {
+            "한국어질의": "중간값 필터",
+            "영어질의": "median filter",
+            "한국어정답": "중간값 필터",
+            "영어정답": "Median filter",
+            "ko질의": {
+              "ko정답_순위": 1,
+              "en정답_순위": null,
+              "어휘밖_질의토큰": []
+            },
+            "en질의": {
+              "ko정답_순위": 4,
+              "en정답_순위": 1,
+              "어휘밖_질의토큰": []
+            }
+          }
+        ],
+        "동의표기_질의→윤곽선 검출": [
+          {
+            "질의": "경계 검출",
+            "정답순위": 1,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "에지 검출",
+            "정답순위": 2,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "엣지 검출",
+            "정답순위": 1,
+            "어휘밖_질의토큰": [
+              "엣지"
+            ]
+          },
+          {
+            "질의": "가장자리 검출",
+            "정답순위": 2,
+            "어휘밖_질의토큰": []
+          },
+          {
+            "질의": "윤곽선 검출",
+            "정답순위": 2,
+            "어휘밖_질의토큰": []
+          }
+        ],
+        "같은언어_top5": {
+          "ko→ko": {
+            "대상": 12,
+            "top5": 10,
+            "점수0": 0
+          },
+          "en→en": {
+            "대상": 12,
+            "top5": 12,
+            "점수0": 0
+          }
+        },
+        "교차언어_top5": {
+          "ko→en": {
+            "대상": 12,
+            "top5": 0,
+            "점수0": 12
+          },
+          "en→ko": {
+            "대상": 12,
+            "top5": 5,
+            "점수0": 1
+          }
+        }
+      }
+    },
+    "한국어문서_라틴토큰_포함율": 0.9804,
+    "한국어_동의표기": [
+      {
+        "표현": {
+          "경계 검출": 0,
+          "에지 검출": 2,
+          "엣지 검출": 0,
+          "윤곽선 검출": 10
+        },
+        "합집합": 12,
+        "한_표현만_쓴_문서_비율": 1.0
+      },
+      {
+        "표현": {
+          "영상 분할": 10,
+          "이미지 분할": 2
+        },
+        "합집합": 10,
+        "한_표현만_쓴_문서_비율": 0.8
+      },
+      {
+        "표현": {
+          "잡음 제거": 3,
+          "노이즈 제거": 5,
+          "잡음제거": 2
+        },
+        "합집합": 9,
+        "한_표현만_쓴_문서_비율": 0.8889
+      }
+    ]
+  },
+  "그림": [
+    "figures/07_vision_synonym.png",
+    "figures/08_vision_polysemy.png",
+    "figures/01_confusion_vision_lr.png",
+    "figures/02_metrics_vision_lr.png"
+  ],
+  "소요초": 27.1
+}

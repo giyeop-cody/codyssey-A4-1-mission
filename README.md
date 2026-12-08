@@ -33,8 +33,8 @@ python scripts/run_all.py                # reports/*.json 9종 · figures/*.png 
 python scripts/record_gates.py           # reports/gates.json — 게이트 판정은 여기서 계산된다(사람이 선언하지 않음)
 python scripts/check_requirements.py     # 원문 조항 자가채점 [원문] 47 · [자체] 12 (미달 시 exit 1)
 python scripts/cross_check_readme.py     # 리포트 숫자 전수 대조 + 안(A) 예시 출력 대조(지난 런이면 붉다)
-python -m pytest -q                      # 기본: 커밋된 산출물을 그대로 검증한다 (25 passed)
-MISSION_STRICT=1 python -m pytest -q     # 제출 직전: skip 도 실패로 본다 (동일하게 25 passed · skip 0)
+python -m pytest -q                      # 기본: 커밋된 산출물을 그대로 검증한다 (32 passed)
+MISSION_STRICT=1 python -m pytest -q     # 제출 직전: skip 도 실패로 본다 (동일하게 32 passed · skip 0)
 ```
 
 `run_all.py` 를 **다시 돌리면** `소요초`·ms·배율이 바뀐다. 그러면 `cross_check_readme.py` 가 붉어지는 것이 정상이다 — 리포트는 '그 런의 스냅샷'이라는 뜻이므로 README 를 새 런에 맞춰 고치면 된다(손으로 숫자를 맞추지 말고, 표를 다시 쓰자).
@@ -90,12 +90,12 @@ s.search("graphics card memory bandwidth for rendering")
 
 ## 상태 (2026-12-08 재확인)
 
-- 게이트 **3/3 PASS**(`reports/gates.json`: G1 수치동치 · G2 Ablation 의미 · G3 오류 해석) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 25 passed(skip 0, STRICT 모드 포함 동일)
+- 게이트 **3/3 PASS**(`reports/gates.json`: G1 수치동치 · G2 Ablation 의미 · G3 오류 해석) · 자가채점 [원문] 47/47 · [자체] 12/12 · `pytest` 32 passed(skip 0, STRICT 모드 포함 동일)
 - `scripts/cross_check_readme.py` 가 README·`reports/analysis.md` 의 숫자를 `reports/*.json` 으로 전수 재구성하고, 코드블록이라 대조 밖인 안(A) '예시 출력'까지 `search.json` 의 질의·상위 목록과 대조한다. 지난 런 숫자가 남아 있으면 붉다
 - 학습맵 태스크는 모두 ☑ — 태스크 보드는 허브 `docs/03-task-board.md`, `docs/learning-map.md` 는 그 발췌본(허브에서 프로그램으로 재발췌, 손으로 갱신하지 않는다)
 - **원격 동기화까지 끝났다.** 도중에 `.git` 이 통째로 유실되는 사고가 있었지만 내용은 사라지지 않았고, 유실분을 원격의 마지막 커밋 위에 이어 붙여 **역사가 다시 연속**이다(`git log` 로 확인).
   허브 `tools/sync.sh --dry-run`(스터디로그 대상)은 `[A4-1] 변경 없음 · 완전 미러` 로 나온다.
-- 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 산출물 `reports/` 11종(JSON 10 + `analysis.md` 1) · `figures/` 8장
+- 구현: `src/` 8모듈(corpus·preprocess·tfidf·search·classify·ablation·index·korean) + `main.py` · 추가 실험 `src/vision.py`·`src/vision_lexicon.py`·`scripts/fetch_vision.py` · 산출물 `reports/` 11종(JSON 10 + `analysis.md` 1) · `figures/` 8장
 - **공식 완료는 미확인**: 여기 적힌 '통과'는 이 레포의 코드와 자체 검사 결과이고, Codyssey 공식 평가·외부 동료평가 결과는 이 레포가 접근할 수 없다.
 
 ---
@@ -228,6 +228,48 @@ s.search("graphics card memory bandwidth for rendering")
 
 **남은 절차** — ① 실데이터 'AI Hub 한국어 뉴스'(회원가입 필요) 로 §② 표 재현, ② 형태소 트랙이 있는 환경에서 `src/korean.py` 재실행(자동 활성화), ③ 외부 동료평가·Codyssey 공식 평가 확인 → `PROGRESS.md` 갱신.
 
+## 추가 실험 — 비전 문헌 코퍼스에서 BoW 의 한계 다시 재기
+
+> 본 결과(§①~③, 20 Newsgroups)는 바꾸지 않았다. 같은 구현을 비전·영상처리 문헌에 다시 써서, 20 Newsgroups 에서는 잘 드러나지 않던
+> **동의어(같은 뜻, 다른 단어)**와 **다의어(같은 단어, 다른 뜻)**를 정량으로 쟀다.
+> 가정·반증 조건·자료 출처·라이선스·측정 규칙은 기준 문서 [`docs/vision-extension.md`](docs/vision-extension.md)에 있다. 숫자는 `reports/vision.json`(`python src/vision.py`)에서 나온다.
+
+**자료와 저작권.** arXiv 초록 3,097건(메타데이터 CC0 1.0 · *Thank you to arXiv for use of its open access interoperability.*)과
+위키백과 ko 102건 · en 96건(CC BY-SA 4.0)을 썼다. **본문은 레포에 넣지 않았다**(`data/` 캐시만). 레포에는 ID·URL·revid·라이선스 목록(`reports/vision-sources.json`)만 있다.
+교재·서적·논문 PDF 는 저작권 때문에 수집하지 않았고, 개념 용어를 확인하는 데만 참고했다(서지 정보는 기준 문서 §2).
+
+**V1 동의어** — 같은 개념(edge·denoise·segmentation·matching·superres·calibration)을 다른 표현으로 물었을 때:
+
+| 방법 | R-precision | 교차 재현율@R (질의 표현이 없는 같은 개념 논문) | P@10 |
+|---|---:|---:|---:|
+| TF-IDF | 0.483 | 0.3042 | 0.9731 |
+| TF-IDF + PRF (Rocchio) | 0.6183 | **0.4835** | 0.9731 |
+| LSA k=200 | 0.5175 | 0.3555 | 0.9538 |
+
+- `canny`·`sobel`·`speckle` 처럼 한 단어로 된 표현은 TF-IDF 의 교차 재현율이 **0.0** 이다. 질의 단어가 없는 문서의 코사인은 수학적으로 0 이다.
+- 같은 개념의 다른 표현끼리 상위 20건이 거의 겹치지 않는다(Jaccard 0.0365).
+- 사전 없이 1차 결과의 동반 단어를 질의에 더하는 PRF 가 가장 많이 되돌렸다. `canny` 0.0 → 0.6235, `speckle` 0.0 → 0.6897. 상위 10건 정밀도는 그대로다.
+
+![V1 동의어](figures/07_vision_synonym.png)
+
+**V2 다의어** — `kernel` 한 열에 OS 커널 162 · 합성곱 필터 136 · 커널 방법 103 문서가 섞여 뜻 순도가 **0.3857** 이다. idf 도 하나다.
+bigram 열은 뜻을 갈라낸다(`blur_kernel`·`os_kernel` 1.0, `reproducing_kernel` 0.96, 가중 평균 0.7538). 맨 단어 질의 `kernel` 은 top-20 중 stat.ML 이 14건이다.
+다만 `linux kernel scheduler` 처럼 **질의에 문맥 단어가 있으면 bigram 의 이득이 거의 없었다**(뜻 정밀도 0.8 = 0.8). `convolution kernel size` 가 0.55 에 그친 원인은 오히려 `size`(stat.ML 의 sample size)였다.
+분류에서는 다의어가 손해가 아니었다. `kernel` 포함 문서의 정확도 0.9186 > 미포함 0.867. **다의어는 짧은 질의의 문제다.**
+
+![V2 다의어](figures/08_vision_polysemy.png)
+
+**V3 분류**(5개 arXiv 분류, LR 8:2 · random_state 고정) — accuracy 0.8742 · macro F1 0.8855.
+혼선은 eess.IV → cs.CV 34, cs.CV → eess.IV 23 으로 영상 두 분류 사이에 몰렸다. 교차 등재가 흔한 **라벨 경계**다.
+다른 원인도 있다. MRI 복원 논문이 `agent`·`repair` 때문에 cs.SE 로 갔다(doc 638, 유행 어휘가 분야를 건넘). 주식 논문이 cs.OS 라벨을 달고 있었다(doc 1012, 라벨 오류).
+
+**V4 한국어·교차언어**(위키백과) — 한국어 질의는 영어 문서에 **0/12**(전부 점수 0) 닿았다. 영어 질의는 한국어 문서에 **5/12** top-5 로 닿았다.
+한국어 문서의 98.04% 가 "윤곽선 검출(edge detection)"처럼 원어를 병기하기 때문이다. 다리는 한 방향뿐이다.
+`경계 검출` 은 '윤곽선 검출' 문서를 1위로 찾았지만, 동의어 처리 덕이 아니다. 공통 낱말 `검출` 덕이다(부분 공유).
+
+**가정별 판정**: H1 동의어 실패 채택 · H2 PRF 채택 / LSA 부분 채택 · H3 열 단위 채택 / 검색 단위 보류 · H4 라벨 경계 채택 · H5 교차언어 단절 채택(비대칭).
+반증된 것은 두 가지다. 한국어 동의 표기는 공유 낱말로 넘어갔고, 어미 1글자 축약은 전문 용어를 과잉 통합했다(`수학적 형태학` 1위 → 12위). 상세는 기준 문서 §5~6.
+
 ## 갭 표 (명세 요구 vs 현재)
 
 | 요구 | 현재 | 부족분 | 계획 |
@@ -276,4 +318,4 @@ s.search("graphics card memory bandwidth for rendering")
 
 ## 2026-10-11 원문 재검증
 
-[독립 재검증 기록](docs/independent-reverification.md). 그 시점에 남아 있던 차이는 이후 재검증([15-current-platform-verification](docs/15-current-platform-verification.md))에서 차단 오류 없음으로 정리했고, 2026-12-08 제출 전 점검에서 `pytest` 25 passed · 자가채점 [원문] 47/47 · `cross_check_readme` PASS 를 다시 확인했다.
+[독립 재검증 기록](docs/independent-reverification.md). 그 시점에 남아 있던 차이는 이후 재검증([15-current-platform-verification](docs/15-current-platform-verification.md))에서 차단 오류 없음으로 정리했고, 2026-12-08 제출 전 점검에서 `pytest` 32 passed · 자가채점 [원문] 47/47 · `cross_check_readme` PASS 를 다시 확인했다.
