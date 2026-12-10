@@ -226,7 +226,7 @@ def classify_experiment(texts, y, model, X, tok_docs, Xbi) -> dict:
     r = train_eval(X, y, model="lr", label_names=CATS)
     rb = train_eval(Xbi, y, model="lr", label_names=CATS)
     err = analyze_errors(terms=model.terms, X=X, y=y, texts=texts, tok_docs=tok_docs, est=r["_est"],
-                         tr=r["_tr"], te=r["_te"], pred=r["_pred"], label_names=CATS, max_cases=40)
+                         tr=r["_tr"], te=r["_te"], pred=r["_pred"], label_names=CATS, max_cases=100)
     fig = plot(np.array(r["혼동행렬"]), r["클래스별"], CATS, r["accuracy"], "vision_lr")
     te, pred = r["_te"], r["_pred"]
     est = r["_est"]
@@ -403,7 +403,12 @@ def main() -> dict:
     rep["V1_동의어"] = synonym_experiment(texts, y, uni, X)
     rep["V1_판정감사"] = judged_audit(texts, y, docs, uni, X)
     rep["V2_다의어"] = polysemy_experiment(texts, y, tok_uni, tok_bi, uni, X, bi, Xb)
-    rep["V3_분류"] = classify_experiment(texts, y, uni, X, tok_uni, Xb)
+    # V3 분류만은 어휘·idf 를 학습 분할로만 맞춘다(검색 V1·V2 는 전체 컬렉션 색인이 맞다)
+    from classify import fit_on_train
+    uni_c = TfidfModel(cfg=PreprocConfig(), **CAPS)
+    Xc = fit_on_train(uni_c, texts, y)
+    Xbc = fit_on_train(TfidfModel(cfg=PreprocConfig(ngram=2), **CAPS), texts, y)
+    rep["V3_분류"] = classify_experiment(texts, y, uni_c, Xc, tok_uni, Xbc)
     wiki = DATA / "vision_wiki.json"
     rep["V4_교차언어"] = crosslingual_experiment(wiki) if wiki.exists() else {"상태": "data/vision_wiki.json 없음"}
     rep["그림"] = [plot_synonym(rep["V1_동의어"]), plot_polysemy(rep["V2_다의어"]),

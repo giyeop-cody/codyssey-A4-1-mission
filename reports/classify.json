@@ -23,7 +23,8 @@
     "min_df": 3,
     "max_df": 0.85,
     "max_features": 2000,
-    "tf_mode": "raw"
+    "tf_mode": "raw",
+    "fit_범위": "학습 분할만(어휘·idf) — 테스트 문서는 transform 만"
   },
   "차원": [
     3618,
@@ -32,49 +33,49 @@
   "비교": [
     {
       "model": "lr",
-      "accuracy": 0.9116,
-      "macro_f1": 0.9118,
+      "accuracy": 0.9088,
+      "macro_f1": 0.9091,
       "n_train": 2894,
       "n_test": 724,
       "상위_혼선3": [
         {
           "from": "talk.politics.guns",
-          "to": "sci.space",
-          "count": 11
-        },
-        {
-          "from": "comp.graphics",
           "to": "sci.space",
           "count": 10
         },
         {
           "from": "sci.space",
-          "to": "talk.politics.guns",
-          "count": 8
+          "to": "comp.graphics",
+          "count": 10
+        },
+        {
+          "from": "comp.graphics",
+          "to": "sci.space",
+          "count": 10
         }
       ]
     },
     {
       "model": "linearsvc",
-      "accuracy": 0.9006,
-      "macro_f1": 0.9007,
+      "accuracy": 0.8992,
+      "macro_f1": 0.8992,
       "n_train": 2894,
       "n_test": 724,
       "상위_혼선3": [
         {
-          "from": "sci.space",
-          "to": "comp.graphics",
-          "count": 12
-        },
-        {
           "from": "comp.graphics",
           "to": "sci.space",
-          "count": 12
+          "count": 13
+        },
+        {
+          "from": "sci.space",
+          "to": "comp.graphics",
+          "count": 11
         },
         {
           "from": "talk.politics.guns",
           "to": "sci.space",
-          "count": 8
+          "count": 9
         }
       ]
     }
@@ -83,55 +84,55 @@
     {
       "클래스": 0,
       "support": 184,
-      "precision": 0.9282,
+      "precision": 0.918,
       "recall": 0.913,
-      "f1": 0.9205,
-      "FP": 13,
+      "f1": 0.9155,
+      "FP": 15,
       "FN": 16
     },
     {
       "클래스": 1,
       "support": 181,
-      "precision": 0.9497,
-      "recall": 0.9392,
-      "f1": 0.9444,
+      "precision": 0.9494,
+      "recall": 0.9337,
+      "f1": 0.9415,
       "FP": 9,
-      "FN": 11
+      "FN": 12
     },
     {
       "클래스": 2,
       "support": 186,
-      "precision": 0.8737,
-      "recall": 0.8925,
-      "f1": 0.883,
+      "precision": 0.8723,
+      "recall": 0.8817,
+      "f1": 0.877,
       "FP": 24,
-      "FN": 20
+      "FN": 22
     },
     {
       "클래스": 3,
       "support": 173,
-      "precision": 0.8966,
-      "recall": 0.9017,
-      "f1": 0.8991,
+      "precision": 0.8971,
+      "recall": 0.9075,
+      "f1": 0.9023,
       "FP": 18,
-      "FN": 17
+      "FN": 16
     }
   ],
   "상위_혼선3_LR": [
     {
       "from": "talk.politics.guns",
       "to": "sci.space",
-      "count": 11
+      "count": 10
+    },
+    {
+      "from": "sci.space",
+      "to": "comp.graphics",
+      "count": 10
     },
     {
       "from": "comp.graphics",
       "to": "sci.space",
       "count": 10
-    },
-    {
-      "from": "sci.space",
-      "to": "talk.politics.guns",
-      "count": 8
     }
   ],
   "혼동행렬_합": 724,
@@ -144,58 +145,58 @@
     ],
     [
       2,
-      170,
-      3,
+      169,
+      4,
       6
     ],
     [
-      8,
+      10,
       4,
-      166,
+      164,
       8
     ],
     [
       3,
       3,
-      11,
-      156
+      10,
+      157
     ]
   ],
   "혼동행렬_LinearSVC": [
     [
-      165,
-      3,
-      12,
-      4
+      164,
+      4,
+      13,
+      3
     ],
     [
       2,
-      172,
-      3,
+      173,
+      2,
       4
     ],
     [
-      12,
+      11,
       7,
       160,
-      7
+      8
     ],
     [
       6,
       4,
-      8,
-      155
+      9,
+      154
     ]
   ],
   "오분류": {
-    "오분류건수": 64,
+    "오분류건수": 66,
     "테스트건수": 724,
     "요구_≥5건": true,
     "유형집계": {
-      "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 29,
+      "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)": 30,
+      "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 19,
       "드문 어휘 편중(어휘 밖 토큰 ≥50%)": 18,
-      "라벨 경계(두 클래스 대표 어휘를 각 2개 이상 포함)": 18,
-      "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 17,
+      "단일 유어 주도(몇 개 단어가 결정을 뒤집음)": 18,
       "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)": 10,
       "긴 문서(길이 상위 10% · BoW 는 길이를 모른다)": 2
     },
@@ -214,36 +215,36 @@
         "pred로_민_단어": [
           {
             "term": "et",
-            "기여": 0.1705,
-            "tfidf": 0.4467,
+            "기여": 0.1891,
+            "tfidf": 0.4482,
             "pred클래스_포함율%": 1.9,
             "true클래스_포함율%": 0.4
           },
           {
-            "term": "class",
-            "기여": 0.1445,
-            "tfidf": 0.4227,
-            "pred클래스_포함율%": 2.1,
-            "true클래스_포함율%": 0.4
-          },
-          {
             "term": "done",
-            "기여": 0.1439,
-            "tfidf": 0.3151,
+            "기여": 0.1478,
+            "tfidf": 0.3116,
             "pred클래스_포함율%": 7.5,
             "true클래스_포함율%": 5.4
           },
           {
+            "term": "class",
+            "기여": 0.1402,
+            "tfidf": 0.4228,
+            "pred클래스_포함율%": 2.1,
+            "true클래스_포함율%": 0.4
+          },
+          {
             "term": "thing",
-            "기여": 0.1163,
-            "tfidf": 0.2952,
+            "기여": 0.119,
+            "tfidf": 0.2979,
             "pred클래스_포함율%": 7.8,
             "true클래스_포함율%": 6.0
           },
           {
             "term": "one",
-            "기여": 0.0739,
-            "tfidf": 0.1905,
+            "기여": 0.0732,
+            "tfidf": 0.1906,
             "pred클래스_포함율%": 28.3,
             "true클래스_포함율%": 24.2
           }
@@ -267,44 +268,44 @@
         "pred로_민_단어": [
           {
             "term": "line",
-            "기여": 0.2868,
-            "tfidf": 0.2382,
+            "기여": 0.2938,
+            "tfidf": 0.2406,
             "pred클래스_포함율%": 9.1,
             "true클래스_포함율%": 3.8
           },
           {
             "term": "systems",
-            "기여": 0.1784,
-            "tfidf": 0.2684,
+            "기여": 0.1695,
+            "tfidf": 0.266,
             "pred클래스_포함율%": 6.9,
             "true클래스_포함율%": 7.1
           },
           {
             "term": "wouldn",
-            "기여": 0.1006,
-            "tfidf": 0.2624,
+            "기여": 0.0975,
+            "tfidf": 0.2632,
             "pred클래스_포함율%": 1.0,
             "true클래스_포함율%": 2.4
           },
           {
             "term": "turn",
-            "기여": 0.0623,
-            "tfidf": 0.3062,
+            "기여": 0.0634,
+            "tfidf": 0.3085,
             "pred클래스_포함율%": 2.4,
             "true클래스_포함율%": 1.6
           },
           {
             "term": "course",
-            "기여": 0.0542,
-            "tfidf": 0.2292,
+            "기여": 0.0447,
+            "tfidf": 0.2286,
             "pred클래스_포함율%": 4.5,
             "true클래스_포함율%": 7.5
           }
         ],
         "true로_민_단어": [
           "phase",
-          "notice",
-          "oh"
+          "oh",
+          "t"
         ],
         "문서_앞160자": "Of course, they then turn up the REverb, the Gain, add in the analog delay line and the Fuzz box. I'd think they wouldn't notice the distortion. Oh I forgot the"
       },
@@ -316,35 +317,35 @@
           "유어 공유(주제 어휘가 두 클래스에 동시에 흔함)"
         ],
         "max반복": 2,
-        "어휘밖토큰율": 0.4,
+        "어휘밖토큰율": 0.333,
         "pred대표어휘수": 1,
         "true대표어휘수": 0,
         "pred로_민_단어": [
           {
             "term": "test",
-            "기여": 0.3956,
-            "tfidf": 0.3583,
+            "기여": 0.3067,
+            "tfidf": 0.2517,
             "pred클래스_포함율%": 4.7,
             "true클래스_포함율%": 3.0
           },
           {
             "term": "one",
-            "기여": 0.1807,
-            "tfidf": 0.1771,
+            "기여": 0.1373,
+            "tfidf": 0.1241,
             "pred클래스_포함율%": 28.3,
             "true클래스_포함율%": 20.8
           },
           {
             "term": "anyway",
-            "기여": 0.0465,
-            "tfidf": 0.3358,
+            "기여": 0.0375,
+            "tfidf": 0.2327,
             "pred클래스_포함율%": 2.6,
             "true클래스_포함율%": 3.4
           }
         ],
         "true로_민_단어": [
+          "24bit",
           "told",
-          "try",
           "check"
         ],
         "문서_앞160자": "Try ImageMagick. I cannot test it but one told me it does 24bit. Anyway, are you SURE your Xserver supports 24bit TrueColor visuals ? Check with xdpyinfo !"
@@ -363,36 +364,36 @@
         "pred로_민_단어": [
           {
             "term": "list",
-            "기여": 0.3422,
-            "tfidf": 0.3509,
+            "기여": 0.3443,
+            "tfidf": 0.3491,
             "pred클래스_포함율%": 4.8,
             "true클래스_포함율%": 4.8
           },
           {
             "term": "post",
-            "기여": 0.2172,
-            "tfidf": 0.3169,
+            "기여": 0.1965,
+            "tfidf": 0.3168,
             "pred클래스_포함율%": 6.5,
             "true클래스_포함율%": 8.4
           },
           {
-            "term": "could",
-            "기여": 0.1612,
-            "tfidf": 0.2302,
-            "pred클래스_포함율%": 16.2,
-            "true클래스_포함율%": 16.3
-          },
-          {
             "term": "someone",
-            "기여": 0.1563,
-            "tfidf": 0.2988,
+            "기여": 0.1626,
+            "tfidf": 0.3007,
             "pred클래스_포함율%": 5.3,
             "true클래스_포함율%": 6.9
           },
           {
+            "term": "could",
+            "기여": 0.1563,
+            "tfidf": 0.2287,
+            "pred클래스_포함율%": 16.2,
+            "true클래스_포함율%": 16.3
+          },
+          {
             "term": "three",
-            "기여": 0.1313,
-            "tfidf": 0.3275,
+            "기여": 0.1297,
+            "tfidf": 0.3269,
             "pred클래스_포함율%": 6.9,
             "true클래스_포함율%": 5.0
           }
@@ -419,29 +420,29 @@
         "pred로_민_단어": [
           {
             "term": "even",
-            "기여": 0.4753,
-            "tfidf": 0.4279,
+            "기여": 0.4822,
+            "tfidf": 0.4266,
             "pred클래스_포함율%": 14.6,
             "true클래스_포함율%": 8.3
           },
           {
             "term": "built",
-            "기여": 0.3827,
+            "기여": 0.3792,
             "tfidf": 0.6879,
             "pred클래스_포함율%": 4.6,
             "true클래스_포함율%": 3.1
           },
           {
             "term": "don",
-            "기여": 0.1112,
-            "tfidf": 0.3577,
+            "기여": 0.1163,
+            "tfidf": 0.357,
             "pred클래스_포함율%": 21.3,
             "true클래스_포함율%": 16.6
           },
           {
             "term": "t",
-            "기여": 0.0705,
-            "tfidf": 0.2661,
+            "기여": 0.0765,
+            "tfidf": 0.2662,
             "pred클래스_포함율%": 39.7,
             "true클래스_포함율%": 31.4
           }
@@ -465,36 +466,36 @@
         "pred로_민_단어": [
           {
             "term": "gets",
-            "기여": 0.133,
-            "tfidf": 0.2443,
+            "기여": 0.1303,
+            "tfidf": 0.2439,
             "pred클래스_포함율%": 3.9,
             "true클래스_포함율%": 2.5
           },
           {
             "term": "mark",
-            "기여": 0.114,
-            "tfidf": 0.2637,
+            "기여": 0.1205,
+            "tfidf": 0.2691,
             "pred클래스_포함율%": 1.9,
             "true클래스_포함율%": 1.4
           },
           {
             "term": "fair",
-            "기여": 0.1099,
-            "tfidf": 0.283,
+            "기여": 0.1086,
+            "tfidf": 0.2822,
             "pred클래스_포함율%": 1.5,
             "true클래스_포함율%": 1.7
           },
           {
             "term": "parts",
-            "기여": 0.072,
-            "tfidf": 0.284,
+            "기여": 0.0716,
+            "tfidf": 0.2798,
             "pred클래스_포함율%": 2.7,
             "true클래스_포함율%": 2.0
           },
           {
             "term": "imagine",
-            "기여": 0.0578,
-            "tfidf": 0.2713,
+            "기여": 0.0603,
+            "tfidf": 0.2682,
             "pred클래스_포함율%": 2.3,
             "true클래스_포함율%": 1.6
           }
@@ -520,36 +521,36 @@
         "pred로_민_단어": [
           {
             "term": "people",
-            "기여": 0.9757,
-            "tfidf": 0.2846,
+            "기여": 1.0017,
+            "tfidf": 0.2861,
             "pred클래스_포함율%": 29.9,
             "true클래스_포함율%": 6.7
           },
           {
             "term": "t",
-            "기여": 0.2322,
-            "tfidf": 0.185,
+            "기여": 0.2254,
+            "tfidf": 0.1831,
             "pred클래스_포함율%": 54.5,
             "true클래스_포함율%": 31.4
           },
           {
             "term": "would",
-            "기여": 0.2189,
-            "tfidf": 0.213,
+            "기여": 0.2176,
+            "tfidf": 0.2112,
             "pred클래스_포함율%": 37.9,
             "true클래스_포함율%": 28.3
           },
           {
             "term": "post",
-            "기여": 0.203,
-            "tfidf": 0.3747,
+            "기여": 0.1841,
+            "tfidf": 0.3694,
             "pred클래스_포함율%": 6.2,
             "true클래스_포함율%": 8.4
           },
           {
             "term": "time",
-            "기여": 0.0109,
-            "tfidf": 0.2728,
+            "기여": 0.0025,
+            "tfidf": 0.2686,
             "pred클래스_포함율%": 20.1,
             "true클래스_포함율%": 13.2
           }
@@ -562,6 +563,61 @@
         "문서_앞160자": "Nah... I figure most people would be so busy reading that they wouldn't have *time* to post. :-) :-) :-) spl"
       },
       {
+        "doc_id": 241,
+        "true": "sci.space",
+        "pred": "comp.graphics",
+        "태그": [
+          "단일 유어 주도(몇 개 단어가 결정을 뒤집음)"
+        ],
+        "max반복": 1,
+        "어휘밖토큰율": 0.412,
+        "pred대표어휘수": 1,
+        "true대표어휘수": 1,
+        "pred로_민_단어": [
+          {
+            "term": "images",
+            "기여": 0.4114,
+            "tfidf": 0.2944,
+            "pred클래스_포함율%": 11.0,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "interest",
+            "기여": 0.2722,
+            "tfidf": 0.325,
+            "pred클래스_포함율%": 3.8,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "paper",
+            "기여": 0.2456,
+            "tfidf": 0.3201,
+            "pred클래스_포함율%": 3.4,
+            "true클래스_포함율%": 3.1
+          },
+          {
+            "term": "reference",
+            "기여": 0.1764,
+            "tfidf": 0.3521,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 2.1
+          },
+          {
+            "term": "imaging",
+            "기여": 0.1446,
+            "tfidf": 0.3754,
+            "pred클래스_포함율%": 2.6,
+            "true클래스_포함율%": 1.1
+          }
+        ],
+        "true로_민_단어": [
+          "lunar",
+          "could",
+          "ago"
+        ],
+        "문서_앞160자": "Speaking of which, a paper was out a few years ago about a weather sat imaging a lunar eclipse -- are those images uploaded anywhere? I could dig out the refere"
+      },
+      {
         "doc_id": 331,
         "true": "comp.graphics",
         "pred": "sci.space",
@@ -571,42 +627,42 @@
           "단어 반복(max ≥4회 · BoW 는 어순·역할을 모름)"
         ],
         "max반복": 7,
-        "어휘밖토큰율": 0.314,
+        "어휘밖토큰율": 0.331,
         "pred대표어휘수": 5,
         "true대표어휘수": 7,
         "pred로_민_단어": [
           {
             "term": "times",
             "기여": 0.2698,
-            "tfidf": 0.1944,
+            "tfidf": 0.1974,
             "pred클래스_포함율%": 6.2,
             "true클래스_포함율%": 2.7
           },
           {
             "term": "thought",
-            "기여": 0.179,
-            "tfidf": 0.1238,
+            "기여": 0.1893,
+            "tfidf": 0.1291,
             "pred클래스_포함율%": 5.8,
             "true클래스_포함율%": 2.6
           },
           {
             "term": "earth",
-            "기여": 0.1552,
-            "tfidf": 0.0648,
+            "기여": 0.1653,
+            "tfidf": 0.067,
             "pred클래스_포함율%": 14.5,
             "true클래스_포함율%": 1.8
           },
           {
             "term": "answer",
-            "기여": 0.1519,
-            "tfidf": 0.3598,
+            "기여": 0.1588,
+            "tfidf": 0.3707,
             "pred클래스_포함율%": 3.8,
             "true클래스_포함율%": 3.0
           },
           {
             "term": "life",
-            "기여": 0.127,
-            "tfidf": 0.1358,
+            "기여": 0.1285,
+            "tfidf": 0.141,
             "pred클래스_포함율%": 5.0,
             "true클래스_포함율%": 2.0
           }
@@ -632,22 +688,22 @@
         "pred로_민_단어": [
           {
             "term": "find",
-            "기여": 0.4611,
-            "tfidf": 0.3742,
+            "기여": 0.4549,
+            "tfidf": 0.3739,
             "pred클래스_포함율%": 13.6,
             "true클래스_포함율%": 8.2
           },
           {
             "term": "may",
-            "기여": 0.1426,
-            "tfidf": 0.3424,
+            "기여": 0.1366,
+            "tfidf": 0.339,
             "pred클래스_포함율%": 10.6,
             "true클래스_포함율%": 11.4
           },
           {
             "term": "check",
-            "기여": 0.03,
-            "tfidf": 0.5019,
+            "기여": 0.028,
+            "tfidf": 0.4983,
             "pred클래스_포함율%": 4.8,
             "true클래스_포함율%": 3.0
           }
@@ -668,48 +724,48 @@
         "max반복": 3,
         "어휘밖토큰율": 0.439,
         "pred대표어휘수": 2,
-        "true대표어휘수": 2,
+        "true대표어휘수": 3,
         "pred로_민_단어": [
           {
             "term": "pressure",
-            "기여": 0.2246,
-            "tfidf": 0.1979,
+            "기여": 0.2237,
+            "tfidf": 0.1986,
             "pred클래스_포함율%": 2.7,
             "true클래스_포함율%": 0.7
           },
           {
             "term": "long",
-            "기여": 0.214,
-            "tfidf": 0.1258,
+            "기여": 0.2172,
+            "tfidf": 0.124,
             "pred클래스_포함율%": 14.5,
             "true클래스_포함율%": 7.9
           },
           {
             "term": "small",
-            "기여": 0.1289,
-            "tfidf": 0.1465,
+            "기여": 0.1315,
+            "tfidf": 0.1481,
             "pred클래스_포함율%": 7.1,
             "true클래스_포함율%": 3.5
           },
           {
             "term": "though",
-            "기여": 0.1248,
-            "tfidf": 0.1397,
+            "기여": 0.1269,
+            "tfidf": 0.1394,
             "pred클래스_포함율%": 5.6,
             "true클래스_포함율%": 5.5
           },
           {
             "term": "volume",
-            "기여": 0.1227,
-            "tfidf": 0.1923,
+            "기여": 0.1214,
+            "tfidf": 0.1917,
             "pred클래스_포함율%": 2.6,
             "true클래스_포함율%": 0.4
           }
         ],
         "true로_민_단어": [
+          "cops",
           "country",
-          "not",
-          "today"
+          "not"
         ],
         "문서_앞160자": "If alcohol were again banned today, it would be MUCH more difficult to manage a large-scale smuggling operation. The cops now rank just a narrow notch below the"
       },
@@ -721,42 +777,42 @@
           "단일 유어 주도(몇 개 단어가 결정을 뒤집음)"
         ],
         "max반복": 1,
-        "어휘밖토큰율": 0.267,
+        "어휘밖토큰율": 0.333,
         "pred대표어휘수": 2,
         "true대표어휘수": 1,
         "pred로_민_단어": [
           {
             "term": "bit",
-            "기여": 0.3716,
-            "tfidf": 0.2623,
+            "기여": 0.4133,
+            "tfidf": 0.2864,
             "pred클래스_포함율%": 12.8,
             "true클래스_포함율%": 5.0
           },
           {
             "term": "post",
-            "기여": 0.2655,
-            "tfidf": 0.2623,
+            "기여": 0.3001,
+            "tfidf": 0.2827,
             "pred클래스_포함율%": 8.4,
             "true클래스_포함율%": 4.4
           },
           {
             "term": "etc",
-            "기여": 0.2514,
-            "tfidf": 0.2581,
+            "기여": 0.2665,
+            "tfidf": 0.2768,
             "pred클래스_포함율%": 11.3,
             "true클래스_포함율%": 6.6
           },
           {
             "term": "standards",
-            "기여": 0.1664,
-            "tfidf": 0.3773,
+            "기여": 0.1788,
+            "tfidf": 0.4046,
             "pred클래스_포함율%": 2.4,
             "true클래스_포함율%": 1.3
           },
           {
             "term": "top",
-            "기여": 0.0362,
-            "tfidf": 0.318,
+            "기여": 0.0373,
+            "tfidf": 0.3513,
             "pred클래스_포함율%": 3.7,
             "true클래스_포함율%": 1.6
           }
@@ -767,55 +823,9 @@
           "april"
         ],
         "문서_앞160자": "Was that post for real? I thought it was a late April Fool joke. Some of it seemed a bit over the top even by McElwaine/Abian/etc standards :-)"
-      },
-      {
-        "doc_id": 585,
-        "true": "sci.space",
-        "pred": "talk.politics.guns",
-        "태그": [
-          "드문 어휘 편중(어휘 밖 토큰 ≥50%)"
-        ],
-        "max반복": 2,
-        "어휘밖토큰율": 0.615,
-        "pred대표어휘수": 0,
-        "true대표어휘수": 0,
-        "pred로_민_단어": [
-          {
-            "term": "auto",
-            "기여": 0.2814,
-            "tfidf": 0.4758,
-            "pred클래스_포함율%": 2.9,
-            "true클래스_포함율%": 0.3
-          },
-          {
-            "term": "made",
-            "기여": 0.2252,
-            "tfidf": 0.3076,
-            "pred클래스_포함율%": 12.3,
-            "true클래스_포함율%": 7.4
-          },
-          {
-            "term": "total",
-            "기여": 0.0523,
-            "tfidf": 0.4002,
-            "pred클래스_포함율%": 2.5,
-            "true클래스_포함율%": 2.8
-          },
-          {
-            "term": "many",
-            "기여": 0.0443,
-            "tfidf": 0.278,
-            "pred클래스_포함율%": 13.2,
-            "true클래스_포함율%": 10.1
-          }
-        ],
-        "true로_민_단어": [
-          "different"
-        ],
-        "문서_앞160자": "Or have different classes of competetors.. and made the total purse $6billion or $7billion (depending on how many different classes there are, as in auto racing"
       }
     ],
-    "사례전체": 64
+    "사례전체": 66
   },
   "figure_LR": {
     "confusion": "figures/01_confusion_lr.png",

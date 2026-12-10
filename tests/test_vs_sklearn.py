@@ -98,3 +98,24 @@ def test_tokenizer_rules(docs):
     assert "not" in tokenize("it is not clear", cfg), "not 은 내용어로 유지한다(설계 근거)"
     big = tokenize("the ball bat", PreprocConfig(ngram=2))
     assert "ball_bat" in big
+
+
+def test_tfidf_fit_on_train_only():
+    """분류의 TF-IDF 는 학습 분할로만 맞춘다(정정 기록 17): 테스트 문서에만 있는 단어는 어휘에 없어야 하고,
+    idf 는 학습 문서만으로 계산한 값과 같아야 한다. 커밋된 classify.json 도 그 범위를 밝힌다."""
+    import json
+    import corpus
+    from classify import fit_on_train, split_indices
+    c = corpus.load("synthetic", n_per_cat=40, mix=0.35)
+    tr, te = split_indices(c.labels)
+    texts = list(c.texts)
+    for i in te[:3]:
+        texts[i] += " zzleakonly"
+    m = TfidfModel()
+    X = fit_on_train(m, texts, c.labels)
+    assert "zzleakonly" not in m.index
+    ref = TfidfModel().fit([texts[i] for i in tr])
+    assert m.terms == ref.terms and np.array_equal(m.idf, ref.idf)
+    assert X.shape == (len(texts), len(m.terms))
+    rep = json.loads((ROOT / "reports" / "classify.json").read_text(encoding="utf-8"))
+    assert rep["설정"]["fit_범위"].startswith("학습 분할만")

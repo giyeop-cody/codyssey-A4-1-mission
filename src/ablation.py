@@ -10,8 +10,9 @@ import numpy as np
 from _common import FIG, SEED, ensure_dirs, write_json
 from preprocess import PreprocConfig, EN_STOP
 from tfidf import TfidfModel
+from classify import fit_on_train, split_indices
 
-BASE = {"min_df": 3, "max_df": 0.85, "max_features": 2000}
+BASE = {"min_df": 3, "max_df": 0.85, "max_features": 2000}   # 어휘·idf 는 학습 분할로만 맞춘다(classify.fit_on_train)
 
 VARIANTS: list[tuple[str, dict, str]] = [
     ("불용어+구두점 제거(기본)", dict(), "선정 기준: 기능어는 df 가 높아 차원만 늘리고 주제 정보를 안 싣는다"),
@@ -26,7 +27,6 @@ VARIANTS: list[tuple[str, dict, str]] = [
 def _train_eval(X: np.ndarray, y: np.ndarray) -> tuple[float, float, np.ndarray]:
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
-    from classify import split_indices
     tr, te = split_indices(y)
     est = LogisticRegression(max_iter=5000, random_state=SEED).fit(X[tr], y[tr])
     pred = est.predict(X[te])
@@ -39,10 +39,12 @@ def table(corpus_obj, *, title: str) -> dict:
     for name, kw, why in VARIANTS:
         cfg = PreprocConfig(**kw)
         m = TfidfModel(cfg=cfg, **BASE)
-        X = m.fit_transform(corpus_obj.texts)
+        X = fit_on_train(m, corpus_obj.texts, corpus_obj.labels)
         acc, f1, cm = _train_eval(X, corpus_obj.labels)
-        # max_features 로 자르기 **전** 어휘 수 — '불용어 제거가 차원을 줄인다'는 주장의 실제 근거 열
-        pre = len(TfidfModel(cfg=cfg, min_df=BASE["min_df"], max_df=BASE["max_df"]).fit(corpus_obj.texts).terms)
+        # max_features 로 자르기 **전** 어휘 수 — '불용어 제거가 차원을 줄인다'는 주장의 실제 근거 열(학습 분할 기준)
+        tr, _ = split_indices(corpus_obj.labels)
+        pre = len(TfidfModel(cfg=cfg, min_df=BASE["min_df"], max_df=BASE["max_df"])
+                  .fit([corpus_obj.texts[i] for i in tr]).terms)
         rows.append({"변형": name, "전처리": cfg.label(), "차원": int(X.shape[1]), "어휘수_캡이전": pre,
                      "accuracy": round(acc, 4), "macro_f1": round(f1, 4),
                      "오분류": int((cm.sum() - np.trace(cm))), "근거": why})
@@ -61,7 +63,7 @@ def cap_control(corpus_obj) -> dict:
         for name, kw in (("unigram", dict()), ("bigram", dict(ngram=2))):
             cfg = PreprocConfig(**kw)
             m = TfidfModel(cfg=cfg, min_df=BASE["min_df"], max_df=BASE["max_df"], max_features=cap)
-            X = m.fit_transform(corpus_obj.texts)
+            X = fit_on_train(m, corpus_obj.texts, corpus_obj.labels)
             acc, f1, cm = _train_eval(X, corpus_obj.labels)
             rows.append({"max_features": cap, "특성": name, "차원": int(X.shape[1]),
                          "accuracy": round(acc, 4), "macro_f1": round(f1, 4), "오분류": int(cm.sum() - np.trace(cm))})
@@ -77,7 +79,6 @@ def main() -> dict:
     from _common import setup_fonts
     setup_fonts()
     import corpus as corpus_mod
-    from classify import split_indices  # noqa: F401  (동일 분할 규칙 재사용)
 
     ensure_dirs()
     real = corpus_mod.load("auto")

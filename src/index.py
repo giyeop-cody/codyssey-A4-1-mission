@@ -12,7 +12,7 @@ import numpy as np
 
 from _common import FIG, SEED, TOPK, ensure_dirs, write_json
 from preprocess import PreprocConfig
-from tfidf import TfidfModel, l2_normalize
+from tfidf import TfidfModel, count_matrix, l2_normalize, tokenize_docs
 
 BASE = {"min_df": 3, "max_df": 0.85, "max_features": 2000}
 QUERIES = ["the team won the championship in overtime",
@@ -73,23 +73,28 @@ class BM25:
         return s
 
 
-def tf_variant_table(X_raw: np.ndarray, idf: np.ndarray, y: np.ndarray, *, mode: str) -> dict:
+def _tf(X_raw: np.ndarray, mode: str) -> np.ndarray:
+    if mode == "raw":
+        return X_raw
+    if mode == "log":
+        return np.where(X_raw > 0, 1.0 + np.log(np.maximum(X_raw, 1e-12)), 0.0)
+    if mode == "double":
+        m = X_raw.max(axis=1, keepdims=True)
+        return np.where(m > 0, 0.5 + 0.5 * X_raw / np.where(m == 0, 1.0, m), 0.0)
+    raise ValueError(mode)
+
+
+def tf_variant_table(X_raw: np.ndarray, idf: np.ndarray, y: np.ndarray, *, mode: str,
+                     cls_raw: np.ndarray | None = None, cls_idf: np.ndarray | None = None) -> dict:
+    """검색용 행렬은 전체 문서로 맞춘 (X_raw, idf), 분류는 학습 분할로만 맞춘 (cls_raw, cls_idf) 를 쓴다."""
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import accuracy_score, f1_score
     from classify import split_indices
-    if mode == "raw":
-        tf = X_raw
-    elif mode == "log":
-        tf = np.where(X_raw > 0, 1.0 + np.log(np.maximum(X_raw, 1e-12)), 0.0)
-    elif mode == "double":
-        m = X_raw.max(axis=1, keepdims=True)
-        tf = np.where(m > 0, 0.5 + 0.5 * X_raw / np.where(m == 0, 1.0, m), 0.0)
-    else:
-        raise ValueError(mode)
-    X = l2_normalize(tf * idf)
+    X = l2_normalize(_tf(X_raw, mode) * idf)
+    Xc = X if cls_raw is None else l2_normalize(_tf(cls_raw, mode) * cls_idf)
     tr, te = split_indices(y)
-    est = LogisticRegression(max_iter=5000, random_state=SEED).fit(X[tr], y[tr])
-    pred = est.predict(X[te])
+    est = LogisticRegression(max_iter=5000, random_state=SEED).fit(Xc[tr], y[tr])
+    pred = est.predict(Xc[te])
     return {"변형": mode, "accuracy": round(float(accuracy_score(y[te], pred)), 4),
             "macro_f1": round(float(f1_score(y[te], pred, average="macro")), 4), "_X": X}
 
@@ -120,9 +125,13 @@ def main(corpus_name: str = "auto") -> dict:
     tok_docs = [m.tokenize(t) for t in c.texts]
 
     # 보너스 1 ── TF 변형: 검색 순위 + 분류 성능에 주는 영향
+    from classify import split_indices
+    tr, _ = split_indices(c.labels)
+    m_tr = TfidfModel(**BASE).fit([c.texts[i] for i in tr])     # 분류 열은 학습 분할로만 어휘·idf 를 맞춘다
+    raw_tr = count_matrix(tokenize_docs(c.texts, m_tr.cfg), m_tr.index)
     variants, rankings = {}, {}
     for mode in ("raw", "log", "double"):
-        row = tf_variant_table(raw, m.idf, c.labels, mode=mode)
+        row = tf_variant_table(raw, m.idf, c.labels, mode=mode, cls_raw=raw_tr, cls_idf=m_tr.idf)
         Xv = row.pop("_X")
         rankings[mode] = [np.argsort(-(Xv @ l2_normalize(m.transform([q])[0].reshape(1, -1))[0]), kind="stable")[:TOPK]
                           for q in QUERIES]

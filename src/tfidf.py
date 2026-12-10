@@ -37,8 +37,8 @@ def vocab_terms(token_docs: list[list[str]], *, min_df: int | float = 1,
     sklearn 은 `max_features` 가 있으면 정렬→절단, 없으면 절단→정렬 한다(text.py fit_transform).
     df 필터는 순서와 무관하고 **빈도 상위 k 의 동률 처리**만 순서에 민감하므로, 여기서는 사전순 배열에서
     상한을 적용한다. 카운트·df·tf 는 dict 로 세고 밀 행렬은 최종 어휘에 대해서만 만든다 — 무제약
-    12,905열 밀 행렬은 3,618×12,905 float64 ≈ 374MB라 개발 샌드박스에서 메모리 초과가 나왔고(2GB
-    환경에서는 적합; 규모 문제), 코퍼스 규모가 커지면 sparse 구조가 필요한 이유다.
+    어휘의 밀 행렬은 수백 MB 다(학습 분할 기준 11,246열을 전체 3,618건에 만들면 float64 ≈ 325MB). 개발 샌드박스에서는
+    메모리 초과가 났고 2GB 환경에서는 적합했다(규모 문제). 코퍼스 규모가 커지면 sparse 구조가 필요한 이유다.
     """
     n_docs = len(token_docs)
     df: Counter = Counter()

@@ -24,6 +24,17 @@ def split_indices(y: np.ndarray, test_size: float = TEST_SIZE, seed: int = SEED)
     return np.sort(tr), np.sort(te)
 
 
+def fit_on_train(model: TfidfModel, texts: list[str], y: np.ndarray) -> np.ndarray:
+    """누수 방지: 어휘·df·idf 는 **학습 분할로만** 맞추고, 전체 문서는 그 어휘·idf 로 변환한다.
+
+    분할은 라벨(y)과 SEED 로만 정해지므로 `train_eval` 이 다시 나눠도 같은 tr/te 가 나온다.
+    전체로 fit 하면 라벨은 안 쓰더라도 테스트 문서의 단어 분포가 어휘 선택과 idf 에 들어간다(정정 기록 17).
+    """
+    tr, _ = split_indices(y)
+    model.fit([texts[i] for i in tr])
+    return model.transform(texts)
+
+
 def make_model(name: str = MODEL_DEFAULT):
     if name == "lr":
         from sklearn.linear_model import LogisticRegression
@@ -168,10 +179,10 @@ def main(corpus_name: str = "auto", save: bool = True, **caps) -> dict:
     import corpus as corpus_mod
     c = corpus_mod.load(corpus_name)
     m = TfidfModel(**{"min_df": 3, "max_df": 0.85, "max_features": 2000, **caps})
-    X = m.fit_transform(c.texts)
+    X = fit_on_train(m, c.texts, c.labels)
     tok_docs = [m.tokenize(t) for t in c.texts]
     runs, out = {}, {"코퍼스": c.name, "코퍼스_정보": c.stats(), "코퍼스_출처": c.meta.get("출처", ""),
-                    "설정": m.describe(), "차원": list(X.shape), "비교": []}
+                    "설정": {**m.describe(), "fit_범위": "학습 분할만(어휘·idf) — 테스트 문서는 transform 만"}, "차원": list(X.shape), "비교": []}
     for name in ("lr", "linearsvc"):
         r = train_eval(X, y=c.labels, model=name, label_names=c.label_names)
         runs[name] = r
