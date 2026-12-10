@@ -8,7 +8,7 @@
 실험 V2 다의어 — 'kernel'·'feature' 한 열이 분류별로 다른 뜻을 한데 섞는 정도(뜻 순도)와,
     bigram 열(convolution_kernel, linux_kernel …)이 뜻을 얼마나 갈라내는지. 질의 뜻 정밀도(top-20).
 실험 V3 분류 — 5개 arXiv 분류(cs.CV·eess.IV·cs.OS·cs.SE·stat.ML), LR 8:2 · random_state 고정, 오분류 원인 태깅.
-V1 감사 — 정답(개념 사전)이 맞는지, 따로 판정한 관련성(src/vision_judgments.py, 모델 판정)과 대조한다.
+V1 감사 — 정답(개념 사전)이 맞는지, 따로 판정한 관련성(src/vision_judgments.py, Claude 1차 판정·작성자 검수)과 대조한다.
 실험 V4 한국어·교차언어 — 위키백과 ko/en 문서로 '경계 검출' ↔ 'edge detection' 이 만나는지(별도 함수).
 """
 from __future__ import annotations

@@ -95,10 +95,10 @@ def test_CLI_분류는_커밋된_리포트를_덮어쓰지_않는다(tmp_path, m
     assert all(p.read_bytes() == b for p, b in before.items())
 
 
-def test_판정감사는_모델판정임을_밝히고_풀을_빠짐없이_판정했다():
-    """V1 정답(개념 사전)의 감사: 풀의 모든 문서에 판정이 있어야 하고, 판정자가 사람이 아님을 리포트가 밝힌다."""
+def test_판정감사는_판정자를_밝히고_풀을_빠짐없이_판정했다():
+    """V1 정답(개념 사전)의 감사: 풀의 모든 문서에 판정이 있어야 하고, 리포트가 판정자를 밝힌다."""
     import json
     a = json.loads((ROOT / "reports" / "vision.json").read_text(encoding="utf-8"))["V1_판정감사"]
     assert a["판정없는_풀문서"] == []
-    assert "사람 검수 아님" in a["판정"]["판정자"]
+    assert "작성자 검수" in a["판정"]["판정자"]
     assert 0 < a["사전정답_정밀도"] <= 1 and a["사전정답_수"] == sum(int(r["사전정답중_판정1"].split("/")[1]) for r in a["질의별"])
