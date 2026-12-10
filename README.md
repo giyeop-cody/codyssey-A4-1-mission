@@ -15,7 +15,7 @@ AI/SW 심화 · 자연어 처리(NLP) 미션 A4-1 제출물. 토큰화, TF-IDF, 
 ---
 
 ## 목차
-1. [실행 방법](#1-실행-방법)
+1. [실행 방법](#1-실행-방법) — [빠른 실행 (복붙)](#빠른-실행-복붙) · [처음부터 전체 재현 (복붙)](#처음부터-전체-재현-복붙)
 2. [레포 구조](#2-레포-구조)
 3. [파이프라인](#3-파이프라인)
 4. [가정 → 검증 → 기법 → 구현 위치](#4-가정--검증--기법--구현-위치)
@@ -32,28 +32,49 @@ AI/SW 심화 · 자연어 처리(NLP) 미션 A4-1 제출물. 토큰화, TF-IDF, 
 
 Python 3.13 에서 확인했다. 의존성은 numpy · scikit-learn · matplotlib · pytest 뿐이다. TF-IDF 와 코사인은 NumPy 로 직접 계산하고, scikit-learn 은 비교 기준(oracle)과 분류 모델에만 쓴다.
 
-**모든 실행은 레포 안의 가상환경 `.venv` 에서 한다.** 아래 명령은 `.venv/bin/python` 을 직접 부른다(활성화하지 않아도 된다). `.venv/` 와 `data/` 는 `.gitignore` 에 있어 커밋되지 않는다.
+**모든 실행은 레포 안의 가상환경 `.venv` 에서 한다.** 아래 명령은 `./.venv/bin/pip`·`./.venv/bin/python` 처럼 **경로로 직접** 부른다(활성화하지 않아도 되고, 시스템 Python 과 섞이지 않는다). `.venv/` 와 `data/` 는 `.gitignore` 에 있어 커밋되지 않는다.
+
+### 빠른 실행 (복붙)
+
+레포 루트에서 블록째 붙여 넣는다. 가상환경 생성 → 설치 → 데이터 받기(처음 한 번, 네트워크 필요) → 검색 1회 → 커밋된 산출물 검증 순서다.
 
 ```bash
 python3 -m venv .venv
+./.venv/bin/pip install -r requirements.txt
+./.venv/bin/python scripts/fetch_data.py
+./.venv/bin/python main.py --query "rocket launch to the international space station" --topk 5
+MISSION_STRICT=1 ./.venv/bin/python -m pytest -q
 ```
+
+정상이면 검색 1위가 `doc_id=1137 label=sci.space`(아래 예시 출력과 같다)이고, 마지막 줄이 `35 passed` 다. `fetch_data.py` 는 `reports/fetch_data.json` 의 캐시 경로를 내 컴퓨터 경로로 바꿔 쓰므로 `git status` 에 그 파일이 보이는 것은 정상이다.
+
+### 처음부터 전체 재현 (복붙)
+
+본 실험의 모든 숫자를 내 컴퓨터에서 다시 만든다(약 1분). 추가 실험(6절)은 수집에 10분쯤 걸려 아래 '실험 재현'에 따로 둔다. 결과 파일을 덮어쓰므로 **마지막에 차이를 보고 커밋된 스냅샷으로 되돌린다.**
 
 ```bash
-.venv/bin/python -m pip install -r requirements.txt
+./.venv/bin/python scripts/run_all.py                 # reports/*.json · figures/*.png · analysis.md 다시 생성 (게이트 계산 포함)
+git --no-pager diff --stat -- reports figures         # 무엇이 바뀌었나
+git --no-pager diff -- reports/classify.json reports/search.json  # 분류·검색 결과 차이(같은 버전이면 비어 있다)
+git checkout -- reports figures                       # 커밋된 스냅샷으로 되돌리기
+./.venv/bin/python scripts/check_requirements.py      # [원문] 47/47 · [자체] 12/12
+./.venv/bin/python scripts/cross_check_readme.py      # README 숫자 ↔ reports 전수 대조 → PASS
 ```
 
-Windows 는 `python -m venv .venv` 로 만들고, 이 문서의 `.venv/bin/python` 을 `.venv\Scripts\python` 으로 바꿔 쓴다. 활성화(`source .venv/bin/activate`)한 뒤 `python ...` 으로 실행해도 같다.
+같은 환경에서 재실행하면 `metrics.json`·`bonus.json`·`analysis.md`·`fetch_data.json` 과 보너스 시간 그림(`04_bonus_index_bm25.png`)만 바뀐다(소요초·ms·배율·캐시 경로). 분류·검색·동치·Ablation 결과는 그대로다. 라이브러리 버전이 다르면 `verify.json` 의 1e-16 수준 오차와 버전 표기도 달라질 수 있다. 되돌리기 **전에** `check_requirements.py` 나 `pytest` 를 돌리면 README 숫자 대조 1건이 실패하는데, 시간 숫자가 바뀌었다는 뜻이라 정상이다(아래 '실험 재현' 참고).
+
+Windows 는 `python -m venv .venv` 로 만들고, 이 문서의 `./.venv/bin/python`·`./.venv/bin/pip` 을 `.venv\Scripts\python`·`.venv\Scripts\pip` 으로 바꿔 쓴다. 활성화(`source .venv/bin/activate`)한 뒤 `python ...` 으로 실행해도 같다.
 
 데이터(20 Newsgroups · NSMC)는 레포에 넣지 않았다. 처음 한 번 받아 `data/` 에 캐시한다. 없으면 `run_all.py` 가 자동으로 받고, 네트워크가 없으면 합성 코퍼스로 대체한 뒤 그 사실을 `reports/metrics.json` 에 남긴다.
 
 ```bash
-.venv/bin/python scripts/fetch_data.py
+./.venv/bin/python scripts/fetch_data.py
 ```
 
 ### 안(A) CLI — `python main.py --query "..." --topk 5`
 
 ```bash
-.venv/bin/python main.py --query "rocket launch to the international space station" --topk 5
+./.venv/bin/python main.py --query "rocket launch to the international space station" --topk 5
 ```
 
 예시 출력(2026-12-08, 이 환경의 실제 stdout):
@@ -97,37 +118,37 @@ s.search("graphics card memory bandwidth for rendering")
 ### 실험 재현
 
 ```bash
-.venv/bin/python scripts/run_all.py              # 본 실험 전체: reports/*.json 9종 · figures 8장 · analysis.md (실측 72.1s)
+./.venv/bin/python scripts/run_all.py              # 본 실험 전체: reports/*.json 9종 · figures 8장 · analysis.md (실측 72.1s)
 ```
 
 ```bash
-.venv/bin/python scripts/record_gates.py         # reports/gates.json — 게이트 G1·G2·G3 판정을 계산한다(사람이 선언하지 않음)
+./.venv/bin/python scripts/record_gates.py         # reports/gates.json — 게이트 G1·G2·G3 판정을 계산한다(사람이 선언하지 않음)
 ```
 
 ```bash
-.venv/bin/python scripts/check_requirements.py   # 원문 조항 자가채점 [원문] 47 · [자체] 12 (미달 시 exit 1)
+./.venv/bin/python scripts/check_requirements.py   # 원문 조항 자가채점 [원문] 47 · [자체] 12 (미달 시 exit 1)
 ```
 
 ```bash
-.venv/bin/python scripts/cross_check_readme.py   # README 숫자 전수 대조 + 안(A) 예시 출력 대조
+./.venv/bin/python scripts/cross_check_readme.py   # README 숫자 전수 대조 + 안(A) 예시 출력 대조
 ```
 
 ```bash
-.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (35 passed)
+./.venv/bin/python -m pytest -q                    # 커밋된 산출물 검증 (35 passed)
 ```
 
 ```bash
-MISSION_STRICT=1 .venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (35 passed · skip 0)
+MISSION_STRICT=1 ./.venv/bin/python -m pytest -q   # 제출 직전: skip 도 실패로 본다 (35 passed · skip 0)
 ```
 
 추가 실험(6절)은 네트워크로 arXiv·위키백과를 받는다(약 10분, 위키백과가 요청 속도를 제한한다).
 
 ```bash
-.venv/bin/python scripts/fetch_vision.py
+./.venv/bin/python scripts/fetch_vision.py
 ```
 
 ```bash
-.venv/bin/python src/vision.py                   # reports/vision.json · figures 07·08·vision_lr (약 30초)
+./.venv/bin/python src/vision.py                   # reports/vision.json · figures 07·08·vision_lr (약 30초)
 ```
 
 `run_all.py` 를 **다시 돌리면** 소요초·ms·배율이 바뀐다. 그러면 `cross_check_readme.py` 가 실패하는 것이 정상이다. 리포트는 '그 런의 스냅샷'이므로 README 를 새 런에 맞춰 다시 쓴다(숫자만 손으로 맞추지 않는다).
