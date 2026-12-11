@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="TF-IDF 문서 검색·분류 미션의 인터랙티브 발표 자료. 학습 흐름과 실제 결과를 단계별로 확인합니다.">
+  <title>단어에서 검색까지 — A4-1 인터랙티브 발표</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --bg-soft: #0b1728;
+      --panel: rgba(17, 32, 53, .86);
+      --panel-strong: #11223a;
+      --line: rgba(174, 198, 232, .16);
+      --text: #f4f7ff;
+      --muted: #a7b6d1;
+      --subtle: #7587a6;
+      --cyan: #6de4d2;
+      --blue: #82aaff;
+      --violet: #b5a0ff;
+      --lime: #c5f18a;
+      --amber: #ffc777;
+      --rose: #ff8fa5;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .24);
+      --radius: 24px;
+      font-family: Inter, Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 4%, rgba(53, 114, 163, .18), transparent 34rem),
+        radial-gradient(ellipse at 92% 88%, rgba(103, 82, 177, .15), transparent 34rem),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: #b7fff1; }
+    :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+
+    .deck { display: flex; flex-direction: column; height: 100svh; min-height: 560px; }
+    .topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 62px;
+      padding: 0 clamp(18px, 4vw, 62px);
+      border-bottom: 1px solid rgba(177, 203, 241, .1);
+      background: rgba(7, 17, 31, .76);
+      backdrop-filter: blur(18px);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+    .brand-mark {
+      display: grid; width: 30px; height: 30px; place-items: center;
+      border: 1px solid rgba(109, 228, 210, .48); border-radius: 10px;
+      color: var(--cyan); font-size: 12px; font-weight: 850; letter-spacing: -.06em;
+      background: rgba(109, 228, 210, .1);
+    }
+    .brand-text { font-size: 12px; font-weight: 760; letter-spacing: .12em; text-transform: uppercase; }
+    .topbar-right { display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 12px; }
+    .live-indicator { display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px rgba(197, 241, 138, .8); }
+    .top-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
+    .top-progress > span { display: block; width: 14.285%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet)); transition: width .45s ease; }
+
+    main { flex: 1; min-height: 0; }
+    .slide {
+      height: 100%;
+      min-height: 0;
+      overflow: auto;
+      padding: clamp(22px, 4.2vh, 48px) clamp(18px, 5vw, 78px) clamp(26px, 4vh, 44px);
+      scrollbar-color: rgba(130, 170, 255, .35) transparent;
+      scrollbar-width: thin;
+    }
+    .slide-inner { width: min(1240px, 100%); margin: 0 auto; }
+    .slide:not([hidden]) .slide-inner { animation: arrive .48s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes arrive { from { opacity: .3; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 760px; margin-bottom: 18px; font-size: clamp(42px, 6.6vw, 86px); line-height: 1.02; letter-spacing: -.065em; }
+    h2 { margin-bottom: 12px; font-size: clamp(30px, 4vw, 52px); line-height: 1.08; letter-spacing: -.055em; }
+    h3 { margin-bottom: 9px; font-size: 18px; letter-spacing: -.025em; }
+    .lead { max-width: 720px; margin-bottom: 0; color: var(--muted); font-size: clamp(16px, 1.75vw, 20px); line-height: 1.7; }
+    .muted { color: var(--muted); }
+    .small { color: var(--subtle); font-size: 12px; line-height: 1.55; }
+    .gradient-text { color: transparent; background: linear-gradient(110deg, #a5fff0, #8bb8ff 54%, #c5adff); background-clip: text; -webkit-background-clip: text; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 27px; }
+    .section-heading .lead { max-width: 480px; font-size: 15px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(17, 34, 58, .6); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); }
+
+    /* Opening */
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(330px, .95fr); align-items: center; gap: clamp(30px, 6vw, 92px); min-height: 100%; }
+    .hero-copy { padding: 20px 0; }
+    .hero-copy h1 { max-width: 680px; }
+    .hero-copy .lead { max-width: 590px; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .primary-link, .quiet-link, .nav-button, .step-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 13px;
+      color: var(--text); background: rgba(17, 34, 58, .7); text-decoration: none; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+    }
+    .primary-link { border-color: rgba(109, 228, 210, .56); color: #06131e; background: var(--cyan); font-weight: 850; }
+    .primary-link:hover { color: #06131e; background: #9affea; transform: translateY(-2px); }
+    .quiet-link:hover, .nav-button:hover, .step-button:hover { border-color: rgba(130, 170, 255, .6); background: rgba(29, 50, 82, .9); transform: translateY(-1px); }
+    .metric-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .metric-chip { min-width: 133px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(15, 30, 50, .65); }
+    .metric-value { display: block; margin-bottom: 4px; color: var(--text); font-size: 22px; font-weight: 850; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .metric-label { display: block; color: var(--subtle); font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-art {
+      position: relative; min-height: 420px; overflow: hidden; border: 1px solid rgba(174, 198, 232, .16);
+      border-radius: 34px; background:
+        radial-gradient(circle at 50% 50%, rgba(102, 142, 255, .2), transparent 39%),
+        linear-gradient(145deg, rgba(15, 31, 53, .96), rgba(12, 20, 39, .86)); box-shadow: var(--shadow);
+    }
+    .hero-art::before, .hero-art::after { content: ""; position: absolute; border: 1px solid rgba(130, 170, 255, .16); border-radius: 50%; }
+    .hero-art::before { width: 310px; height: 310px; top: 55px; left: calc(50% - 155px); }
+    .hero-art::after { width: 220px; height: 220px; top: 100px; left: calc(50% - 110px); border-color: rgba(109, 228, 210, .2); }
+    .orbit-core { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; width: 128px; height: 128px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(109, 228, 210, .48); border-radius: 38px; color: var(--cyan); background: rgba(11, 30, 46, .92); box-shadow: 0 0 54px rgba(109, 228, 210, .12); text-align: center; }
+    .orbit-core strong { display: block; font-size: 24px; letter-spacing: -.06em; }
+    .orbit-core span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .word-node { position: absolute; z-index: 2; padding: 10px 13px; border: 1px solid rgba(174, 198, 232, .21); border-radius: 12px; background: rgba(17, 34, 58, .92); color: var(--text); font: 650 12px ui-monospace, SFMono-Regular, Menlo, monospace; box-shadow: 0 12px 28px rgba(0,0,0,.2); animation: float 4.8s ease-in-out infinite; }
+    .word-node.one { top: 76px; left: 12%; color: var(--cyan); animation-delay: -.6s; }
+    .word-node.two { top: 118px; right: 10%; color: var(--blue); animation-delay: -2.1s; }
+    .word-node.three { bottom: 112px; left: 10%; color: var(--amber); animation-delay: -1.4s; }
+    .word-node.four { right: 12%; bottom: 84px; color: var(--violet); animation-delay: -3.1s; }
+    .word-node.five { top: 48%; right: 7%; animation-delay: -2.7s; }
+    .spark { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px currentColor; animation: blink 2.5s ease-in-out infinite; }
+    .spark.s1 { top: 24%; left: 50%; color: var(--cyan); }
+    .spark.s2 { top: 72%; left: 26%; color: var(--blue); animation-delay: -.9s; }
+    .spark.s3 { top: 33%; right: 24%; color: var(--violet); animation-delay: -1.5s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes blink { 0%,100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.3); } }
+    .art-caption { position: absolute; right: 20px; bottom: 17px; left: 20px; display: flex; justify-content: space-between; color: var(--subtle); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Mission and deliverables */
+    .mission-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .mission-card, .deliverable-card, .surface-card {
+      border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(155deg, rgba(18, 36, 60, .9), rgba(11, 23, 40, .82)); box-shadow: 0 14px 40px rgba(0,0,0,.1);
+    }
+    .mission-card { position: relative; min-height: 205px; padding: 23px 22px; overflow: hidden; }
+    .mission-card::after { content: ""; position: absolute; right: -30px; bottom: -55px; width: 140px; height: 140px; border: 1px solid rgba(130, 170, 255, .1); border-radius: 50%; }
+    .mission-card:nth-child(2) .card-index { color: var(--blue); }
+    .mission-card:nth-child(3) .card-index { color: var(--violet); }
+    .card-index { display: inline-block; margin-bottom: 27px; color: var(--cyan); font: 780 11px ui-monospace, monospace; letter-spacing: .12em; }
+    .mission-card p { max-width: 350px; margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .mission-question { display: flex; align-items: center; gap: 14px; margin: 20px 0 25px; padding: 16px 19px; border-left: 2px solid var(--cyan); border-radius: 0 14px 14px 0; background: rgba(109, 228, 210, .065); color: #e2fff9; font-size: clamp(15px, 1.7vw, 20px); font-weight: 720; }
+    .mission-question .quote-mark { color: var(--cyan); font: 900 28px Georgia, serif; }
+    .deliverables { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 24px; }
+    .deliverable-card { min-height: 111px; padding: 15px 14px; border-radius: 17px; }
+    .deliverable-card code { display: block; margin-bottom: 11px; color: var(--amber); font-size: 12px; font-weight: 750; }
+    .deliverable-card span { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .deliverable-note { margin: 13px 0 0; color: var(--subtle); font-size: 11px; }
+
+    /* Step controls */
+    .stepper { padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: rgba(11, 24, 42, .8); box-shadow: var(--shadow); }
+    .stepper-head { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 15px; }
+    .step-count { color: var(--muted); font: 700 11px ui-monospace, monospace; letter-spacing: .08em; white-space: nowrap; }
+    .step-meter { height: 3px; overflow: hidden; margin-bottom: 17px; border-radius: 99px; background: rgba(174, 198, 232, .13); }
+    .step-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet)); transition: width .35s ease; }
+    .step-track { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
+    .step-track button { flex: 1 0 auto; display: inline-flex; align-items: center; gap: 7px; min-height: 31px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px; color: var(--subtle); background: transparent; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .step-track button:hover { color: var(--text); }
+    .step-track button.is-current { border-color: rgba(109, 228, 210, .35); color: var(--cyan); background: rgba(109, 228, 210, .08); }
+    .step-track button.is-done { color: var(--muted); }
+    .step-track .track-dot { display: inline-grid; flex: 0 0 18px; width: 18px; height: 18px; place-items: center; border: 1px solid currentColor; border-radius: 50%; font: 800 9px ui-monospace, monospace; }
+    .step-controls { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-top: 17px; }
+    .step-controls-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .step-button { min-height: 37px; padding: 0 12px; border-radius: 11px; font-size: 11px; font-weight: 750; }
+    .step-button.primary { border-color: rgba(109, 228, 210, .48); color: #07151e; background: var(--cyan); }
+    .step-button:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+    .step-button.playing { border-color: rgba(255, 199, 119, .55); color: var(--amber); background: rgba(255, 199, 119, .08); }
+    .step-note { min-height: 42px; margin: 15px 2px 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .step-note strong { color: var(--text); }
+    .step-note [data-note-step] { display: block; }
+    [data-reveal-at] { transition: border-color .3s ease, transform .3s ease, opacity .3s ease; }
+    [data-reveal-at].is-active-stage { border-color: rgba(109, 228, 210, .52) !important; box-shadow: 0 0 0 1px rgba(109, 228, 210, .08), 0 10px 32px rgba(109, 228, 210, .05); }
+    [data-reveal-at].is-new { animation: popin .42s cubic-bezier(.2,.75,.25,1) both; }
+    @keyframes popin { from { opacity: .2; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* TF-IDF animation */
+    .tfidf-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 18px; align-items: stretch; }
+    .transform-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; align-items: stretch; }
+    .transform-card { position: relative; min-height: 258px; padding: 15px 13px; border: 1px solid var(--line); border-radius: 17px; background: rgba(17, 34, 58, .68); }
+    .transform-card .step-card-title { display: flex; align-items: center; gap: 7px; margin-bottom: 14px; color: var(--subtle); font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+    .transform-card .step-card-title .mini-number { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 7px; color: #07151e; background: var(--cyan); font: 850 10px ui-monospace, monospace; }
+    .transform-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .raw-sentence { margin: 14px 0 10px !important; color: var(--text) !important; font-size: 14px !important; font-weight: 740; line-height: 1.55 !important; }
+    .token-cloud { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+    .token-chip { padding: 5px 7px; border: 1px solid rgba(109, 228, 210, .27); border-radius: 8px; color: var(--cyan); background: rgba(109, 228, 210, .07); font: 650 10px ui-monospace, monospace; }
+    .tf-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 9px 0; color: var(--muted); font: 650 10px ui-monospace, monospace; }
+    .tf-count { padding: 4px 7px; border-radius: 7px; color: var(--blue); background: rgba(130, 170, 255, .1); }
+    .weight-row { margin: 11px 0; }
+    .weight-heading { display: flex; justify-content: space-between; gap: 7px; margin-bottom: 5px; color: var(--muted); font-size: 9px; }
+    .weight-heading strong { color: var(--text); font: 650 9px ui-monospace, monospace; }
+    .weight-track { height: 5px; overflow: hidden; border-radius: 9px; background: rgba(174, 198, 232, .1); }
+    .weight-track span { display: block; width: var(--bar, 50%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: left; animation: grow-bar .7s cubic-bezier(.2,.75,.25,1) both; }
+    .weight-track.low span { background: linear-gradient(90deg, #647a9a, #92a7c8); }
+    @keyframes grow-bar { from { transform: scaleX(.04); } to { transform: scaleX(1); } }
+    .vector-equation { margin-top: 13px !important; padding: 9px 8px; border-radius: 9px; color: var(--cyan) !important; background: rgba(109, 228, 210, .07); font: 700 10px ui-monospace, monospace; text-align: center; }
+    .stage-aside { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border: 1px solid rgba(130, 170, 255, .23); border-radius: 20px; background: linear-gradient(150deg, rgba(36, 47, 82, .6), rgba(14, 28, 48, .82)); }
+    .formula { margin: 19px 0; padding: 17px 14px; border: 1px solid rgba(174, 198, 232, .14); border-radius: 14px; color: var(--text); background: rgba(7, 17, 31, .42); font: 700 14px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+    .formula small { display: block; margin-top: 9px; color: var(--subtle); font: 500 10px Inter, Pretendard, "Noto Sans KR", sans-serif; }
+    .stage-aside .small { margin-bottom: 0; }
+    .concept-note { display: flex; align-items: flex-start; gap: 9px; margin-top: 12px; padding: 10px 12px; border: 1px dashed rgba(255, 199, 119, .27); border-radius: 12px; color: #e8c994; background: rgba(255, 199, 119, .045); font-size: 10px; line-height: 1.5; }
+
+    /* Classification animation */
+    .training-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; }
+    .training-stage, .training-output { min-height: 315px; padding: 21px; border: 1px solid var(--line); border-radius: 21px; background: rgba(15, 31, 52, .75); }
+    .stage-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .stage-title h3 { margin: 0; font-size: 15px; }
+    .status-label { padding: 5px 9px; border: 1px solid rgba(109, 228, 210, .2); border-radius: 999px; color: var(--cyan); background: rgba(109, 228, 210, .06); font-size: 9px; font-weight: 750; }
+    .doc-matrix { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; padding: 14px; border: 1px solid rgba(174, 198, 232, .12); border-radius: 15px; background: rgba(7, 17, 31, .36); }
+    .doc-dot { aspect-ratio: 1; border-radius: 5px; background: var(--cyan); opacity: .8; }
+    .doc-dot:nth-child(4n) { background: var(--blue); }
+    .doc-dot:nth-child(5n) { background: var(--violet); }
+    .doc-dot:nth-child(7n) { background: var(--amber); }
+    .doc-dot.is-test { opacity: .2; border: 1px solid rgba(255,255,255,.25); background: transparent; }
+    .split-legend { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 11px; color: var(--muted); font-size: 10px; }
+    .legend-swatch { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 3px; background: var(--cyan); }
+    .legend-swatch.test { border: 1px solid var(--subtle); background: transparent; }
+    .split-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; }
+    .split-count { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(17, 34, 58, .6); }
+    .split-count strong { display: block; margin-bottom: 3px; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .split-count span { color: var(--subtle); font-size: 10px; }
+    .fit-lock { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 13px 0; }
+    .fit-box { min-height: 86px; padding: 12px; border: 1px solid rgba(109, 228, 210, .25); border-radius: 13px; background: rgba(109, 228, 210, .055); }
+    .fit-box.test { border-color: rgba(255, 199, 119, .2); background: rgba(255, 199, 119, .035); }
+    .fit-box strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 11px; }
+    .fit-box span { color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .lock-icon { color: var(--amber); font-size: 17px; }
+    .weight-learning { position: relative; min-height: 118px; overflow: hidden; margin-top: 10px; padding: 12px; border: 1px solid rgba(130, 170, 255, .18); border-radius: 14px; background: rgba(7, 17, 31, .36); }
+    .weight-learning .weight-rows { max-width: 330px; margin-left: auto; }
+    .weight-learning .weight-row { margin: 7px 0; }
+    .weight-learning .weight-track { height: 7px; }
+    .weight-learning .weight-track span { transform: scaleX(0); }
+    .weight-learning.is-learning .weight-track span { animation: grow-bar .8s cubic-bezier(.2,.75,.25,1) both; }
+    .training-node { position: absolute; top: 50%; left: 12px; display: grid; width: 66px; height: 66px; place-items: center; transform: translateY(-50%); border: 1px solid rgba(130, 170, 255, .3); border-radius: 20px; color: var(--blue); background: rgba(130, 170, 255, .09); font-size: 10px; font-weight: 850; text-align: center; }
+    .training-node::after { content: ""; position: absolute; left: calc(100% + 8px); width: 31px; border-top: 1px dashed rgba(130, 170, 255, .45); }
+    .prediction-flow { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 104px; padding: 12px; border: 1px solid rgba(174, 198, 232, .14); border-radius: 14px; background: rgba(7, 17, 31, .36); }
+    .predict-box { padding: 12px 10px; border: 1px solid var(--line); border-radius: 11px; color: var(--muted); background: rgba(17, 34, 58, .75); font-size: 10px; font-weight: 700; text-align: center; }
+    .predict-box.active { border-color: rgba(109, 228, 210, .35); color: var(--cyan); }
+    .predict-arrow { color: var(--subtle); }
+    .result-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 11px; }
+    .result-metric { min-height: 88px; padding: 12px; border: 1px solid rgba(109, 228, 210, .21); border-radius: 13px; background: rgba(109, 228, 210, .055); }
+    .result-metric:nth-child(2) { border-color: rgba(130, 170, 255, .2); background: rgba(130, 170, 255, .05); }
+    .result-metric:nth-child(3) { border-color: rgba(255, 199, 119, .22); background: rgba(255, 199, 119, .05); }
+    .result-metric strong { display: block; margin-bottom: 6px; color: var(--text); font-size: clamp(18px, 2vw, 25px); font-weight: 850; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .result-metric span { display: block; color: var(--muted); font-size: 9px; line-height: 1.4; }
+    .confusion-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .confusion-pill { padding: 7px 9px; border: 1px solid rgba(255, 143, 165, .2); border-radius: 9px; color: #ffc1cd; background: rgba(255, 143, 165, .05); font-size: 9px; }
+    .integrity-note { margin: 12px 0 0; color: var(--subtle); font-size: 10px; line-height: 1.5; }
+
+    /* Search result reveal */
+    .search-layout { display: grid; grid-template-columns: minmax(240px, .68fr) minmax(0, 1.32fr); gap: 16px; }
+    .query-panel, .ranking-panel { padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: rgba(15, 31, 52, .78); }
+    .query-panel { display: flex; flex-direction: column; justify-content: space-between; }
+    .query-string { margin: 13px 0 16px; padding: 15px 14px; border: 1px solid rgba(109, 228, 210, .25); border-radius: 13px; color: #e5fff9; background: rgba(109, 228, 210, .055); font-size: 15px; font-weight: 750; line-height: 1.55; }
+    .query-tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .query-tokens span { padding: 5px 7px; border-radius: 7px; color: var(--blue); background: rgba(130, 170, 255, .09); font: 650 9px ui-monospace, monospace; }
+    .cosine-equation { padding: 13px; border: 1px solid rgba(174, 198, 232, .12); border-radius: 13px; color: var(--text); background: rgba(7, 17, 31, .42); font: 700 12px ui-monospace, monospace; text-align: center; }
+    .cosine-equation span { display: block; margin-top: 6px; color: var(--subtle); font: 500 9px var(--font, inherit); }
+    .ranking-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
+    .ranking-title h3 { margin: 0; font-size: 14px; }
+    .ranking-title span { color: var(--subtle); font-size: 10px; }
+    .result-list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+    .search-result { display: grid; grid-template-columns: 34px minmax(0, 1fr) minmax(86px, .42fr); align-items: center; gap: 11px; min-height: 58px; padding: 9px 11px; border: 1px solid rgba(174, 198, 232, .12); border-radius: 13px; background: rgba(7, 17, 31, .38); }
+    .search-result.is-active-stage { border-color: rgba(109, 228, 210, .48) !important; }
+    .rank-number { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; color: var(--cyan); background: rgba(109, 228, 210, .1); font: 850 11px ui-monospace, monospace; }
+    .result-main { min-width: 0; }
+    .result-main strong { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; color: var(--text); font-size: 11px; }
+    .result-main small { display: block; overflow: hidden; color: var(--subtle); font-size: 9px; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .result-score { color: var(--muted); font: 750 10px ui-monospace, monospace; text-align: right; font-variant-numeric: tabular-nums; }
+    .score-track { height: 4px; overflow: hidden; margin-top: 6px; border-radius: 99px; background: rgba(174, 198, 232, .1); }
+    .score-track span { display: block; width: var(--score, 60%); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--blue), var(--cyan)); transform-origin: left; animation: grow-bar .65s ease both; }
+    .false-positive { margin-left: 5px; padding: 3px 5px; border-radius: 5px; color: var(--amber); background: rgba(255, 199, 119, .1); font-size: 8px; font-weight: 750; }
+    .result-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--subtle); font-size: 9px; }
+    .result-foot strong { color: var(--cyan); font: 750 10px ui-monospace, monospace; }
+
+    /* Architecture diagram */
+    .architecture-shell { padding: clamp(14px, 2vw, 24px); border: 1px solid var(--line); border-radius: 25px; background: rgba(10, 22, 39, .79); box-shadow: var(--shadow); }
+    .architecture-note { display: flex; align-items: center; gap: 10px; margin-bottom: 17px; padding: 10px 13px; border: 1px solid rgba(255, 199, 119, .2); border-radius: 12px; color: #f1d7ab; background: rgba(255, 199, 119, .045); font-size: 10px; line-height: 1.45; }
+    .architecture-note strong { color: var(--amber); }
+    .flow-row { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.08fr) 32px minmax(0, 1.08fr); align-items: stretch; gap: 8px; }
+    .diagram-node { position: relative; min-height: 117px; padding: 14px; border: 1px solid rgba(174, 198, 232, .18); border-radius: 15px; background: linear-gradient(145deg, rgba(23, 43, 69, .83), rgba(14, 28, 48, .82)); }
+    .diagram-node .node-type { display: block; margin-bottom: 9px; color: var(--subtle); font-size: 8px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    .diagram-node strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 13px; }
+    .diagram-node code { display: block; color: var(--cyan); font-size: 9px; line-height: 1.55; white-space: normal; }
+    .diagram-node p { margin: 6px 0 0; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    .diagram-node.data-node { border-color: rgba(109, 228, 210, .27); }
+    .diagram-node.prep-node { border-color: rgba(130, 170, 255, .28); }
+    .diagram-node.core-node { border-color: rgba(181, 160, 255, .34); background: linear-gradient(145deg, rgba(51, 43, 88, .55), rgba(19, 29, 52, .85)); }
+    .diagram-node.core-node code { color: #c5b6ff; }
+    .flow-arrow { position: relative; align-self: center; height: 1px; background: rgba(130, 170, 255, .42); }
+    .flow-arrow::after { content: ""; position: absolute; top: -4px; right: 0; width: 8px; height: 8px; border-top: 1px solid var(--blue); border-right: 1px solid var(--blue); transform: rotate(45deg); }
+    .branch-intro { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 12px 0 11px; color: var(--subtle); font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .branch-intro::before, .branch-intro::after { content: ""; width: min(18vw, 190px); height: 1px; background: rgba(174, 198, 232, .16); }
+    .branch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .branch { position: relative; padding: 13px; border: 1px solid var(--line); border-radius: 17px; background: rgba(17, 34, 58, .48); }
+    .branch.search-branch { border-color: rgba(109, 228, 210, .22); }
+    .branch.class-branch { border-color: rgba(255, 199, 119, .22); }
+    .branch-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .branch-heading strong { font-size: 11px; }
+    .branch-heading span { color: var(--subtle); font-size: 8px; }
+    .branch-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .branch-step { min-height: 86px; padding: 10px 9px; border: 1px solid rgba(174, 198, 232, .13); border-radius: 11px; background: rgba(7, 17, 31, .38); }
+    .branch-step strong { display: block; margin-bottom: 6px; color: var(--text); font-size: 9px; line-height: 1.4; }
+    .branch-step code { display: block; color: var(--cyan); font-size: 8px; line-height: 1.45; white-space: normal; }
+    .class-branch .branch-step code { color: var(--amber); }
+    .branch-step span { display: block; margin-top: 5px; color: var(--subtle); font-size: 8px; line-height: 1.35; }
+    .artifact-output { display: grid; grid-template-columns: minmax(130px, .75fr) repeat(3, 1fr); gap: 8px; align-items: center; margin-top: 13px; padding: 11px; border: 1px dashed rgba(174, 198, 232, .22); border-radius: 14px; }
+    .artifact-output > strong { color: var(--muted); font-size: 9px; }
+    .artifact-chip { padding: 9px; border: 1px solid rgba(174, 198, 232, .11); border-radius: 9px; color: var(--muted); background: rgba(7, 17, 31, .35); font-size: 8px; line-height: 1.45; text-align: center; }
+    .artifact-chip code { color: var(--violet); font-size: 9px; font-weight: 800; }
+    .architecture-legend { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 12px; color: var(--subtle); font-size: 9px; }
+    .architecture-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-box { width: 8px; height: 8px; border-radius: 3px; background: var(--cyan); }
+    .legend-box.core { background: var(--violet); }
+    .legend-box.classifier { background: var(--amber); }
+
+    /* Conclusion */
+    .conclusion-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .75fr); gap: 18px; align-items: stretch; }
+    .answer-card { padding: clamp(22px, 3vw, 34px); border: 1px solid rgba(109, 228, 210, .25); border-radius: 24px; background: linear-gradient(145deg, rgba(16, 48, 57, .58), rgba(13, 27, 47, .86)); }
+    .answer-card h3 { margin: 12px 0; font-size: clamp(21px, 2.6vw, 31px); line-height: 1.25; }
+    .answer-card p { max-width: 730px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .answer-kicker { color: var(--cyan); font-size: 10px; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .closing-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .closing-stat { display: flex; flex-direction: column; justify-content: center; min-height: 112px; padding: 17px; border: 1px solid var(--line); border-radius: 17px; background: rgba(17, 34, 58, .65); }
+    .closing-stat strong { margin-bottom: 7px; color: var(--text); font-size: 24px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .closing-stat span { color: var(--subtle); font-size: 10px; line-height: 1.45; }
+    .limits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 14px; }
+    .limit-card { padding: 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(17, 34, 58, .47); }
+    .limit-card strong { display: block; margin-bottom: 7px; color: var(--amber); font-size: 11px; }
+    .limit-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .final-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; color: var(--muted); font-size: 11px; }
+
+    /* Footer navigation */
+    .deck-nav { z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 7px clamp(18px, 4vw, 62px); border-top: 1px solid rgba(177, 203, 241, .1); background: rgba(7, 17, 31, .86); backdrop-filter: blur(18px); }
+    .nav-button { min-height: 37px; padding: 0 12px; border-radius: 11px; font-size: 11px; font-weight: 750; }
+    .nav-button:disabled { opacity: .3; cursor: not-allowed; transform: none; }
+    .slide-indicator { min-width: 58px; color: var(--muted); font: 750 10px ui-monospace, monospace; text-align: center; font-variant-numeric: tabular-nums; }
+    .slide-dots { display: flex; align-items: center; justify-content: center; gap: 7px; }
+    .slide-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 99px; background: rgba(174, 198, 232, .28); cursor: pointer; transition: width .25s ease, background .25s ease; }
+    .slide-dots button[aria-current="true"] { width: 24px; background: var(--cyan); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero-art { min-height: 320px; }
+      .hero-copy { padding-bottom: 0; }
+      .tfidf-layout { grid-template-columns: 1fr; }
+      .transform-flow { grid-template-columns: repeat(5, minmax(145px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+      .stage-aside { min-height: auto; }
+      .training-layout { grid-template-columns: 1fr; }
+      .training-stage, .training-output { min-height: auto; }
+      .search-layout { grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr); }
+      .section-heading { align-items: start; }
+    }
+    @media (max-width: 720px) {
+      .deck { min-height: 500px; }
+      .topbar { min-height: 54px; }
+      .brand-text { font-size: 10px; }
+      .topbar-right { gap: 9px; font-size: 10px; }
+      .live-indicator span:last-child { display: none; }
+      .slide { padding: 24px 16px 29px; }
+      .hero-grid { gap: 16px; }
+      .hero-art { min-height: 265px; border-radius: 24px; }
+      .hero-art::before { width: 220px; height: 220px; top: 22px; left: calc(50% - 110px); }
+      .hero-art::after { width: 155px; height: 155px; top: 54px; left: calc(50% - 77px); }
+      .orbit-core { width: 98px; height: 98px; border-radius: 29px; }
+      .orbit-core strong { font-size: 20px; }
+      .word-node { padding: 7px 9px; font-size: 9px; }
+      .word-node.one { top: 46px; }
+      .word-node.two { top: 69px; }
+      .word-node.three { bottom: 65px; }
+      .word-node.four { bottom: 51px; }
+      .metric-chip { min-width: 110px; padding: 10px 11px; }
+      .metric-value { font-size: 18px; }
+      .section-heading { display: block; margin-bottom: 20px; }
+      .section-heading .lead { margin-top: 10px; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-card { min-height: 0; padding: 18px; }
+      .card-index { margin-bottom: 12px; }
+      .deliverables { grid-template-columns: repeat(2, 1fr); }
+      .deliverable-card { min-height: 94px; }
+      .deliverable-card:last-child { grid-column: span 2; }
+      .stepper { padding: 12px; }
+      .stepper-head { align-items: start; }
+      .stepper-head h3 { font-size: 14px; }
+      .step-count { padding-top: 3px; }
+      .step-track button { padding: 0 8px; font-size: 9px; }
+      .step-controls { align-items: stretch; }
+      .step-controls-group { gap: 5px; }
+      .step-button { min-height: 35px; padding: 0 9px; font-size: 10px; }
+      .step-controls .step-button.reset { display: none; }
+      .transform-flow { grid-template-columns: repeat(5, minmax(150px, 1fr)); }
+      .training-stage, .training-output { padding: 15px; }
+      .result-stack { grid-template-columns: 1fr 1fr; }
+      .result-metric:last-child { grid-column: span 2; }
+      .search-layout { grid-template-columns: 1fr; }
+      .search-result { grid-template-columns: 28px minmax(0, 1fr) 70px; gap: 7px; padding: 8px; }
+      .result-main small { font-size: 8px; }
+      .result-score { font-size: 9px; }
+      .flow-row { grid-template-columns: 1fr; gap: 7px; }
+      .flow-arrow { width: 1px; height: 17px; justify-self: center; }
+      .flow-arrow::after { top: auto; right: -4px; bottom: 0; transform: rotate(135deg); }
+      .diagram-node { min-height: auto; }
+      .branch-grid { grid-template-columns: 1fr; }
+      .artifact-output { grid-template-columns: repeat(3, 1fr); }
+      .artifact-output > strong { grid-column: span 3; }
+      .conclusion-grid { grid-template-columns: 1fr; }
+      .closing-stat { min-height: 91px; padding: 13px; }
+      .closing-stat strong { font-size: 21px; }
+      .limits-grid { grid-template-columns: 1fr; }
+      .deck-nav { min-height: 54px; padding: 6px 13px; gap: 8px; }
+      .nav-button { width: 38px; min-height: 35px; padding: 0; font-size: 0; }
+      .nav-button .arrow-label { font-size: 14px; }
+      .slide-dots { gap: 5px; }
+      .slide-dots button { width: 5px; height: 5px; }
+      .slide-dots button[aria-current="true"] { width: 17px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="첫 슬라이드로 이동" data-go-slide="0">
+        <span class="brand-mark">A4</span>
+        <span class="brand-text">NLP / Mission A4-1</span>
+      </a>
+      <div class="topbar-right">
+        <span id="slide-title-live">미션 소개</span>
+        <span class="live-indicator"><i class="live-dot" aria-hidden="true"></i><span>Interactive report</span></span>
+      </div>
+      <div class="top-progress" aria-hidden="true"><span id="deck-progress"></span></div>
+    </header>
+
+    <main id="presentation" aria-live="off">
+      <section class="slide" id="slide-1" data-title="첫 화면" aria-labelledby="title-main">
+        <div class="slide-inner hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">AI / SW 심화 · 자연어 처리</p>
+            <h1 id="title-main">단어에서<br><span class="gradient-text">검색까지</span></h1>
+            <p class="lead">단어의 빈도를 숫자로 바꾸고, 그 숫자로 문서를 찾고 분류할 수 있을까? TF-IDF를 직접 구현해 확인한 미션과 제출물을 발표용으로 정리했습니다.</p>
+            <div class="hero-actions">
+              <button class="primary-link" type="button" data-go-slide="1">발표 시작 <span aria-hidden="true">→</span></button>
+              <a class="quiet-link" href="https://github.com/giyeop-cody/codyssey-A4-1-mission/blob/main/README.md">README 열기 ↗</a>
+            </div>
+            <div class="metric-strip" aria-label="핵심 결과">
+              <div class="metric-chip"><span class="metric-value">3,618</span><span class="metric-label">20 Newsgroups 문서</span></div>
+              <div class="metric-chip"><span class="metric-value">0.9088</span><span class="metric-label">LR accuracy</span></div>
+              <div class="metric-chip"><span class="metric-value">4.441e-16</span><span class="metric-label">sklearn 최대 오차</span></div>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="단어들이 TF-IDF 벡터로 모이는 모습">
+            <span class="word-node one">rocket</span><span class="word-node two">launch</span>
+            <span class="word-node three">station</span><span class="word-node four">cosine</span>
+            <span class="word-node five">idf × tf</span>
+            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+            <div class="orbit-core"><div><strong>TF·IDF</strong><span>text → vector</span></div></div>
+            <div class="art-caption"><span>Words become weights</span><span>NumPy · cosine · LR</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-2" data-title="미션과 제출물" aria-labelledby="mission-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">The brief</p><h2 id="mission-title">미션은 무엇을 묻나</h2></div>
+            <p class="lead">이론을 설명하는 데서 끝내지 않고, 직접 구현한 숫자와 반례로 가정을 확인합니다.</p>
+          </div>
+          <div class="mission-question"><span class="quote-mark" aria-hidden="true">“</span><span>단어의 출현 빈도만으로 문서의 의미를 파악할 수 있을까?</span></div>
+          <div class="mission-grid">
+            <article class="mission-card"><span class="card-index">01 / PREPARE</span><h3>텍스트를 비교 가능한 단위로</h3><p>문서를 정제하고 토큰화합니다. 불용어와 전처리 순서를 정한 뒤, Ablation으로 그 선택이 결과를 바꾸는지 확인합니다.</p></article>
+            <article class="mission-card"><span class="card-index">02 / IMPLEMENT</span><h3>TF-IDF를 직접 계산</h3><p>NumPy로 어휘·빈도·IDF·정규화를 구현하고, 같은 토큰을 넣은 scikit-learn 기준값과 행렬 전체를 대조합니다.</p></article>
+            <article class="mission-card"><span class="card-index">03 / EXPLAIN</span><h3>찾고, 분류하고, 틀린 이유까지</h3><p>코사인 검색과 LR·LinearSVC 분류기를 만들고, 오분류를 단어 기여도로 분석해 Bag of Words의 한계와 연결합니다.</p></article>
+          </div>
+          <div class="section-heading" style="margin:27px 0 0; align-items:center">
+            <div><p class="eyebrow" style="margin-bottom:8px">What is submitted</p><h3 style="margin:0">제출물은 코드 + 검증 + 해석</h3></div>
+            <span class="pill"><i class="pill-dot" aria-hidden="true"></i>실행 가능한 결과물</span>
+          </div>
+          <div class="deliverables">
+            <div class="deliverable-card"><code>main.py</code><span>검색 CLI · 분류 · 검증 실행</span></div>
+            <div class="deliverable-card"><code>src/</code><span>전처리 · TF-IDF · 검색 · 분류 구현</span></div>
+            <div class="deliverable-card"><code>reports/</code><span>분석 리포트와 숫자의 JSON 출처</span></div>
+            <div class="deliverable-card"><code>figures/</code><span>혼동행렬 · 지표 · 실험 그림</span></div>
+            <div class="deliverable-card"><code>tests/</code><span>동치성 · 게이트 · 회귀 검증</span></div>
+          </div>
+          <p class="deliverable-note">최종 답: 주제 어휘가 다른 문서는 빈도만으로 꽤 잘 가르지만, 동의어·다의어·어순·문맥은 놓칩니다.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-3" data-title="TF-IDF 변환" aria-labelledby="tfidf-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">From words to numbers</p><h2 id="tfidf-title">단어가 점수가 되는 과정</h2></div>
+            <p class="lead">아래 단계를 눌러 보세요. 새 단계가 하나씩 드러나며 문장이 벡터로 바뀝니다.</p>
+          </div>
+          <div class="stepper" data-stepper data-max-step="4" aria-label="TF-IDF 변환 단계">
+            <div class="stepper-head"><h3>문장 → TF-IDF 벡터</h3><span class="step-count" data-step-count>01 / 05</span></div>
+            <div class="step-meter" aria-hidden="true"><span data-step-progress></span></div>
+            <div class="step-track" aria-label="변환 단계">
+              <button type="button" data-stage="0"><i class="track-dot">1</i>원문</button>
+              <button type="button" data-stage="1"><i class="track-dot">2</i>토큰</button>
+              <button type="button" data-stage="2"><i class="track-dot">3</i>TF</button>
+              <button type="button" data-stage="3"><i class="track-dot">4</i>IDF</button>
+              <button type="button" data-stage="4"><i class="track-dot">5</i>벡터</button>
+            </div>
+            <div class="tfidf-layout">
+              <div class="transform-flow">
+                <article class="transform-card" data-reveal-at="0"><div class="step-card-title"><i class="mini-number">1</i>Raw text</div><p>예시 문장</p><p class="raw-sentence">rocket launch to the space station</p><p>먼저 텍스트를 비교할 단위로 나눕니다.</p></article>
+                <article class="transform-card" data-reveal-at="1" hidden><div class="step-card-title"><i class="mini-number">2</i>Tokens</div><p>정제 후 토큰</p><div class="token-cloud"><span class="token-chip">rocket</span><span class="token-chip">launch</span><span class="token-chip">space</span><span class="token-chip">station</span></div><p style="margin-top:13px">불용어는 규칙에 따라 제거됩니다.</p></article>
+                <article class="transform-card" data-reveal-at="2" hidden><div class="step-card-title"><i class="mini-number">3</i>Term frequency</div><p>문서 안 출현 횟수</p><div class="tf-row"><span>rocket</span><b class="tf-count">1</b></div><div class="tf-row"><span>launch</span><b class="tf-count">1</b></div><div class="tf-row"><span>station</span><b class="tf-count">1</b></div><p>단어가 몇 번 나왔는지 셉니다.</p></article>
+                <article class="transform-card" data-reveal-at="3" hidden><div class="step-card-title"><i class="mini-number">4</i>Inverse document frequency</div><p>코퍼스에서 드문 정도</p><div class="weight-row"><div class="weight-heading"><strong>common term</strong><span>낮은 가중치</span></div><div class="weight-track low"><span style="--bar:28%"></span></div></div><div class="weight-row"><div class="weight-heading"><strong>rare term</strong><span>높은 가중치</span></div><div class="weight-track"><span style="--bar:88%"></span></div></div><p>흔한 단어보다 희귀한 단어에 더 큰 점수를 줍니다.</p></article>
+                <article class="transform-card" data-reveal-at="4" hidden><div class="step-card-title"><i class="mini-number">5</i>TF-IDF vector</div><p>가중치 곱 → 행 L2 정규화</p><div class="weight-row"><div class="weight-heading"><strong>rocket</strong><span>weight</span></div><div class="weight-track"><span style="--bar:82%"></span></div></div><div class="weight-row"><div class="weight-heading"><strong>launch</strong><span>weight</span></div><div class="weight-track"><span style="--bar:67%"></span></div></div><div class="weight-row"><div class="weight-heading"><strong>station</strong><span>weight</span></div><div class="weight-track"><span style="--bar:49%"></span></div></div><p class="vector-equation">x = normalize(tf × idf)</p></article>
+              </div>
+              <aside class="stage-aside">
+                <div><span class="pill"><i class="pill-dot" aria-hidden="true"></i>개념 시각화</span><div class="formula">idf(t) = log(N / dfₜ)<small>구현 설정은 smooth_idf 등으로 명시</small></div><p class="small">같은 절차를 문서와 질의에 적용하면 둘 다 같은 어휘 공간의 벡터가 됩니다. 그 뒤 코사인 유사도로 가까운 문서를 찾습니다.</p></div>
+                <div class="concept-note"><span aria-hidden="true">✦</span><span>막대는 원리를 설명하는 도식입니다. 실제 모델 수치와 검색 결과는 다음 장의 리포트 산출값을 사용합니다.</span></div>
+              </aside>
+            </div>
+            <div class="step-note" aria-live="polite">
+              <span data-note-step="0"><strong>원문.</strong> 아직은 글자뿐입니다. 어떤 단위를 셀지 먼저 정합니다.</span>
+              <span data-note-step="1" hidden><strong>토큰화.</strong> 구두점·불용어 규칙을 거쳐 단어 단위로 나눕니다.</span>
+              <span data-note-step="2" hidden><strong>TF.</strong> 해당 문서 안에서 각 토큰이 얼마나 나왔는지 셉니다.</span>
+              <span data-note-step="3" hidden><strong>IDF.</strong> 코퍼스 대부분에 있는 흔한 단어는 약하게, 드문 단어는 강하게 봅니다.</span>
+              <span data-note-step="4" hidden><strong>정규화.</strong> TF와 IDF를 곱한 뒤 벡터 길이를 맞춰 비교할 준비를 끝냅니다.</span>
+            </div>
+            <div class="step-controls">
+              <div class="step-controls-group"><button class="step-button" type="button" data-back>← 이전</button><button class="step-button" type="button" data-play>▶ 자동 재생</button></div>
+              <div class="step-controls-group"><button class="step-button reset" type="button" data-reset>처음부터</button><button class="step-button primary" type="button" data-forward>다음 단계 →</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-4" data-title="분류 학습과 결과" aria-labelledby="training-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">Train · predict · inspect</p><h2 id="training-title">분류기는 이렇게 학습됩니다</h2></div>
+            <p class="lead">단계를 직접 진행하거나 자동 재생하세요. 검증 결과는 학습 순서에 맞춰 하나씩 나타납니다.</p>
+          </div>
+          <div class="stepper" id="training-stepper" data-stepper data-max-step="6" aria-label="분류 학습과 결과 공개 단계">
+            <div class="stepper-head"><h3>Train/test를 분리한 뒤, 결과를 순서대로 확인</h3><span class="step-count" data-step-count>01 / 07</span></div>
+            <div class="step-meter" aria-hidden="true"><span data-step-progress></span></div>
+            <div class="step-track" aria-label="학습 및 평가 단계">
+              <button type="button" data-stage="0"><i class="track-dot">1</i>분할</button>
+              <button type="button" data-stage="1"><i class="track-dot">2</i>어휘·IDF</button>
+              <button type="button" data-stage="2"><i class="track-dot">3</i>학습</button>
+              <button type="button" data-stage="3"><i class="track-dot">4</i>테스트 추론</button>
+              <button type="button" data-stage="4"><i class="track-dot">5</i>Accuracy</button>
+              <button type="button" data-stage="5"><i class="track-dot">6</i>Macro F1</button>
+              <button type="button" data-stage="6"><i class="track-dot">7</i>오류 해석</button>
+            </div>
+            <div class="training-layout">
+              <section class="training-stage" aria-label="학습 과정">
+                <div class="stage-title"><h3>학습 흐름</h3><span class="status-label" data-training-status>분할 전</span></div>
+                <div data-reveal-at="0">
+                  <p class="small">문서 라벨 비율을 유지하며 train/test를 먼저 분리합니다.</p>
+                  <div class="doc-matrix" aria-label="학습 문서와 테스트 문서의 분할을 나타내는 도식">
+                    <i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i>
+                    <i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i>
+                    <i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i>
+                    <i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i><i class="doc-dot"></i>
+                    <i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i><i class="doc-dot is-test"></i>
+                  </div>
+                  <div class="split-legend"><span><i class="legend-swatch"></i>학습 데이터</span><span><i class="legend-swatch test"></i>보지 않은 테스트 데이터</span></div>
+                  <div class="split-counts"><div class="split-count"><strong>2,894</strong><span>train · 80%</span></div><div class="split-count"><strong>724</strong><span>test · 20%</span></div></div>
+                </div>
+                <div data-reveal-at="1" hidden>
+                  <p class="small">어휘와 IDF는 학습 문서에서만 맞춥니다. 테스트 문서는 이 단계에서 잠겨 있습니다.</p>
+                  <div class="fit-lock"><div class="fit-box"><strong>Train → fit</strong><span>어휘 · document frequency · idf</span></div><span class="lock-icon" aria-label="잠금">▣</span><div class="fit-box test"><strong>Test → 아직 미사용</strong><span>모델 설정에 정보를 섞지 않음</span></div></div>
+                  <div class="pill"><i class="pill-dot"></i>vocabulary fixed · IDF fixed</div>
+                </div>
+                <div data-reveal-at="2" hidden>
+                  <p class="small">벡터를 만든 뒤 선형 분류기가 클래스별 단어 가중치를 학습합니다.</p>
+                  <div class="weight-learning" id="weight-learning">
+                    <div class="training-node">LR<br>+<br>SVC</div>
+                    <div class="weight-rows">
+                      <div class="weight-row"><div class="weight-heading"><strong>sci.space</strong><span>feature weights</span></div><div class="weight-track"><span style="--bar:78%"></span></div></div>
+                      <div class="weight-row"><div class="weight-heading"><strong>comp.graphics</strong><span>feature weights</span></div><div class="weight-track"><span style="--bar:63%"></span></div></div>
+                      <div class="weight-row"><div class="weight-heading"><strong>rec.sport.baseball</strong><span>feature weights</span></div><div class="weight-track"><span style="--bar:55%"></span></div></div>
+                    </div>
+                  </div>
+                  <p class="integrity-note">가중치 막대는 학습 아이디어를 설명하는 개념도이며 실제 coefficient를 재현하지 않습니다.</p>
+                </div>
+                <div data-reveal-at="3" hidden>
+                  <p class="small">고정된 train 변환기로 테스트 벡터를 만들고, 학습된 모델에 넣어 예측합니다.</p>
+                  <div class="prediction-flow"><div class="predict-box">test<br>문서</div><span class="predict-arrow">→</span><div class="predict-box active">train에서 fit한<br>TF-IDF</div><span class="predict-arrow">→</span><div class="predict-box active">LR / SVC<br>predict</div></div>
+                  <div class="pill" style="margin-top:12px"><i class="pill-dot"></i>724건의 held-out 평가</div>
+                </div>
+                <div class="integrity-note">분류: 8:2 stratified split · random_state 고정 · 어휘·IDF는 train-only fit</div>
+              </section>
+              <section class="training-output" aria-label="검증 결과">
+                <div class="stage-title"><h3>실제 검증 결과</h3><span class="status-label">reports/classify.json</span></div>
+                <p class="small" data-reveal-at="0">테스트 문서를 모델에 통과시킵니다. 다음 단계부터 지표가 차례로 공개됩니다.</p>
+                <div class="result-stack">
+                  <article class="result-metric" data-reveal-at="4" hidden><strong>0.9088</strong><span>LogisticRegression<br>accuracy</span></article>
+                  <article class="result-metric" data-reveal-at="5" hidden><strong>0.9091</strong><span>LogisticRegression<br>macro F1</span></article>
+                  <article class="result-metric" data-reveal-at="5" hidden><strong>0.8992</strong><span>LinearSVC<br>accuracy / macro F1</span></article>
+                </div>
+                <div data-reveal-at="6" hidden>
+                  <div class="result-metric" style="min-height:auto; margin-top:9px; border-color:rgba(255,143,165,.24); background:rgba(255,143,165,.05)"><strong>66 / 724</strong><span>오분류를 단어 기여도로 분해하고 원인 태그를 붙였습니다.</span></div>
+                  <div class="confusion-strip"><span class="confusion-pill">guns → space · 10</span><span class="confusion-pill">space → graphics · 10</span><span class="confusion-pill">graphics → space · 10</span></div>
+                </div>
+                <p class="integrity-note">숫자는 커밋된 reports 산출물과 일치합니다. 상세 혼동행렬·오분류 사례는 README와 analysis.md에 있습니다.</p>
+              </section>
+            </div>
+            <div class="step-note" aria-live="polite">
+              <span data-note-step="0"><strong>분할.</strong> 테스트를 먼저 떼어 두어 평가 데이터가 학습에 섞이지 않게 합니다.</span>
+              <span data-note-step="1" hidden><strong>표현 fit.</strong> 단어 사전과 IDF를 train에서만 구하고 테스트에는 재사용합니다.</span>
+              <span data-note-step="2" hidden><strong>학습.</strong> LR과 LinearSVC가 train 벡터에서 클래스별 가중치를 학습합니다.</span>
+              <span data-note-step="3" hidden><strong>추론.</strong> 보지 않은 테스트를 변환하고 예측합니다.</span>
+              <span data-note-step="4" hidden><strong>첫 결과.</strong> LogisticRegression accuracy는 0.9088입니다.</span>
+              <span data-note-step="5" hidden><strong>비교 결과.</strong> macro F1과 LinearSVC 지표가 이어서 나타납니다.</span>
+              <span data-note-step="6" hidden><strong>오류 분석.</strong> 틀린 문서와 상위 혼선을 확인하고, 단어 단위 원인으로 연결합니다.</span>
+            </div>
+            <div class="step-controls">
+              <div class="step-controls-group"><button class="step-button" type="button" data-back>← 이전</button><button class="step-button" type="button" data-play>▶ 자동 재생</button></div>
+              <div class="step-controls-group"><button class="step-button reset" type="button" data-reset>처음부터</button><button class="step-button primary" type="button" data-forward>다음 단계 →</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-5" data-title="검색 결과 공개" aria-labelledby="search-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">Search · score · rank</p><h2 id="search-title">검색 결과도 한 건씩</h2></div>
+            <p class="lead">질의를 같은 TF-IDF 공간으로 옮기고, 코사인 점수에 따라 상위 문서를 차례로 공개합니다.</p>
+          </div>
+          <div class="stepper" data-stepper data-max-step="7" aria-label="검색 결과 순차 공개">
+            <div class="stepper-head"><h3>질의에서 상위 문서까지</h3><span class="step-count" data-step-count>01 / 08</span></div>
+            <div class="step-meter" aria-hidden="true"><span data-step-progress></span></div>
+            <div class="step-track" aria-label="검색 단계">
+              <button type="button" data-stage="0"><i class="track-dot">1</i>질의</button>
+              <button type="button" data-stage="1"><i class="track-dot">2</i>벡터화</button>
+              <button type="button" data-stage="2"><i class="track-dot">3</i>코사인</button>
+              <button type="button" data-stage="3"><i class="track-dot">4</i>1위</button>
+              <button type="button" data-stage="4"><i class="track-dot">5</i>2위</button>
+              <button type="button" data-stage="5"><i class="track-dot">6</i>3위</button>
+              <button type="button" data-stage="6"><i class="track-dot">7</i>4위</button>
+              <button type="button" data-stage="7"><i class="track-dot">8</i>5위</button>
+            </div>
+            <div class="search-layout">
+              <aside class="query-panel">
+                <div>
+                  <div class="stage-title"><h3>검색 질의</h3><span class="status-label">20 Newsgroups</span></div>
+                  <div class="query-string" data-reveal-at="0">rocket launch to the international space station</div>
+                  <div data-reveal-at="1" hidden><p class="small">고정된 어휘와 IDF로 질의를 변환합니다.</p><div class="query-tokens"><span>rocket</span><span>launch</span><span>international</span><span>space</span><span>station</span></div></div>
+                </div>
+                <div data-reveal-at="2" hidden><div class="cosine-equation">cos(q, d) = (q · d) / (‖q‖ ‖d‖)<span>벡터 내적을 정규화해 관련도를 계산</span></div></div>
+                <div class="result-foot" data-reveal-at="2" hidden><span>NumPy cosine · top-5</span><strong>max error 1.110e-16</strong></div>
+              </aside>
+              <section class="ranking-panel" aria-label="순위가 공개되는 검색 결과">
+                <div class="ranking-title"><h3>점수순 문서</h3><span>결과가 한 단계씩 나타납니다</span></div>
+                <ol class="result-list">
+                  <li class="search-result" data-reveal-at="3"><span class="rank-number">01</span><div class="result-main"><strong>sci.space <small>doc_id 1137</small></strong><small>commercial space news / space technology …</small></div><div class="result-score">0.3651<div class="score-track"><span style="--score:100%"></span></div></div></li>
+                  <li class="search-result" data-reveal-at="4" hidden><span class="rank-number">02</span><div class="result-main"><strong>sci.space <small>doc_id 3523</small></strong><small>the single launch core station concept …</small></div><div class="result-score">0.3621<div class="score-track"><span style="--score:99%"></span></div></div></li>
+                  <li class="search-result" data-reveal-at="5" hidden><span class="rank-number">03</span><div class="result-main"><strong>sci.space <small>doc_id 2503</small><i class="false-positive">어휘 겹침 주의</i></strong><small>radio station WGMS · classical music station …</small></div><div class="result-score">0.3388<div class="score-track"><span style="--score:93%"></span></div></div></li>
+                  <li class="search-result" data-reveal-at="6" hidden><span class="rank-number">04</span><div class="result-main"><strong>sci.space <small>doc_id 2988</small></strong><small>topics recently discussed on sci.space …</small></div><div class="result-score">0.3135<div class="score-track"><span style="--score:86%"></span></div></div></li>
+                  <li class="search-result" data-reveal-at="7" hidden><span class="rank-number">05</span><div class="result-main"><strong>sci.space <small>doc_id 893</small></strong><small>white house outlines options for station …</small></div><div class="result-score">0.3078<div class="score-track"><span style="--score:84%"></span></div></div></li>
+                </ol>
+                <p class="integrity-note">3위는 실제 상위 결과입니다. ‘station’처럼 표면 단어가 겹치면 주제가 달라도 점수가 올라갈 수 있습니다.</p>
+              </section>
+            </div>
+            <div class="step-note" aria-live="polite">
+              <span data-note-step="0"><strong>질의.</strong> 사용자가 입력한 문장을 시작점으로 둡니다.</span>
+              <span data-note-step="1" hidden><strong>벡터화.</strong> 어휘 밖 단어는 제외하고 문서와 같은 가중치 공간에 둡니다.</span>
+              <span data-note-step="2" hidden><strong>점수화.</strong> 코사인을 계산하고 높은 순으로 정렬합니다.</span>
+              <span data-note-step="3" hidden><strong>1위.</strong> 가장 높은 점수 문서가 먼저 나옵니다.</span>
+              <span data-note-step="4" hidden><strong>2위.</strong> 근접한 점수의 두 번째 문서를 확인합니다.</span>
+              <span data-note-step="5" hidden><strong>3위.</strong> 어휘가 겹쳐 주제가 다른 문서도 위에 올 수 있습니다. 이것이 BoW의 한계입니다.</span>
+              <span data-note-step="6" hidden><strong>4위.</strong> 순위는 공유 어휘와 가중치에 따라 정해집니다.</span>
+              <span data-note-step="7" hidden><strong>5위.</strong> 상위 결과를 확인했습니다. 전체 top-5와 수치는 reports/search.json에서 왔습니다.</span>
+            </div>
+            <div class="step-controls">
+              <div class="step-controls-group"><button class="step-button" type="button" data-back>← 이전</button><button class="step-button" type="button" data-play>▶ 자동 재생</button></div>
+              <div class="step-controls-group"><button class="step-button reset" type="button" data-reset>처음부터</button><button class="step-button primary" type="button" data-forward>다음 결과 →</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-6" data-title="파이프라인과 구조" aria-labelledby="architecture-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">One view · pipeline + code</p><h2 id="architecture-title">파이프라인과 레포 구조</h2></div>
+            <p class="lead">데이터가 어디로 흘러가고, 각 단계가 어느 코드·산출물에 대응하는지 한 장에 묶었습니다.</p>
+          </div>
+          <div class="architecture-shell" role="group" aria-label="데이터에서 전처리, NumPy TF-IDF 공통 코어를 거쳐 검색과 분류로 나뉘고 리포트와 그림, 테스트를 만드는 파이프라인 및 소스 구조 블록도">
+            <div class="architecture-note"><span aria-hidden="true">↗</span><span><strong>같은 TfidfModel, 다른 fit 범위.</strong> 검색은 전체 컬렉션을 인덱싱하고, 분류는 먼저 분할한 뒤 train 데이터로만 어휘와 IDF를 맞춥니다.</span></div>
+            <div class="flow-row">
+              <div class="diagram-node data-node"><span class="node-type">01 · corpus</span><strong>20 Newsgroups</strong><code>src/corpus.py</code><p>4개 주제 · 문서 정제 · 라벨</p></div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="diagram-node prep-node"><span class="node-type">02 · text</span><strong>전처리 · 토큰화</strong><code>src/preprocess.py</code><p>소문자 · 토큰 · 불용어 · 설정</p></div>
+              <div class="flow-arrow" aria-hidden="true"></div>
+              <div class="diagram-node core-node"><span class="node-type">03 · shared core</span><strong>NumPy TF-IDF</strong><code>src/tfidf.py · TfidfModel</code><p>어휘 · TF · IDF · L2 정규화</p></div>
+            </div>
+            <div class="branch-intro">shared vector space → two tasks</div>
+            <div class="branch-grid">
+              <section class="branch search-branch">
+                <div class="branch-heading"><strong style="color:var(--cyan)">검색 파이프라인</strong><span>collection fit</span></div>
+                <div class="branch-flow">
+                  <div class="branch-step"><strong>컬렉션 인덱스</strong><code>Searcher</code><span>전체 문서로 벡터화</span></div>
+                  <div class="branch-step"><strong>질의 변환 · 코사인</strong><code>src/search.py</code><span>같은 어휘·IDF 재사용</span></div>
+                  <div class="branch-step"><strong>상위 문서 출력</strong><code>main.py</code><span>점수 · ID · 스니펫</span></div>
+                </div>
+              </section>
+              <section class="branch class-branch">
+                <div class="branch-heading"><strong style="color:var(--amber)">분류 파이프라인</strong><span>train-only fit</span></div>
+                <div class="branch-flow">
+                  <div class="branch-step"><strong>층화 분할</strong><code>fit_on_train()</code><span>8:2 · 고정 시드</span></div>
+                  <div class="branch-step"><strong>LR · LinearSVC</strong><code>src/classify.py</code><span>학습 → 예측</span></div>
+                  <div class="branch-step"><strong>평가 · 오류 분석</strong><code>analyze_errors()</code><span>지표 · 혼동행렬 · 단어 기여도</span></div>
+                </div>
+              </section>
+            </div>
+            <div class="artifact-output"><strong>검증 가능한 제출 산출물</strong><div class="artifact-chip"><code>reports/</code><br>JSON · analysis.md</div><div class="artifact-chip"><code>figures/</code><br>지표 · 혼동행렬</div><div class="artifact-chip"><code>tests/</code><br>동치 · 게이트 · 회귀</div></div>
+            <div class="architecture-legend"><span><i class="legend-box"></i>데이터·텍스트</span><span><i class="legend-box core"></i>공통 벡터 표현</span><span><i class="legend-box classifier"></i>분류와 검증</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide-7" data-title="결론과 한계" aria-labelledby="conclusion-title" hidden>
+        <div class="slide-inner">
+          <div class="section-heading">
+            <div><p class="eyebrow">Takeaways</p><h2 id="conclusion-title">결론: 빈도는 강한 기준선, 의미는 아님</h2></div>
+            <span class="pill"><i class="pill-dot" aria-hidden="true"></i>구현 → 검증 → 해석</span>
+          </div>
+          <div class="conclusion-grid">
+            <article class="answer-card"><span class="answer-kicker">Answer to the mission</span><h3>주제가 다른 문서는 잘 가르지만,<br>같은 뜻의 다른 단어는 놓칩니다.</h3><p>TF-IDF는 단어의 출현과 희소도를 수치화해 검색·분류의 견고한 기준선을 제공합니다. 하지만 단어 순서, 문맥, 동의어, 다의어는 벡터에 충분히 담기지 않습니다. 그래서 점수만 보고 끝내지 않고, 오분류와 검색 순위에서 그 한계를 실제 사례로 확인했습니다.</p></article>
+            <div class="closing-stats" aria-label="핵심 검증 값">
+              <div class="closing-stat"><strong>4.441e-16</strong><span>직접 구현 TF-IDF와 sklearn의 최대 오차</span></div>
+              <div class="closing-stat"><strong>0.9088</strong><span>20 Newsgroups LR accuracy</span></div>
+              <div class="closing-stat"><strong>0.3053 → 0.4829</strong><span>비전 문헌 교차 재현율 · TF-IDF → PRF</span></div>
+              <div class="closing-stat"><strong>66건</strong><span>오분류를 단어 기여도와 함께 분석</span></div>
+            </div>
+          </div>
+          <div class="limits-grid">
+            <article class="limit-card"><strong>어순과 문맥</strong><p>같은 단어 집합은 비슷한 벡터가 됩니다. 부정·관용구·다의어의 맥락은 놓칠 수 있습니다.</p></article>
+            <article class="limit-card"><strong>표면형 분절</strong><p>한국어 형태소 분석기 대신 Plan B를 썼고, 어미 축약 실험에서 통합의 이득과 의미 구분 손실을 함께 봤습니다.</p></article>
+            <article class="limit-card"><strong>다음 개선</strong><p>형태소·표제어와 예산을 통제한 n-gram을 검토한 뒤, 문맥 임베딩으로 이어가는 순서를 제안합니다.</p></article>
+          </div>
+          <div class="final-links"><a href="https://github.com/giyeop-cody/codyssey-A4-1-mission/blob/main/reports/analysis.md">분석 리포트 ↗</a><a href="https://github.com/giyeop-cody/codyssey-A4-1-mission/blob/main/README.md">실행 방법·전체 제출물 ↗</a><a href="https://github.com/giyeop-cody/codyssey-A4-1-mission">소스 레포 ↗</a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="deck-nav" aria-label="슬라이드 탐색">
+      <button class="nav-button" id="prev-slide" type="button" aria-label="이전 슬라이드" disabled><span class="arrow-label" aria-hidden="true">←</span><span>이전</span></button>
+      <nav class="slide-dots" id="slide-dots" aria-label="슬라이드 선택">
+        <button type="button" aria-label="첫 화면" aria-current="true" data-go-slide="0"></button>
+        <button type="button" aria-label="미션과 제출물" data-go-slide="1"></button>
+        <button type="button" aria-label="TF-IDF 변환" data-go-slide="2"></button>
+        <button type="button" aria-label="분류 학습과 결과" data-go-slide="3"></button>
+        <button type="button" aria-label="검색 결과 공개" data-go-slide="4"></button>
+        <button type="button" aria-label="파이프라인과 구조" data-go-slide="5"></button>
+        <button type="button" aria-label="결론과 한계" data-go-slide="6"></button>
+      </nav>
+      <span class="slide-indicator" id="slide-indicator" aria-live="polite">01 / 07</span>
+      <button class="nav-button" id="next-slide" type="button" aria-label="다음 슬라이드"><span>다음</span><span class="arrow-label" aria-hidden="true">→</span></button>
+    </footer>
+    <span class="sr-only" id="slide-announcer" aria-live="polite"></span>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dots = Array.from(document.querySelectorAll('[data-go-slide]'));
+      const prev = document.getElementById('prev-slide');
+      const next = document.getElementById('next-slide');
+      const indicator = document.getElementById('slide-indicator');
+      const titleLive = document.getElementById('slide-title-live');
+      const progress = document.getElementById('deck-progress');
+      const announcer = document.getElementById('slide-announcer');
+      let activeSlide = 0;
+
+      const slideTitle = (index) => slides[index]?.dataset.title || `슬라이드 ${index + 1}`;
+      const goToSlide = (index) => {
+        activeSlide = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => {
+          const current = i === activeSlide;
+          slide.hidden = !current;
+          slide.setAttribute('aria-hidden', String(!current));
+          if (current) slide.scrollTop = 0;
+        });
+        document.querySelectorAll('#slide-dots [data-go-slide]').forEach((dot) => {
+          const current = Number(dot.dataset.goSlide) === activeSlide;
+          if (current) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+        prev.disabled = activeSlide === 0;
+        next.disabled = activeSlide === slides.length - 1;
+        indicator.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        titleLive.textContent = slideTitle(activeSlide);
+        progress.style.width = `${((activeSlide + 1) / slides.length) * 100}%`;
+        announcer.textContent = `${activeSlide + 1}번째 슬라이드, ${slideTitle(activeSlide)}`;
+        history.replaceState(null, '', `#${slides[activeSlide].id}`);
+      };
+
+      dots.forEach((button) => button.addEventListener('click', (event) => {
+        event.preventDefault();
+        goToSlide(Number(button.dataset.goSlide));
+      }));
+      prev.addEventListener('click', () => goToSlide(activeSlide - 1));
+      next.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+      const hashIndex = slides.findIndex((slide) => `#${slide.id}` === window.location.hash);
+      if (hashIndex >= 0) activeSlide = hashIndex;
+      goToSlide(activeSlide);
+
+      document.querySelectorAll('[data-stepper]').forEach((root) => {
+        const maxStep = Number(root.dataset.maxStep || 0);
+        const stageButtons = Array.from(root.querySelectorAll('[data-stage]'));
+        const revealNodes = Array.from(root.querySelectorAll('[data-reveal-at]'));
+        const notes = Array.from(root.querySelectorAll('[data-note-step]'));
+        const back = root.querySelector('[data-back]');
+        const forward = root.querySelector('[data-forward]');
+        const reset = root.querySelector('[data-reset]');
+        const play = root.querySelector('[data-play]');
+        const count = root.querySelector('[data-step-count]');
+        const meter = root.querySelector('[data-step-progress]');
+        let step = 0;
+        let timer = null;
+
+        const stopPlayback = () => {
+          if (timer !== null) window.clearInterval(timer);
+          timer = null;
+          if (play) {
+            play.classList.remove('playing');
+            play.setAttribute('aria-pressed', 'false');
+            play.textContent = '▶ 자동 재생';
+          }
+        };
+        const renderStep = (nextStep) => {
+          step = Math.max(0, Math.min(maxStep, nextStep));
+          root.dataset.currentStep = String(step);
+          stageButtons.forEach((button) => {
+            const number = Number(button.dataset.stage);
+            button.classList.toggle('is-current', number === step);
+            button.classList.toggle('is-done', number < step);
+            if (number === step) button.setAttribute('aria-current', 'step');
+            else button.removeAttribute('aria-current');
+          });
+          revealNodes.forEach((node) => {
+            const revealAt = Number(node.dataset.revealAt);
+            const visible = revealAt <= step;
+            node.hidden = !visible;
+            node.classList.toggle('is-active-stage', revealAt === step);
+            node.classList.toggle('is-new', revealAt === step);
+          });
+          notes.forEach((note) => { note.hidden = Number(note.dataset.noteStep) !== step; });
+          if (count) count.textContent = `${String(step + 1).padStart(2, '0')} / ${String(maxStep + 1).padStart(2, '0')}`;
+          if (meter) meter.style.width = `${maxStep ? (step / maxStep) * 100 : 100}%`;
+          if (back) back.disabled = step === 0;
+          if (forward) {
+            forward.disabled = step === maxStep;
+            const resultStep = root.closest('#slide-5') !== null;
+            forward.textContent = step === maxStep ? '완료 ✓' : (resultStep && step >= 2 ? '다음 결과 →' : '다음 단계 →');
+          }
+          if (step >= maxStep) stopPlayback();
+          if (root.id === 'training-stepper') {
+            const statuses = ['분할 전', 'train-only fit', '가중치 학습', 'test 추론', 'accuracy 공개', '지표 비교', '오류 분석'];
+            const status = root.querySelector('[data-training-status]');
+            if (status) status.textContent = statuses[step] || '완료';
+            const visual = document.getElementById('weight-learning');
+            if (visual) visual.classList.toggle('is-learning', step === 2);
+          }
+        };
+
+        stageButtons.forEach((button) => button.addEventListener('click', () => {
+          stopPlayback();
+          renderStep(Number(button.dataset.stage));
+        }));
+        if (back) back.addEventListener('click', () => { stopPlayback(); renderStep(step - 1); });
+        if (forward) forward.addEventListener('click', () => { stopPlayback(); renderStep(step + 1); });
+        if (reset) reset.addEventListener('click', () => { stopPlayback(); renderStep(0); });
+        if (play) play.addEventListener('click', () => {
+          if (timer !== null) { stopPlayback(); return; }
+          if (step >= maxStep) renderStep(0);
+          play.classList.add('playing');
+          play.setAttribute('aria-pressed', 'true');
+          play.textContent = 'Ⅱ 멈춤';
+          timer = window.setInterval(() => {
+            if (step >= maxStep) { stopPlayback(); return; }
+            renderStep(step + 1);
+          }, 1050);
+        });
+        renderStep(0);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const target = event.target;
+        if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return;
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+          event.preventDefault();
+          goToSlide(activeSlide + 1);
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          event.preventDefault();
+          goToSlide(activeSlide - 1);
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          goToSlide(0);
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          goToSlide(slides.length - 1);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
